@@ -933,21 +933,66 @@
       line-height: 1.45;
     }
     .friend-actions {
-      display: flex;
-      gap: 6px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
     }
     .friend-btn {
-      flex: 1 1 auto;
-      padding: 11px 6px;
+      width: 100%;
+      padding: 11px 8px;
       border-radius: 12px;
-      font-size: 14px;
-      letter-spacing: -0.4px;
+      font-size: 15px;
+      letter-spacing: -0.3px;
       font-weight: 800;
       cursor: pointer;
       border: 1.5px solid #cbd5e1;
       background: #ffffff;
       white-space: nowrap;
       text-align: center;
+    }
+    .dual-call-mode-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-bottom: 10px;
+    }
+    .dual-mode-btn {
+      width: 100%;
+      padding: 15px 8px;
+      border-radius: 15px;
+      font-size: 17.5px;
+      letter-spacing: -0.3px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .dual-mode-btn.voice-call {
+      background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+      color: #ffffff;
+      border: 2px solid #047857;
+      box-shadow: 0 5px 14px rgba(5, 150, 105, 0.25);
+    }
+    .dual-mode-btn.text-call {
+      background: linear-gradient(135deg, #0056d6 0%, #2563eb 100%);
+      color: #ffffff;
+      border: 2px solid #1d4ed8;
+      box-shadow: 0 5px 14px rgba(0, 86, 214, 0.25);
+    }
+    .dual-mode-btn.text-call.active-mode {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+      box-shadow: 0 0 0 3px #93c5fd;
+    }
+    @media (max-width: 480px) {
+      .dual-mode-btn {
+        font-size: clamp(14px, 3.8vw, 16px);
+        padding: 13px 5px;
+        gap: 4px;
+      }
     }
     .friend-btn.call {
       background: #ecfdf5;
@@ -2428,15 +2473,16 @@
         <button type="button" class="starter-chip" onclick="sendQuickChatGreeting('날씨 좋은데 잠깐 산책하실래요?')">"잠깐 산책하실래요?"</button>
         <button type="button" class="starter-chip" onclick="sendQuickChatGreeting('늘 건강 잘 챙기세요!')">"건강 잘 챙기세요!"</button>
       </div>
-      <div style="display:flex; gap:8px; margin-bottom:10px;">
-        <button id="chatVoiceSendBtn" onclick="startVoiceChatReply()" style="flex:1; padding:16px; background:#0056d6; color:#fff; border:none; border-radius:14px; font-size:20px; font-weight:800; cursor:pointer;">🎤 말로 대답 보내기</button>
+      <div class="dual-call-mode-bar">
+        <button type="button" id="chatVoiceCallModeBtn" class="dual-mode-btn voice-call" onclick="switchChatToVoiceCall()">📞 음성으로 통화하기</button>
+        <button type="button" id="chatTextModeBtn" class="dual-mode-btn text-call active-mode" onclick="activateChatTextMode(true)">⌨️ 문자로 통화하기</button>
       </div>
-      <div style="text-align:center; margin-bottom:8px;">
-        <button type="button" class="aux-toggle-link" onclick="const b=document.getElementById('auxChatInputWrap'); b.style.display=b.style.display==='none'?'flex':'none';">⌨️ 글자로 입력할 때 열기</button>
+      <div id="chatModeStatusBanner" style="background:#eff6ff; border:1.5px solid #93c5fd; color:#1e3a8a; border-radius:12px; padding:8px 11px; margin-bottom:10px; font-size:14.5px; font-weight:800; text-align:center; word-break:keep-all;">
+        ⌨️ 문자로 통화하기 모드 · 지하철·공공장소에서도 소리 없이 글자로 대화하세요
       </div>
-      <div id="auxChatInputWrap" style="display:none; gap:8px; margin-bottom:12px;">
-        <input id="chatInput" type="text" placeholder="글자로 크게 입력" style="flex:1; padding:13px; font-size:18px; border:2px solid #cbd5e1; border-radius:12px;" onkeydown="if(event.key==='Enter') sendChatMessage()" />
-        <button onclick="sendChatMessage()" style="padding:0 18px; background:#334155; color:#fff; border:none; border-radius:12px; font-size:18px; font-weight:800; cursor:pointer;">전송</button>
+      <div id="auxChatInputWrap" style="display:flex; gap:8px; margin-bottom:12px;">
+        <input id="chatInput" type="text" placeholder="보내실 문자 내용을 입력하세요" style="flex:1; min-width:0; padding:13px; font-size:18px; border:2px solid #3b82f6; border-radius:12px; background:#ffffff;" onkeydown="if(event.key==='Enter') sendChatMessage()" />
+        <button type="button" onclick="sendChatMessage()" style="padding:0 18px; background:#0056d6; color:#fff; border:none; border-radius:12px; font-size:18px; font-weight:800; cursor:pointer; white-space:nowrap;">전송</button>
       </div>
       <div style="background:#eff6ff; padding:12px; border-radius:14px; margin-bottom:14px;">
         <div style="font-size:16px; font-weight:800; color:#1e3a8a; margin-bottom:8px;">대화 중 모임방에 바로 초대하기</div>
@@ -2494,16 +2540,16 @@
         <button type="button" class="starter-chip" onclick="sendQuickRoomGreeting('반갑습니다! 모임에서 뵈어요.')">"모임에서 뵈어요!"</button>
       </div>
 
-      <div style="display:flex; gap:8px; margin-bottom:10px;">
-        <button id="roomChatVoiceBtn" onclick="startVoiceRoomChatReply()" style="flex:1; padding:17px 14px; background:linear-gradient(135deg, #0056d6 0%, #2563eb 100%); color:#fff; border:none; border-radius:16px; font-size:21px; font-weight:800; cursor:pointer; box-shadow:0 6px 14px rgba(0,86,214,0.25);">🎤 말로 방에 메시지 보내기</button>
+      <div class="dual-call-mode-bar">
+        <button type="button" id="roomVoiceCallBtn" class="dual-mode-btn voice-call" onclick="startRoomVoiceCall()">📞 음성으로 통화하기</button>
+        <button type="button" id="roomTextCallBtn" class="dual-mode-btn text-call active-mode" onclick="activateRoomTextMode(true)">⌨️ 문자로 통화하기</button>
       </div>
-
-      <div style="text-align:center; margin-bottom:8px;">
-        <button type="button" class="aux-toggle-link" onclick="const b=document.getElementById('auxRoomInputWrap'); b.style.display=b.style.display==='none'?'flex':'none';">⌨️ 글자로 입력할 때 열기</button>
+      <div id="roomModeStatusBanner" style="background:#eff6ff; border:1.5px solid #93c5fd; color:#1e3a8a; border-radius:12px; padding:8px 11px; margin-bottom:10px; font-size:15px; font-weight:800; text-align:center; word-break:keep-all;">
+        ⌨️ 문자로 통화하기 모드 · 지하철·공공장소에서도 소리 없이 글자로 대화하세요
       </div>
-      <div id="auxRoomInputWrap" style="display:none; gap:8px; margin-bottom:12px;">
-        <input id="roomChatInput" type="text" placeholder="글자로 크게 입력" style="flex:1; padding:13px 14px; font-size:19px; border:2px solid #94a3b8; border-radius:14px;" onkeydown="if(event.key==='Enter') sendRoomChatMessage()" />
-        <button onclick="sendRoomChatMessage()" style="padding:0 20px; background:#334155; color:#fff; border:none; border-radius:14px; font-size:19px; font-weight:800; cursor:pointer;">전송</button>
+      <div id="auxRoomInputWrap" style="display:flex; gap:8px; margin-bottom:12px;">
+        <input id="roomChatInput" type="text" placeholder="모임방에 보낼 문자 내용을 입력하세요" style="flex:1; min-width:0; padding:13px 14px; font-size:19px; border:2px solid #3b82f6; border-radius:14px; background:#ffffff;" onkeydown="if(event.key==='Enter') sendRoomChatMessage()" />
+        <button type="button" onclick="sendRoomChatMessage()" style="padding:0 20px; background:#0056d6; color:#fff; border:none; border-radius:14px; font-size:19px; font-weight:800; cursor:pointer; white-space:nowrap;">전송</button>
       </div>
 
       <div style="background:#eff6ff; padding:13px; border-radius:14px; margin-bottom:14px; border:1.5px solid #bfdbfe;">
@@ -2649,8 +2695,8 @@
           <div style="font-size:clamp(16.5px, 4.5vw, 19px); font-weight:900; color:#78350f; line-height:1.38; word-break:keep-all;">
             <span style="color:#dc2626; text-decoration:underline; text-underline-offset:3px;">만 60세 이상</span>만 가입 가능합니다
           </div>
-          <div style="font-size:13.5px; font-weight:800; color:#92400e; margin-top:3px; word-break:keep-all;">
-            (1966년 이전 출생 어르신 전용 · 60세 미만 가입 불가)
+          <div id="loginEligibleYearBannerText" style="font-size:13.5px; font-weight:800; color:#92400e; margin-top:3px; word-break:keep-all;">
+            (<span class="dynamic-max-birth-year">1966</span>년 이전 출생 어르신 전용 · 60세 미만 가입 불가)
           </div>
         </div>
         <h3 class="modal-title" style="font-size:25px; margin:0;">동네벗 본인 로그인</h3>
@@ -2676,6 +2722,24 @@
           <button type="button" class="mini-mic-btn" onclick="dictateField('loginBirth6Input', '생년월일 여섯 자리를 말씀해 주세요.')">🎤 말하기</button>
         </div>
       </div>
+      <!-- 동명이인·동일 생년월일 중복 시에만 열리는 2차 본인 확인 영역 -->
+      <div id="duplicateDisambiguateBox" style="display:none; background:linear-gradient(135deg, #fffbeb 0%, #eff6ff 100%); border:2.5px solid #f59e0b; border-radius:16px; padding:13px 12px; margin-bottom:12px;">
+        <div id="duplicateDisambiguateTitle" style="font-size:16px; font-weight:900; color:#b45309; margin-bottom:6px; word-break:keep-all;">
+          ⚠️ 같은 성함·생년월일 회원이 2명 이상 있습니다
+        </div>
+        <div style="font-size:14px; font-weight:700; color:#334155; margin-bottom:9px; line-height:1.45; word-break:keep-all;">
+          <strong>거주 동네</strong> 또는 <strong>휴대폰 뒷 4자리</strong>를 말씀하시거나, 아래에서 본인을 눌러주세요.
+        </div>
+        <button type="button" id="duplicateVoiceVerifyBtn" onclick="startDuplicateDisambiguateVoice()" style="width:100%; padding:13px 10px; background:linear-gradient(135deg, #d97706 0%, #f59e0b 100%); color:#ffffff; border:none; border-radius:12px; font-size:16.5px; font-weight:800; cursor:pointer; margin-bottom:8px; box-shadow:0 4px 10px rgba(217,119,6,0.28);">
+          🎤 거주 동네 또는 휴대폰 뒷 4자리 말하기
+        </button>
+        <div style="display:flex; gap:6px; margin-bottom:9px;">
+          <input id="duplicateVerifyInput" type="text" placeholder="예: 상계동 또는 5678" style="flex:1; min-width:0; padding:10px 11px; font-size:15.5px; border:2px solid #f59e0b; border-radius:11px; background:#ffffff;" onkeydown="if(event.key==='Enter') submitDuplicateDisambiguateInput()" />
+          <button type="button" onclick="submitDuplicateDisambiguateInput()" style="padding:0 14px; background:#b45309; color:#ffffff; border:none; border-radius:11px; font-size:15px; font-weight:800; cursor:pointer; white-space:nowrap;">확인</button>
+        </div>
+        <div id="duplicateCandidatesList" style="display:flex; flex-direction:column; gap:7px;"></div>
+      </div>
+
       <button type="button" class="modal-btn btn-primary" style="width:100%; margin-bottom:10px;" onclick="submitPersonalLogin()">본인 확인 로그인</button>
       <div style="border-top:1.5px solid #e2e8f0; padding-top:12px; text-align:center;">
         <div style="font-size:14.5px; font-weight:800; color:#b45309; margin-bottom:7px; word-break:keep-all;">
@@ -2707,6 +2771,13 @@
           <button type="button" onclick="document.getElementById('editPostcodeWrap').style.display='none'" style="background:none; border:none; color:#fff; font-size:16px; font-weight:800; cursor:pointer;">✕</button>
         </div>
         <div id="editPostcodeContainer" style="width:100%; height:280px;"></div>
+      </div>
+      <div class="form-field">
+        <label>휴대폰 번호 (동명이인 본인 확인용 · 뒷 4자리)</label>
+        <div class="field-voice-row">
+          <input id="editPhone" type="tel" inputmode="tel" maxlength="13" placeholder="예: 010-1234-5678 또는 뒷 4자리" oninput="formatPhoneInput(this)" />
+          <button type="button" class="mini-mic-btn" onclick="dictateField('editPhone', '휴대폰 번호 또는 뒷 네 자리를 말씀해 주세요.')">🎤 말하기</button>
+        </div>
       </div>
       <div class="form-field">
         <label>관심 활동</label>
@@ -2752,8 +2823,8 @@
       <h3 id="friendDetailTitle" class="modal-title" style="font-size:23px;">동네벗 상세 정보</h3>
       <div id="friendDetailBody" class="modal-info-box"></div>
       <div class="modal-btn-group" style="margin-bottom:10px; gap:8px;">
-        <button id="detailCallBtn" class="modal-btn" style="background:#ecfdf5; color:#047857; border:2px solid #6ee7b7; font-size:16px;">📞 통화하기</button>
-        <button id="detailChatBtn" class="modal-btn btn-primary" style="font-size:16px;">🎤 대화·초대</button>
+        <button id="detailCallBtn" class="modal-btn" style="background:#ecfdf5; color:#047857; border:2px solid #6ee7b7; font-size:15px;">📞 음성으로 통화하기</button>
+        <button id="detailChatBtn" class="modal-btn btn-primary" style="font-size:15px;">💬 대화·초대</button>
         <button id="detailGiftBtn" class="modal-btn" style="background:#fee500; color:#191919; border:2px solid #eab308; font-size:16px;">🎁 선물하기</button>
       </div>
       <button class="modal-btn btn-secondary" style="width:100%;" onclick="closeModal('friendDetailModal')">닫기</button>
@@ -2801,8 +2872,8 @@
           <input id="regBirth6" type="text" inputmode="numeric" maxlength="6" placeholder="실제 음력 또는 양력 생일을 입력하세요" />
           <button type="button" class="mini-mic-btn" onclick="dictateField('regBirth6', '실제 음력 또는 양력 생년월일 여섯 자리를 말씀해 주세요. 예: 오팔년 시월 이십육일이면 오팔일공이육')">🎤 말하기</button>
         </div>
-        <div style="font-size:13px; color:#475569; margin-top:4px; font-weight:600;">
-          * 6자리 숫자로 입력 (예: 581026) · 만 60세 이상(1966년 이전 출생) 가입 가능
+        <div id="signupEligibleYearHint" style="font-size:13px; color:#475569; margin-top:4px; font-weight:600;">
+          * 6자리 숫자로 입력 (예: 581026) · 만 60세 이상(<span class="dynamic-max-birth-year">1966</span>년 이전 출생) 가입 가능
         </div>
         <label class="privacy-check-box">
           <input id="regHideBirthday" type="checkbox" onchange="if(this.checked) speakText('친구들에게 생일을 알리지 않도록 설정했습니다.')" />
@@ -2828,6 +2899,16 @@
           <button type="button" onclick="document.getElementById('daumPostcodeWrap').style.display='none'" style="background:none; border:none; color:#fff; font-size:16px; font-weight:800; cursor:pointer;">✕</button>
         </div>
         <div id="daumPostcodeContainer" style="width:100%; height:300px;"></div>
+      </div>
+      <div class="form-field">
+        <label>휴대폰 번호 (동명이인 구분용 · 전체 또는 뒷 4자리)</label>
+        <div class="field-voice-row">
+          <input id="regPhone" type="tel" inputmode="tel" maxlength="13" placeholder="예: 010-1234-5678 또는 뒷 4자리" oninput="formatPhoneInput(this)" />
+          <button type="button" class="mini-mic-btn" onclick="dictateField('regPhone', '휴대폰 번호 또는 뒷 네 자리를 말씀해 주세요.')">🎤 말하기</button>
+        </div>
+        <div style="font-size:12.5px; color:#475569; margin-top:4px; font-weight:600;">
+          * 같은 성함·생년월일 회원이 있을 때 <strong>거주 동네</strong> 또는 <strong>휴대폰 뒷 4자리</strong>로 안전하게 구분합니다.
+        </div>
       </div>
       <div class="form-field">
         <label>관심 활동</label>
@@ -2980,7 +3061,20 @@
     // =================================================================
     const STORAGE_KEY = "DONGNEBEOT_APP_STATE_V5";
     const SESSION_USER_KEY = "DONGNEBEOT_MY_SESSION_USER_ID";
-    const CURRENT_YEAR = 2026;
+    function getCurrentYear() {
+      return new Date().getFullYear();
+    }
+    function getMaxEligibleBirthYear() {
+      return getCurrentYear() - 60;
+    }
+    const CURRENT_YEAR = getCurrentYear();
+
+    function syncEligibleYearLabels() {
+      const maxYear = getMaxEligibleBirthYear();
+      document.querySelectorAll(".dynamic-max-birth-year").forEach((el) => {
+        el.textContent = String(maxYear);
+      });
+    }
     let ttsEnabled = true;
     let maxDistanceKm = 5;
     let activeChatFriend = null;
@@ -3182,6 +3276,18 @@
             const extras = DEFAULT_STATE.members.filter((x) => !existingIds.has(x.id));
             merged.members = [...(parsed.members || []), ...extras];
           }
+          merged.members = (merged.members || []).map((m, idx) => {
+            if (!m.phoneLast4 && m.phone) {
+              const d = String(m.phone).replace(/[^0-9]/g, "");
+              if (d.length >= 4) m.phoneLast4 = d.slice(-4);
+            }
+            if (!m.phoneLast4 && /^M\d+$/.test(String(m.id || ""))) {
+              const numPart = String(parseInt(String(m.id).slice(1), 10) * 37 + 1000).slice(-4);
+              m.phoneLast4 = numPart;
+              if (!m.phone) m.phone = `010-${String(1000 + idx).slice(-4)}-${numPart}`;
+            }
+            return m;
+          });
           return merged;
         }
       } catch (e) {}
@@ -4885,7 +4991,8 @@
         const yy = parseInt(clean.slice(0, 2), 10);
         const mm = parseInt(clean.slice(2, 4), 10);
         const dd = parseInt(clean.slice(4, 6), 10);
-        const fullYear = yy <= 26 ? 2000 + yy : 1900 + yy;
+        const curYY = getCurrentYear() % 100;
+        const fullYear = yy <= curYY ? 2000 + yy : 1900 + yy;
         return { birth6: clean, fullYear, month: mm, day: dd };
       }
       return { birth6: "", fullYear: fallbackYear, month: 1, day: 1 };
@@ -4956,6 +5063,7 @@
     }
 
     function renderAll() {
+      syncEligibleYearLabels();
       const u = getMe();
       const loginOverlay = document.getElementById("personalLoginOverlay");
       if (!u) {
@@ -5378,7 +5486,7 @@
             <div class="greeting-action-row">
               <button type="button" class="greeting-mini-btn" style="background:#eff6ff; color:#0056d6; border-color:#93c5fd;" onclick="stopAllSpeechAndMic(); speakText('${g.author} 어르신의 오늘 안부입니다. ${g.text.replace(/'/g, '')}')">🔊 목소리 듣기</button>
               <button type="button" class="greeting-mini-btn" style="background:#fef2f2; color:#dc2626; border-color:#fecaca;" onclick="sendHeartToGreeting('${g.id}')">❤️ 반가워요 (${g.hearts || 0})</button>
-              <button type="button" class="greeting-mini-btn" style="background:#ecfdf5; color:#047857; border-color:#6ee7b7;" onclick="startSimulatedCall('${g.author}')">📞 통화하기</button>
+              <button type="button" class="greeting-mini-btn" style="background:#ecfdf5; color:#047857; border-color:#6ee7b7;" onclick="startSimulatedCall('${g.author}')">📞 음성통화</button>
             </div>
           </div>
         `;
@@ -5867,7 +5975,7 @@
               <button type="button" onclick="toggleMyBuddy('${b.id}'); renderAllMyBuddiesModalList();" style="padding:6px 10px; border-radius:9px; border:1px solid #fca5a5; background:#fef2f2; color:#dc2626; font-size:12.5px; font-weight:800; cursor:pointer; white-space:nowrap;">해제</button>
             </div>
             <div style="display:flex; gap:6px;">
-              <button type="button" onclick="closeModal('allMyBuddiesModal'); startSimulatedCall('${b.name}');" style="flex:1; padding:8px 6px; border-radius:9px; border:1px solid #6ee7b7; background:#ecfdf5; color:#047857; font-size:13.5px; font-weight:800; cursor:pointer;">📞 통화하기</button>
+              <button type="button" onclick="closeModal('allMyBuddiesModal'); startSimulatedCall('${b.name}');" style="flex:1; padding:8px 6px; border-radius:9px; border:1px solid #6ee7b7; background:#ecfdf5; color:#047857; font-size:13.5px; font-weight:800; cursor:pointer;">📞 음성통화</button>
               <button type="button" onclick="closeModal('allMyBuddiesModal'); openChatModal('${b.name}');" style="flex:1; padding:8px 6px; border-radius:9px; border:1px solid #93c5fd; background:#eff6ff; color:#0056d6; font-size:13.5px; font-weight:800; cursor:pointer;">🎤 대화·초대</button>
               <button type="button" onclick="closeModal('allMyBuddiesModal'); openGiftTabForFriend('${b.name}');" style="flex:1; padding:8px 6px; border-radius:9px; border:1px solid #eab308; background:#fee500; color:#191919; font-size:13.5px; font-weight:800; cursor:pointer;">🎁 선물</button>
             </div>
@@ -6039,8 +6147,8 @@
             <div class="friend-actions">
               <button type="button" class="friend-btn buddy-toggle-btn ${savedBuddy ? 'saved' : ''}" onclick="toggleMyBuddy('${f.id}')">${savedBuddy ? '★ 나의 벗 해제' : '+ 나의 벗 추가'}</button>
               <button type="button" class="friend-btn" style="background:#f8fafc; color:#1e293b;" onclick="openFriendDetailModal('${f.id}')">📋 상세 정보</button>
-              <button type="button" class="friend-btn call" onclick="startSimulatedCall('${f.name}')">📞 통화하기</button>
-              <button type="button" class="friend-btn chat" onclick="openChatModal('${f.name}')">🎤 대화·초대</button>
+              <button type="button" class="friend-btn call" onclick="startSimulatedCall('${f.name}')">📞 음성으로 통화하기</button>
+              <button type="button" class="friend-btn chat" onclick="openChatModal('${f.name}')">💬 대화·초대</button>
             </div>
           </div>
         `;
@@ -6048,13 +6156,14 @@
     }
 
     let activeCallPartner = "";
+    let activeCallRoomId = "";
     let activeCallSessionId = "";
     let callSessionToken = 0;
     let renderedLiveCallMsgIds = new Set();
 
     function isSimulatedCallOpen() {
       const m = document.getElementById("callModal");
-      return Boolean(activeCallPartner && m && m.style.display === "flex");
+      return Boolean((activeCallPartner || activeCallRoomId) && m && m.style.display === "flex");
     }
 
     function updateCallInterimBubble(interimText) {
@@ -6194,22 +6303,37 @@
       const msg = String(rawText || "").trim();
       if (!msg || !isSimulatedCallOpen()) return;
       const mySession = callSessionToken;
-      const partnerName = activeCallPartner;
       const me = getMe();
+      const targetRoom = activeCallRoomId ? appState.rooms.find((r) => r.id === activeCallRoomId) : null;
 
-      const myMsgId = me ? pushLiveCallTranscriptToSharedState(me.name, partnerName, msg) : ("LC_ME_" + Date.now());
+      let responderName = activeCallPartner;
+      if (targetRoom && me) {
+        const others = (targetRoom.members || []).filter((n) => n && n !== me.name && n !== "안내");
+        responderName = others.length > 0 ? others[Math.floor(Math.random() * others.length)] : "모임 안내";
+        if (!Array.isArray(targetRoom.messages)) targetRoom.messages = [];
+        targetRoom.messages.push({
+          sender: me.name,
+          text: msg,
+          time: new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" })
+        });
+        saveState(appState);
+      }
+
+      const myMsgId = me ? pushLiveCallTranscriptToSharedState(me.name, responderName, msg) : ("LC_ME_" + Date.now());
       appendCallRollupBubble("me", "나", msg, myMsgId);
 
       const statusEl = document.getElementById("callVoiceStatusBadge");
       if (statusEl) {
         statusEl.className = "voice-reply-status ready";
-        statusEl.textContent = `🟡 ${partnerName} 어르신의 음성 대답을 수신하고 있습니다...`;
+        statusEl.textContent = targetRoom
+          ? `🟡 '${targetRoom.title}' 회원들의 음성 대답을 수신하고 있습니다...`
+          : `🟡 ${responderName} 어르신의 음성 대답을 수신하고 있습니다...`;
       }
 
       // 1) 실제 상대방 기기가 동시 접속해 음성을 보냈는지 짧은 대기 후 확인
       await new Promise((r) => setTimeout(r, 900));
       if (!isSimulatedCallOpen() || mySession !== callSessionToken) return;
-      if (syncIncomingPeerCallTranscripts()) {
+      if (!targetRoom && syncIncomingPeerCallTranscripts()) {
         listenInSimulatedCall(false);
         return;
       }
@@ -6221,7 +6345,9 @@
           const data = await sendAudioToGeminiVoice({
             mode: "intent",
             transcript: msg,
-            promptHint: `${partnerName} 어르신과의 실시간 음성 통화 대화`
+            promptHint: targetRoom
+              ? `${targetRoom.title} 모임방 단체 음성 통화 대화`
+              : `${responderName} 어르신과의 실시간 음성 통화 대화`
           });
           if (data && data.ok && data.reply_speech) {
             partnerReply = String(data.reply_speech).trim();
@@ -6231,10 +6357,22 @@
 
       if (!isSimulatedCallOpen() || mySession !== callSessionToken) return;
       if (!partnerReply) {
-        partnerReply = generateLocalCallPartnerReply(partnerName, msg);
+        partnerReply = targetRoom && responderName === "모임 안내"
+          ? `네, 말씀하신 내용이 '${targetRoom.title}'에 전달되었습니다. 아래 초대 기능으로 동네벗을 초대하시면 함께 대화하실 수 있어요.`
+          : generateLocalCallPartnerReply(responderName, msg);
       }
 
-      appendCallRollupBubble("partner", `${partnerName} 어르신`, partnerReply, "LC_PT_" + Date.now());
+      const speakerLabel = responderName === "모임 안내" ? "모임 안내" : `${responderName} 어르신`;
+      if (targetRoom && responderName !== "모임 안내") {
+        targetRoom.messages.push({
+          sender: responderName,
+          text: partnerReply,
+          time: new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" })
+        });
+        saveState(appState);
+      }
+
+      appendCallRollupBubble("partner", speakerLabel, partnerReply, "LC_PT_" + Date.now());
       speakText(partnerReply, () => {
         if (!isSimulatedCallOpen() || mySession !== callSessionToken) return;
         listenInSimulatedCall(false);
@@ -6245,6 +6383,8 @@
       if (!isSimulatedCallOpen()) return;
       const mySession = callSessionToken;
       const statusEl = document.getElementById("callVoiceStatusBadge");
+      const targetRoom = activeCallRoomId ? appState.rooms.find((r) => r.id === activeCallRoomId) : null;
+      const promptSubject = targetRoom ? targetRoom.title : `${activeCallPartner} 어르신`;
 
       if (canUseGeminiAudio()) {
         try {
@@ -6269,7 +6409,7 @@
               audioBase64: recResult.audioBase64,
               mimeType: recResult.mimeType,
               mode: "transcribe",
-              promptHint: `${activeCallPartner} 어르신께 통화로 하실 말씀`
+              promptHint: `${promptSubject}께 통화로 하실 말씀`
             });
             if (!isSimulatedCallOpen() || mySession !== callSessionToken) return;
             const heard = String(data?.transcript || "").trim();
@@ -6364,7 +6504,6 @@
           }
           return;
         }
-        // 통화가 계속 열려 있으면 무음/일시 종료 후 자동으로 다시 수신 유지
         if (isSimulatedCallOpen() && mySession === callSessionToken && !gotFinal) {
           setTimeout(() => {
             if (isSimulatedCallOpen() && mySession === callSessionToken) {
@@ -6408,21 +6547,25 @@
       }
     }
 
-    function startSimulatedCall(partnerName) {
+    function startSimulatedCall(partnerName, roomContext = null) {
       continuousVoiceMode = false;
       stopAllSpeechAndMic();
-      activeCallPartner = partnerName;
+      activeCallPartner = partnerName || "";
+      activeCallRoomId = roomContext ? roomContext.id : "";
       activeCallSessionId = "CALL_" + Date.now();
       renderedLiveCallMsgIds = new Set();
       const mySession = ++callSessionToken;
 
-      document.getElementById("callPartnerName").textContent = `${partnerName} 어르신`;
+      const displayTarget = roomContext
+        ? `${roomContext.title} (모임 음성통화)`
+        : `${partnerName} 어르신`;
+      document.getElementById("callPartnerName").textContent = displayTarget;
       document.getElementById("callTimer").textContent = "00:00";
       const logBox = document.getElementById("callRollupLog");
       if (logBox) {
         logBox.innerHTML = `
           <div id="callRollupEmptyHint" style="text-align:center; color:#64748b; font-size:15.5px; font-weight:700; padding:88px 10px; line-height:1.6; word-break:keep-all;">
-            📞 ${partnerName} 어르신과 음성 통화가 연결되었습니다.<br/>별도 버튼을 누르지 않으셔도 나와 상대방의 음성이<br/>서로 다른 색깔의 글자로 여기에 실시간 표시됩니다.
+            📞 ${displayTarget}과 음성 통화가 연결되었습니다.<br/>별도 버튼을 누르지 않으셔도 나와 상대방의 음성이<br/>서로 다른 색깔의 글자로 여기에 실시간 표시됩니다.
           </div>
         `;
       }
@@ -6445,9 +6588,12 @@
         syncIncomingPeerCallTranscripts();
       }, 1000);
 
-      // 통화하기 클릭 즉시 음성통화 모드(마이크 수신) 바로 시작 + 연결 음성 안내
+      // 음성으로 통화하기 클릭 즉시 연속 음성통화 모드(마이크 수신) 시작 + 연결 음성 안내
       listenInSimulatedCall(false);
-      speakText(`${partnerName} 어르신과 통화가 연결되었습니다. 편하게 말씀하세요.`, () => {
+      const introVoice = roomContext
+        ? `${roomContext.title} 모임 음성 통화가 연결되었습니다. 편하게 말씀하세요.`
+        : `${partnerName} 어르신과 음성 통화가 연결되었습니다. 편하게 말씀하세요.`;
+      speakText(introVoice, () => {
         if (!isSimulatedCallOpen() || mySession !== callSessionToken) return;
         if (!activeRecognition && !activeMediaStopper) {
           listenInSimulatedCall(false);
@@ -6456,21 +6602,63 @@
     }
 
     function endSimulatedCall() {
+      const endedRoomId = activeCallRoomId;
       callSessionToken++;
       activeCallPartner = "";
+      activeCallRoomId = "";
       activeCallSessionId = "";
       clearInterval(callInterval);
       stopAllSpeechAndMic();
       document.getElementById("callModal").style.display = "none";
+      if (endedRoomId) {
+        const r = appState.rooms.find((x) => x.id === endedRoomId);
+        if (r) {
+          renderRoomChatContent(r);
+          renderRoomsAndInvites();
+        }
+      }
       speakText("통화가 종료되었습니다.");
     }
 
+    function switchChatToVoiceCall() {
+      const targetFriend = activeChatFriend;
+      if (!targetFriend) return;
+      document.getElementById("chatModal").style.display = "none";
+      startSimulatedCall(targetFriend);
+    }
+
+    function activateChatTextMode(focusInput = true) {
+      stopAllSpeechAndMic();
+      const wrap = document.getElementById("auxChatInputWrap");
+      if (wrap) wrap.style.display = "flex";
+      const textBtn = document.getElementById("chatTextModeBtn");
+      if (textBtn) textBtn.classList.add("active-mode");
+      const banner = document.getElementById("chatModeStatusBanner");
+      if (banner) {
+        banner.textContent = "⌨️ 문자로 통화하기 모드 · 지하철·공공장소에서도 소리 없이 글자로 대화하세요";
+      }
+      if (focusInput) {
+        const inp = document.getElementById("chatInput");
+        if (inp) inp.focus();
+      }
+    }
+
     function openChatModal(partnerName) {
+      stopAllSpeechAndMic();
       activeChatFriend = partnerName;
-      document.getElementById("chatPartnerTitle").textContent = `${partnerName} 어르신과 음성 대화`;
+      document.getElementById("chatPartnerTitle").textContent = `${partnerName} 어르신 대화방`;
       const greeting = `안녕하세요! 반갑습니다. 오늘 날씨 참 좋네요.`;
       const chatBox = document.getElementById("chatMessages");
-      chatBox.innerHTML = `<div class="chat-msg"><strong>${partnerName}:</strong> ${greeting}</div>`;
+      const safeGreet = `${partnerName} 어르신 말씀: ${greeting}`.replace(/'/g, "");
+      chatBox.innerHTML = `
+        <div class="chat-msg" style="margin-bottom:12px;">
+          <div style="font-size:14px; font-weight:800; color:#b45309; margin-bottom:3px;">🟡 ${partnerName} 어르신</div>
+          <div style="display:inline-block; max-width:90%; padding:11px 14px; border-radius:15px; background:#fef3c7; border:1.5px solid #f59e0b; color:#78350f; font-weight:700;">
+            ${greeting}
+            <button type="button" onclick="speakText('${safeGreet}')" style="margin-left:6px; padding:3px 8px; border-radius:8px; border:1px solid #d97706; background:#fffbeb; color:#92400e; font-size:13px; font-weight:800; cursor:pointer;">🔊 듣기</button>
+          </div>
+        </div>
+      `;
 
       const select = document.getElementById("inviteRoomSelect");
       const me = getMe();
@@ -6483,77 +6671,86 @@
           .join("");
       }
 
+      activateChatTextMode(false);
       document.getElementById("chatModal").style.display = "flex";
-      speakText(`${partnerName} 어르신과의 대화창입니다. ${partnerName}님 말씀: ${greeting}`);
-    }
-
-    async function startVoiceChatReply() {
-      const btn = document.getElementById("chatVoiceSendBtn");
-      const idleLabel = "🎤 말로 대답 보내기";
-      if (canUseGeminiAudio()) {
-        const res = await captureTextWithGeminiAudio({
-          tag: "chat-reply",
-          promptHint: `${activeChatFriend || "동네벗"} 어르신께 보낼 대화 메시지`,
-          buttonEl: btn,
-          listeningLabel: "🔴 말씀 듣는 중... (끝나면 다시 누르기)",
-          idleLabel
-        });
-        if (res.stoppedExisting || res.cancelled) return;
-        if (res.text) {
-          document.getElementById("chatInput").value = res.text;
-          sendChatMessage();
-          speakText(`${activeChatFriend} 어르신께 ${res.text} 라고 보냈습니다.`);
-        } else {
-          speakText("말씀이 잘 들리지 않았어요. 다시 눌러서 말씀해 주세요.");
-        }
-        return;
+      const cap = document.getElementById("noticeText");
+      if (cap) {
+        cap.textContent = `${partnerName} 어르신 대화방입니다. [음성으로 통화하기] 또는 [문자로 통화하기]를 선택해 대화하세요.`;
       }
-      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SpeechRecognition) {
-        alert("음성 인식이 지원되지 않는 브라우저입니다.");
-        return;
-      }
-      btn.textContent = "🔴 말씀하시면 바로 전송됩니다...";
-      const rec = new SpeechRecognition();
-      rec.lang = "ko-KR";
-      rec.onresult = (e) => {
-        const msg = e.results[0][0].transcript;
-        document.getElementById("chatInput").value = msg;
-        sendChatMessage();
-        speakText(`${activeChatFriend} 어르신께 ${msg} 라고 보냈습니다.`);
-      };
-      rec.onend = () => {
-        btn.textContent = idleLabel;
-      };
-      rec.start();
     }
 
     function sendQuickChatGreeting(phrase) {
+      activateChatTextMode(false);
       document.getElementById("chatInput").value = phrase;
       sendChatMessage();
-      speakText(`${activeChatFriend} 어르신께 ${phrase} 라고 보냈습니다.`);
     }
 
     function sendQuickRoomGreeting(phrase) {
+      activateRoomTextMode(false);
       document.getElementById("roomChatInput").value = phrase;
-      sendRoomChatMessage();
+      sendRoomChatMessage(true);
       if (phrase.includes("택시")) {
-        speakText(`모임방에 ${phrase} 라고 보냈습니다. 바로 모임방 택시 호출 창을 열어드릴게요.`);
-        setTimeout(() => openRoomTaxiPicker(), 900);
-        return;
+        setTimeout(() => openRoomTaxiPicker(), 500);
       }
-      speakText(`모임방에 ${phrase} 라고 보냈습니다.`);
     }
 
     function sendChatMessage() {
       const input = document.getElementById("chatInput");
       const msg = input.value.trim();
       if (!msg) return;
+      const partnerName = activeChatFriend || "동네벗";
       const chatBox = document.getElementById("chatMessages");
       const safeMsg = msg.replace(/'/g, "");
-      chatBox.innerHTML += `<div class="chat-msg me" style="margin-bottom:10px;">나: ${msg} <button type="button" onclick="speakText('${safeMsg}')" style="margin-left:6px; padding:3px 8px; border-radius:8px; border:1px solid #93c5fd; background:#eff6ff; color:#0056d6; font-size:14px; font-weight:800; cursor:pointer;">🔊 듣기</button></div>`;
+      chatBox.innerHTML += `
+        <div class="chat-msg me" style="margin-bottom:11px;">
+          <div style="font-size:13.5px; font-weight:800; color:#1d4ed8; margin-bottom:3px;">🔵 나 (문자)</div>
+          <div style="display:inline-block; max-width:90%; padding:11px 14px; border-radius:15px; background:#0056d6; color:#ffffff; font-weight:700; text-align:left;">
+            ${msg}
+            <button type="button" onclick="speakText('${safeMsg}')" style="margin-left:6px; padding:3px 8px; border-radius:8px; border:1px solid rgba(255,255,255,0.6); background:rgba(255,255,255,0.2); color:#ffffff; font-size:13px; font-weight:800; cursor:pointer;">🔊 듣기</button>
+          </div>
+        </div>
+      `;
       input.value = "";
       chatBox.scrollTop = chatBox.scrollHeight;
+
+      // 조용한 문자 통화 모드 응답 말풍선 추가 (소리 자동 재생 없이 화면에 표시, 필요 시 [🔊 듣기]로 청취)
+      setTimeout(() => {
+        if (activeChatFriend !== partnerName) return;
+        const replyText = generateLocalCallPartnerReply(partnerName, msg);
+        const safeReply = `${partnerName} 어르신 말씀: ${replyText}`.replace(/'/g, "");
+        chatBox.innerHTML += `
+          <div class="chat-msg" style="margin-bottom:11px;">
+            <div style="font-size:13.5px; font-weight:800; color:#b45309; margin-bottom:3px;">🟡 ${partnerName} 어르신 (문자)</div>
+            <div style="display:inline-block; max-width:90%; padding:11px 14px; border-radius:15px; background:#fef3c7; border:1.5px solid #f59e0b; color:#78350f; font-weight:700; text-align:left;">
+              ${replyText}
+              <button type="button" onclick="speakText('${safeReply}')" style="margin-left:6px; padding:3px 8px; border-radius:8px; border:1px solid #d97706; background:#fffbeb; color:#92400e; font-size:13px; font-weight:800; cursor:pointer;">🔊 듣기</button>
+            </div>
+          </div>
+        `;
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }, 450);
+    }
+
+    function startRoomVoiceCall() {
+      const room = appState.rooms.find((r) => r.id === activeRoomChatId);
+      if (!room) return;
+      startSimulatedCall(room.title, { id: room.id, title: room.title });
+    }
+
+    function activateRoomTextMode(focusInput = true) {
+      stopAllSpeechAndMic();
+      const wrap = document.getElementById("auxRoomInputWrap");
+      if (wrap) wrap.style.display = "flex";
+      const textBtn = document.getElementById("roomTextCallBtn");
+      if (textBtn) textBtn.classList.add("active-mode");
+      const banner = document.getElementById("roomModeStatusBanner");
+      if (banner) {
+        banner.textContent = "⌨️ 문자로 통화하기 모드 · 지하철·공공장소에서도 소리 없이 글자로 대화하세요";
+      }
+      if (focusInput) {
+        const inp = document.getElementById("roomChatInput");
+        if (inp) inp.focus();
+      }
     }
 
     function sendRoomInviteInChat() {
@@ -6762,6 +6959,9 @@
       if (statusBanner) statusBanner.style.display = "none";
       refreshRoomInviteSelect(room);
 
+      if (typeof activateRoomTextMode === "function") {
+        activateRoomTextMode(false);
+      }
       document.getElementById("roomChatModal").style.display = "flex";
 
       if (announce) {
@@ -8375,6 +8575,17 @@
           speakText("목소리가 잘 들리지 않았어요. 다시 눌러서 말씀해 주세요.");
           return;
         }
+        if (inputId === "regPhone" || inputId === "editPhone") {
+          const digits = val.replace(/[^0-9]/g, "");
+          if (digits.length >= 4) {
+            const formatted = formatPhoneDigits(digits);
+            if (inputEl) inputEl.value = formatted;
+            const last4 = digits.slice(-4);
+            setActiveModalVoiceBanner(inputId, `✓ 휴대폰 번호 수신됨: <strong>${formatted}</strong> (뒷자리 ${last4})`, "success");
+            speakText(`휴대폰 번호 뒷자리 ${last4}번으로 입력되었습니다.`);
+            return;
+          }
+        }
         if (inputId === "regBirth6" || inputId === "loginBirth6Input") {
           if (val.includes("음력")) {
             const r = document.querySelector('input[name="regCalType"][value="lunar"]');
@@ -8744,6 +8955,339 @@
       );
     }
 
+    let pendingDuplicateCandidates = [];
+
+    function formatPhoneDigits(rawDigits) {
+      const d = String(rawDigits || "").replace(/[^0-9]/g, "").slice(0, 11);
+      if (d.length === 11) return `${d.slice(0, 3)}-${d.slice(3, 7)}-${d.slice(7)}`;
+      if (d.length === 10) return `${d.slice(0, 3)}-${d.slice(3, 6)}-${d.slice(6)}`;
+      if (d.length === 8) return `${d.slice(0, 4)}-${d.slice(4)}`;
+      if (d.length === 4) return d;
+      return d;
+    }
+
+    function formatPhoneInput(el) {
+      if (!el) return;
+      const d = String(el.value || "").replace(/[^0-9]/g, "").slice(0, 11);
+      if (d.length > 7) {
+        el.value = `${d.slice(0, 3)}-${d.slice(3, 7)}-${d.slice(7)}`;
+      } else if (d.length > 3 && d.length !== 4) {
+        el.value = `${d.slice(0, 3)}-${d.slice(3)}`;
+      } else {
+        el.value = d;
+      }
+    }
+
+    function extractPhoneLast4(rawPhone) {
+      const d = String(rawPhone || "").replace(/[^0-9]/g, "");
+      return d.length >= 4 ? d.slice(-4) : "";
+    }
+
+    function extractDongTokens(neighborhood) {
+      const raw = String(neighborhood || "").trim();
+      if (!raw) return [];
+      const cleaned = raw.replace(/[(),]/g, " ");
+      return cleaned.split(/\s+/).filter((w) => w.length >= 2);
+    }
+
+    function matchCandidateByClue(candidates, rawClue) {
+      const clue = String(rawClue || "").trim();
+      if (!clue || !Array.isArray(candidates) || candidates.length === 0) return null;
+
+      // 1) 순번 선택 ("1번", "첫 번째")
+      const idx = parseRoomIndexFromText(clue);
+      if (idx && idx >= 1 && idx <= candidates.length) {
+        return candidates[idx - 1];
+      }
+
+      // 2) 휴대폰 뒷 4자리 매칭
+      const digits = clue.replace(/[^0-9]/g, "");
+      if (digits.length >= 4) {
+        const last4 = digits.slice(-4);
+        const byPhone = candidates.filter((m) => {
+          const mLast4 = m.phoneLast4 || extractPhoneLast4(m.phone);
+          return mLast4 && mLast4 === last4;
+        });
+        if (byPhone.length === 1) return byPhone[0];
+      }
+
+      // 3) 거주 동네(시·구·동/도로명) 매칭
+      const normClue = clue.replace(/\s+/g, "").replace(/(에\s*살아요|살아요|거주|동네|이에요|예요|입니다|으로|로|에)$/g, "");
+      if (normClue.length >= 2) {
+        const byAddr = candidates.filter((m) => {
+          const addrNoSpace = String(m.neighborhood || "").replace(/\s+/g, "");
+          if (addrNoSpace.includes(normClue)) return true;
+          const tokens = extractDongTokens(m.neighborhood);
+          return tokens.some((tk) => normClue.includes(tk) || tk.includes(normClue));
+        });
+        if (byAddr.length === 1) return byAddr[0];
+      }
+      return null;
+    }
+
+    function hideDuplicateDisambiguateBox() {
+      pendingDuplicateCandidates = [];
+      const box = document.getElementById("duplicateDisambiguateBox");
+      if (box) box.style.display = "none";
+      const inp = document.getElementById("duplicateVerifyInput");
+      if (inp) inp.value = "";
+    }
+
+    function completeMemberLoginSuccess(matched) {
+      if (!matched) return;
+      if (matched.status === "이용정지") {
+        const msg = "현재 이용정지 상태인 계정입니다. 관리자에게 문의해 주세요.";
+        speakText(msg);
+        alert(msg);
+        return;
+      }
+      hideDuplicateDisambiguateBox();
+      localStorage.setItem(SESSION_USER_KEY, matched.id);
+      document.getElementById("loginNameInput").value = "";
+      document.getElementById("loginBirth6Input").value = "";
+      setGlobalTTSState(true);
+      renderAll();
+      switchTab("friends", false);
+      readFriendsSummaryAloud(`${matched.name} 어르신, 동네벗에 오신 것을 환영합니다. 동네벗 찾기 화면입니다. `);
+    }
+
+    function selectDuplicateCandidateById(memberId) {
+      const target = pendingDuplicateCandidates.find((m) => m.id === memberId)
+        || appState.members.find((m) => m.id === memberId);
+      if (!target) return;
+      completeMemberLoginSuccess(target);
+    }
+
+    function showDuplicateDisambiguateStep(matches, initialClue = "") {
+      pendingDuplicateCandidates = matches;
+
+      // 만약 처음 음성/입력에 동네나 뒷자리 힌트가 이미 포함되어 있으면 즉시 1명 판별 시도
+      if (initialClue) {
+        const autoPicked = matchCandidateByClue(matches, initialClue);
+        if (autoPicked) {
+          completeMemberLoginSuccess(autoPicked);
+          return;
+        }
+      }
+
+      const box = document.getElementById("duplicateDisambiguateBox");
+      const titleEl = document.getElementById("duplicateDisambiguateTitle");
+      const listEl = document.getElementById("duplicateCandidatesList");
+      if (!box || !listEl) return;
+
+      const sampleName = matches[0]?.name || "";
+      if (titleEl) {
+        titleEl.textContent = `⚠️ '${sampleName}' 동명이인 (${matches.length}명) — 2차 본인 확인`;
+      }
+
+      listEl.innerHTML = matches.map((m, idx) => {
+        const last4 = m.phoneLast4 || extractPhoneLast4(m.phone);
+        const phoneLabel = last4 ? ` · 📱 휴대폰 끝자리 ${last4}` : "";
+        return `
+          <button type="button" onclick="selectDuplicateCandidateById('${m.id}')" style="width:100%; text-align:left; padding:11px 12px; background:#ffffff; border:2px solid #93c5fd; border-radius:12px; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <div style="min-width:0;">
+              <div style="font-size:16px; font-weight:900; color:#0056d6;">${idx + 1}번 · ${m.name} 어르신</div>
+              <div style="font-size:13.5px; font-weight:700; color:#334155; margin-top:2px; word-break:keep-all;">📍 ${m.neighborhood}${phoneLabel}</div>
+            </div>
+            <span style="background:#0056d6; color:#ffffff; font-size:13px; font-weight:800; padding:6px 10px; border-radius:9px; white-space:nowrap; flex-shrink:0;">본인 선택</span>
+          </button>
+        `;
+      }).join("");
+
+      box.style.display = "block";
+      box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+      const speechMsg = `같은 성함과 생년월일을 가진 회원이 ${matches.length}분 계십니다. 본인 확인을 위해 거주하시는 동네 이름이나 휴대폰 뒷 네 자리를 말씀하시거나, 아래에서 본인을 눌러주세요.`;
+      setActiveModalVoiceBanner("oneStepLogin", `⚠️ 동명이인 ${matches.length}명 확인 필요 — <strong>거주 동네</strong> 또는 <strong>휴대폰 뒷 4자리</strong>를 말씀하거나 아래에서 선택해 주세요.`, "listening");
+      speakText(speechMsg, () => {
+        if (pendingDuplicateCandidates.length > 0 && document.getElementById("personalLoginOverlay")?.style.display === "flex") {
+          startDuplicateDisambiguateVoice(true);
+        }
+      });
+    }
+
+    function submitDuplicateDisambiguateInput() {
+      if (!pendingDuplicateCandidates || pendingDuplicateCandidates.length === 0) return;
+      const val = (document.getElementById("duplicateVerifyInput")?.value || "").trim();
+      if (!val) {
+        speakText("거주하시는 동네 이름이나 휴대폰 뒷 네 자리를 입력하거나 말씀해 주세요.");
+        return;
+      }
+      const picked = matchCandidateByClue(pendingDuplicateCandidates, val);
+      if (picked) {
+        completeMemberLoginSuccess(picked);
+      } else {
+        const msg = `"${val}" 정보와 일치하는 후보를 찾지 못했습니다. 아래 목록에서 본인 거주 동네와 휴대폰 끝자리를 확인해 눌러주세요.`;
+        setActiveModalVoiceBanner("oneStepLogin", msg, "info");
+        speakText(msg);
+      }
+    }
+
+    async function startDuplicateDisambiguateVoice(isAutoAfterPrompt = false) {
+      if (!pendingDuplicateCandidates || pendingDuplicateCandidates.length === 0) return;
+      const btn = document.getElementById("duplicateVoiceVerifyBtn");
+      const idleLabel = "🎤 거주 동네 또는 휴대폰 뒷 4자리 말하기";
+
+      if (activeMediaStopper && activeMediaTag === "dup-verify") {
+        activeMediaStopper();
+        return;
+      }
+      if (activeRecognition && activeRecognitionTag === "dup-verify") {
+        const spokenSoFar = dictateTurnLatestTranscript.trim();
+        forceReleaseWebSpeech();
+        if (btn) btn.textContent = idleLabel;
+        if (spokenSoFar) {
+          const picked = matchCandidateByClue(pendingDuplicateCandidates, spokenSoFar);
+          if (picked) completeMemberLoginSuccess(picked);
+        }
+        return;
+      }
+
+      if (!isAutoAfterPrompt) {
+        stopAllSpeechAndMic();
+      } else {
+        forceReleaseWebSpeech();
+      }
+
+      if (btn) {
+        btn.textContent = "🔴 동네 또는 뒷 4자리 수신중...";
+        btn.style.background = "linear-gradient(135deg, #dc2626 0%, #ef4444 100%)";
+      }
+      setActiveModalVoiceBanner("oneStepLogin", '🔴 수신중... <strong>거주 동네(예: 상계동)</strong> 또는 <strong>휴대폰 뒷 4자리</strong>를 말씀해 주세요', "listening");
+
+      const resetDupBtn = () => {
+        if (btn) {
+          btn.textContent = idleLabel;
+          btn.style.background = "linear-gradient(135deg, #d97706 0%, #f59e0b 100%)";
+        }
+      };
+
+      if (canUseGeminiAudio() && !isAutoAfterPrompt) {
+        const res = await captureTextWithGeminiAudio({
+          tag: "dup-verify",
+          promptHint: "거주 동네 이름 또는 휴대폰 번호 뒷 4자리",
+          buttonEl: btn,
+          listeningLabel: "🔴 동네 또는 뒷 4자리 수신중...",
+          idleLabel
+        });
+        resetDupBtn();
+        if (res.stoppedExisting || res.cancelled) return;
+        const picked = matchCandidateByClue(pendingDuplicateCandidates, res.text);
+        if (picked) {
+          completeMemberLoginSuccess(picked);
+        } else if (res.text) {
+          setActiveModalVoiceBanner("oneStepLogin", `들린 말씀: <strong>"${res.text}"</strong> — 아래 목록에서 본인을 직접 눌러주세요.`, "info");
+          speakText(`${res.text} 말씀과 정확히 일치하는 후보가 없습니다. 아래 버튼에서 본인을 눌러주세요.`);
+        }
+        return;
+      }
+
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        resetDupBtn();
+        return;
+      }
+
+      const myToken = ++speechRecToken;
+      const rec = new SpeechRecognition();
+      activeRecognition = rec;
+      activeRecognitionTag = "dup-verify";
+      rec.lang = "ko-KR";
+      rec.continuous = false;
+      rec.interimResults = true;
+
+      let gotFinal = false;
+      let latestSpoken = "";
+      dictateTurnLatestTranscript = "";
+
+      const commitDupSpoken = (rawSpoken) => {
+        const clean = String(rawSpoken || "").trim();
+        if (!clean || gotFinal) return;
+        gotFinal = true;
+        clearRecWatchdogTimers();
+        if (activeRecognition === rec) {
+          activeRecognition = null;
+          activeRecognitionTag = "";
+        }
+        resetDupBtn();
+        const picked = matchCandidateByClue(pendingDuplicateCandidates, clean);
+        if (picked) {
+          completeMemberLoginSuccess(picked);
+        } else {
+          setActiveModalVoiceBanner("oneStepLogin", `들린 말씀: <strong>"${clean}"</strong> — 아래 목록에서 본인 동네·끝자리를 눌러주세요.`, "info");
+          speakText(`${clean} 말씀과 일치하는 후보가 없습니다. 아래 목록에서 본인을 직접 눌러주세요.`);
+        }
+      };
+
+      rec.onresult = (e) => {
+        if (myToken !== speechRecToken || gotFinal) return;
+        if (activeRecNoSpeechTimer) {
+          clearTimeout(activeRecNoSpeechTimer);
+          activeRecNoSpeechTimer = null;
+        }
+        let interim = "";
+        let finalText = "";
+        for (let i = e.resultIndex; i < e.results.length; i++) {
+          const piece = e.results[i][0].transcript;
+          if (e.results[i].isFinal) finalText += piece;
+          else interim += piece;
+        }
+        const combined = (finalText || interim).trim();
+        if (combined) {
+          latestSpoken = combined;
+          dictateTurnLatestTranscript = combined;
+          setActiveModalVoiceBanner("oneStepLogin", `🔴 수신중: <strong>"${combined}"</strong>`, "listening");
+        }
+        if (finalText.trim()) {
+          commitDupSpoken(finalText.trim());
+          return;
+        }
+        if (combined) {
+          if (activeRecPostSpeechTimer) clearTimeout(activeRecPostSpeechTimer);
+          activeRecPostSpeechTimer = setTimeout(() => {
+            if (myToken !== speechRecToken || gotFinal) return;
+            if (latestSpoken.trim()) commitDupSpoken(latestSpoken.trim());
+          }, 1900);
+        }
+      };
+
+      rec.onerror = () => {
+        if (myToken !== speechRecToken) return;
+        clearRecWatchdogTimers();
+        if (activeRecognition === rec) {
+          activeRecognition = null;
+          activeRecognitionTag = "";
+        }
+        resetDupBtn();
+      };
+
+      rec.onend = () => {
+        if (myToken !== speechRecToken) return;
+        clearRecWatchdogTimers();
+        if (activeRecognition === rec) {
+          activeRecognition = null;
+          activeRecognitionTag = "";
+        }
+        if (!gotFinal && latestSpoken.trim()) {
+          commitDupSpoken(latestSpoken.trim());
+          return;
+        }
+        resetDupBtn();
+      };
+
+      try {
+        rec.start();
+        activeRecNoSpeechTimer = setTimeout(() => {
+          if (myToken !== speechRecToken || gotFinal || latestSpoken.trim()) return;
+          forceReleaseWebSpeech();
+          resetDupBtn();
+        }, 5000);
+      } catch (err) {
+        forceReleaseWebSpeech();
+        resetDupBtn();
+      }
+    }
+
     async function startOneStepVoiceLogin() {
       const btn = document.getElementById("oneStepVoiceLoginBtn");
       const idleLabel = "🎤 글자 입력 없이 말로 바로 로그인하기";
@@ -8772,19 +9316,28 @@
           return;
         }
         const birth6 = normalizeSpokenBirth6(cleanSpoken);
-        const matched = appState.members.find((m) => cleanSpoken.includes(m.name) && String(m.birth6 || "") === birth6)
-          || appState.members.find((m) => cleanSpoken.includes(m.name));
-        if (matched) {
+        let matches = appState.members.filter((m) => cleanSpoken.includes(m.name) && String(m.birth6 || "") === birth6);
+        if (matches.length === 0) {
+          matches = appState.members.filter((m) => cleanSpoken.includes(m.name));
+        }
+
+        if (matches.length === 1) {
+          const matched = matches[0];
           document.getElementById("loginNameInput").value = matched.name;
           document.getElementById("loginBirth6Input").value = matched.birth6;
           setActiveModalVoiceBanner("oneStepLogin", `✓ 본인 확인됨: <strong>${matched.name}</strong> 어르신 (${matched.birth6})`, "success");
-          submitPersonalLogin();
+          completeMemberLoginSuccess(matched);
+        } else if (matches.length >= 2) {
+          document.getElementById("loginNameInput").value = matches[0].name;
+          document.getElementById("loginBirth6Input").value = matches[0].birth6;
+          showDuplicateDisambiguateStep(matches, cleanSpoken);
         } else {
           setActiveModalVoiceBanner("oneStepLogin", `들린 말씀: <strong>"${cleanSpoken}"</strong> — 일치하는 회원이 없습니다. 아래 칸의 [말하기]로 각각 말씀해 주세요.`, "info");
           speakText(`${cleanSpoken} 말씀과 일치하는 회원을 찾지 못했습니다. 아래 칸에서 성함과 생년월일 여섯 자리를 각각 말씀해 주세요.`);
         }
       }
 
+      hideDuplicateDisambiguateBox();
       continuousVoiceMode = false;
       stopAllSpeechAndMic();
 
@@ -8929,31 +9482,25 @@
         return;
       }
 
-      const matched = appState.members.find(
+      const matches = appState.members.filter(
         (m) => m.name === nameInput && String(m.birth6 || "").trim() === birth6Input
       );
 
-      if (!matched) {
+      if (matches.length === 0) {
+        hideDuplicateDisambiguateBox();
         const msg = "입력하신 성함과 생년월일 6자리가 일치하는 회원 정보가 없습니다. 처음 오셨다면 아래 신규 회원가입을 눌러주세요.";
         speakText(msg);
         alert(msg);
         return;
       }
 
-      if (matched.status === "이용정지") {
-        const msg = "현재 이용정지 상태인 계정입니다. 관리자에게 문의해 주세요.";
-        speakText(msg);
-        alert(msg);
+      if (matches.length === 1) {
+        completeMemberLoginSuccess(matches[0]);
         return;
       }
 
-      localStorage.setItem(SESSION_USER_KEY, matched.id);
-      document.getElementById("loginNameInput").value = "";
-      document.getElementById("loginBirth6Input").value = "";
-      setGlobalTTSState(true);
-      renderAll();
-      switchTab("friends", false);
-      readFriendsSummaryAloud(`${matched.name} 어르신, 동네벗에 오신 것을 환영합니다. 동네벗 찾기 화면입니다. `);
+      // 2명 이상 중복 시에만 2차 확인(거주 동네 또는 휴대폰 뒷 4자리) 분기
+      showDuplicateDisambiguateStep(matches);
     }
 
     function logoutMyAccount() {
@@ -8962,6 +9509,7 @@
       if (!confirm(`${me.name} 어르신 계정에서 로그아웃하시겠습니까?`)) return;
       selectedMainGiftNames.clear();
       mainGiftSelectionInitialized = false;
+      hideDuplicateDisambiguateBox();
       localStorage.removeItem(SESSION_USER_KEY);
       renderAll();
       speakText("로그아웃되었습니다. 다시 이용하시려면 본인 성함과 생년월일 6자리로 로그인해 주세요.");
@@ -8977,13 +9525,15 @@
       document.getElementById("editNeighborhood").value = me.neighborhood;
       document.getElementById("editLat").value = me.lat;
       document.getElementById("editLng").value = me.lng;
+      const editPhoneEl = document.getElementById("editPhone");
+      if (editPhoneEl) editPhoneEl.value = me.phone || me.phoneLast4 || "";
       document.getElementById("editHobby").value = me.hobby || "";
       document.getElementById("editHideBirthday").checked = !!me.hideBirthday;
       renderRegisteredCardBanner();
       renderEditMyBuddiesList();
       document.getElementById("editPostcodeWrap").style.display = "none";
       document.getElementById("editProfileModal").style.display = "flex";
-      speakText("내 정보 수정 화면입니다. 거주지 주소나 생일 공개 여부를 변경하실 수 있습니다.");
+      speakText("내 정보 수정 화면입니다. 거주지 주소, 휴대폰 번호, 생일 공개 여부를 변경하실 수 있습니다.");
     }
 
     function openEditAddressSearch() {
@@ -9039,6 +9589,12 @@
       me.neighborhood = document.getElementById("editNeighborhood").value.trim() || me.neighborhood;
       me.lat = parseFloat(document.getElementById("editLat").value) || me.lat;
       me.lng = parseFloat(document.getElementById("editLng").value) || me.lng;
+      const rawPhone = (document.getElementById("editPhone")?.value || "").trim();
+      if (rawPhone) {
+        const last4 = extractPhoneLast4(rawPhone);
+        me.phone = formatPhoneDigits(rawPhone) || rawPhone;
+        if (last4) me.phoneLast4 = last4;
+      }
       me.hobby = document.getElementById("editHobby").value.trim() || me.hobby;
       me.hideBirthday = document.getElementById("editHideBirthday").checked;
       saveState(appState);
@@ -9090,8 +9646,11 @@
     }
 
     function openSignupModal() {
+      hideDuplicateDisambiguateBox();
       document.getElementById("daumPostcodeWrap").style.display = "none";
       document.querySelectorAll('input[name="regGender"]').forEach((r) => { r.checked = false; });
+      const regPhoneEl = document.getElementById("regPhone");
+      if (regPhoneEl) regPhoneEl.value = "";
       document.getElementById("signupModal").style.display = "flex";
       speakText("회원가입 화면입니다. 각 항목 옆 말하기 버튼을 누르시면 음성으로 입력하실 수 있습니다.");
     }
@@ -9110,6 +9669,8 @@
       const neighborhood = document.getElementById("regNeighborhood").value.trim();
       const lat = parseFloat(document.getElementById("regLat").value);
       const lng = parseFloat(document.getElementById("regLng").value);
+      const rawPhone = (document.getElementById("regPhone")?.value || "").trim();
+      const phoneLast4 = extractPhoneLast4(rawPhone);
       const hobby = document.getElementById("regHobby").value.trim() || "산책, 건강관리";
 
       if (!name) {
@@ -9139,9 +9700,11 @@
         return;
       }
 
-      const age = CURRENT_YEAR - parsed.fullYear;
+      const curYearNow = getCurrentYear();
+      const maxBirthYearNow = getMaxEligibleBirthYear();
+      const age = curYearNow - parsed.fullYear;
       if (age < 60) {
-        const msg = `동네벗은 만 60세 이상(1966년 이전 출생) 어르신 전용 서비스입니다. 입력하신 나이는 만 ${age}세입니다.`;
+        const msg = `동네벗은 만 60세 이상(${maxBirthYearNow}년 이전 출생) 어르신 전용 서비스입니다. 입력하신 나이는 만 ${age}세입니다.`;
         speakText(msg);
         alert(msg);
         return;
@@ -9154,6 +9717,17 @@
         return;
       }
 
+      if (rawPhone && !phoneLast4) {
+        const msg = "휴대폰 번호는 뒷 4자리 이상 숫자로 입력하거나 말씀해 주세요.";
+        speakText(msg);
+        alert(msg);
+        return;
+      }
+
+      const sameNameBirthMembers = appState.members.filter(
+        (m) => m.name === name && String(m.birth6 || "").trim() === birth6Raw
+      );
+
       const newMember = {
         id: "M" + Date.now(),
         name,
@@ -9165,6 +9739,8 @@
         neighborhood,
         lat,
         lng,
+        phone: rawPhone ? (formatPhoneDigits(rawPhone) || rawPhone) : "",
+        phoneLast4: phoneLast4 || "",
         hobby,
         status: "정상"
       };
@@ -9178,7 +9754,10 @@
 
       const calLabel = calendarType === "lunar" ? "음력" : "양력";
       const privacyLabel = hideBirthday ? "친구들에게 생일은 알리지 않도록 설정되었으며, " : `${calLabel} 생일에 맞춰 친구들에게 알림이 전달되며, `;
-      readFriendsSummaryAloud(`${name} 어르신, ${privacyLabel}${neighborhood} 위치 기준으로 회원가입이 완료되었습니다. 동네벗 찾기 화면입니다. `);
+      const dupNoticeSpeech = sameNameBirthMembers.length > 0
+        ? `같은 성함과 생년월일을 가진 회원이 이미 등록되어 있어, 앞으로 로그인하실 때 거주 동네${phoneLast4 ? ` 또는 휴대폰 뒷자리 ${phoneLast4}번` : ""}으로 구분해 드립니다. `
+        : "";
+      readFriendsSummaryAloud(`${name} 어르신, ${dupNoticeSpeech}${privacyLabel}${neighborhood} 위치 기준으로 회원가입이 완료되었습니다. 동네벗 찾기 화면입니다. `);
     }
 
     if ("serviceWorker" in navigator && location.protocol === "https:") {

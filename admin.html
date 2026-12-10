@@ -404,7 +404,7 @@
       <div class="panel-header">
         <h2>전체 회원 통합 관리 (관리자 전용)</h2>
         <div class="control-row">
-          <input id="memberSearchInput" type="text" placeholder="이름 또는 거주 동네 검색" oninput="renderMembersTable()" style="width:210px;" />
+          <input id="memberSearchInput" type="text" placeholder="이름 · 동네 · 휴대폰 뒷자리 검색" oninput="renderMembersTable()" style="width:230px;" />
           <select id="memberStatusFilter" onchange="renderMembersTable()">
             <option value="ALL">전체 상태</option>
             <option value="정상">정상 회원만</option>
@@ -497,7 +497,7 @@
   <script>
     const STORAGE_KEY = "DONGNEBEOT_APP_STATE_V5";
     const ADMIN_PWD_KEY = "DONGNEBEOT_ADMIN_PASSWORD_V1";
-    const CURRENT_YEAR = 2026;
+    const CURRENT_YEAR = new Date().getFullYear();
     let appState = null;
 
     function getStoredAdminPassword() {
@@ -883,7 +883,7 @@
 
       const filtered = appState.members.filter((m) => {
         const matchStatus = statusFilter === "ALL" || m.status === statusFilter;
-        const matchKeyword = !keyword || m.name.includes(keyword) || (m.neighborhood || "").includes(keyword) || (m.hobby || "").includes(keyword);
+        const matchKeyword = !keyword || m.name.includes(keyword) || (m.neighborhood || "").includes(keyword) || (m.hobby || "").includes(keyword) || (m.phone || "").includes(keyword) || (m.phoneLast4 || "").includes(keyword);
         return matchStatus && matchKeyword;
       });
 
@@ -894,7 +894,7 @@
 
       tbody.innerHTML = filtered.map((m) => {
         const b6 = String(m.birth6 || "");
-        const fullYear = b6.length === 6 ? (parseInt(b6.slice(0,2),10) <= 26 ? 2000 + parseInt(b6.slice(0,2),10) : 1900 + parseInt(b6.slice(0,2),10)) : m.birthYear;
+        const fullYear = b6.length === 6 ? (parseInt(b6.slice(0,2),10) <= (new Date().getFullYear() % 100) ? 2000 + parseInt(b6.slice(0,2),10) : 1900 + parseInt(b6.slice(0,2),10)) : m.birthYear;
         const bM = b6.length === 6 ? parseInt(b6.slice(2,4),10) : 1;
         const bD = b6.length === 6 ? parseInt(b6.slice(4,6),10) : 1;
         const cal = m.calendarType === "lunar" ? "음력" : "양력";
@@ -906,7 +906,7 @@
         return `
           <tr>
             <td>${m.id}</td>
-            <td><strong>${m.name}</strong> ${m.gender === 'female' ? '<span class="badge" style="background:#fdf2f8; color:#be185d;">여</span>' : (m.gender === 'male' ? '<span class="badge" style="background:#eff6ff; color:#1d4ed8;">남</span>' : '')}${bdayTag}</td>
+            <td><strong>${m.name}</strong> ${m.gender === 'female' ? '<span class="badge" style="background:#fdf2f8; color:#be185d;">여</span>' : (m.gender === 'male' ? '<span class="badge" style="background:#eff6ff; color:#1d4ed8;">남</span>' : '')}${bdayTag}${m.phone || m.phoneLast4 ? `<br/><span style="font-size:12px; color:#475569;">📱 ${m.phone || ('끝자리 ' + m.phoneLast4)}</span>` : ''}</td>
             <td>${b6 ? `${b6} (${cal} ${bM}/${bD})` : `${fullYear}년생`} · 만 ${age}세<br/>${privacyTag}</td>
             <td>${m.neighborhood}<br/><span style="font-size:12px; color:#64748b;">(${Number(m.lat).toFixed(4)}, ${Number(m.lng).toFixed(4)})</span></td>
             <td>${m.hobby}</td>
