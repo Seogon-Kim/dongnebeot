@@ -1409,6 +1409,14 @@
       cursor: pointer;
       white-space: nowrap;
       flex-shrink: 0;
+      transition: all 0.15s;
+    }
+    .mini-mic-btn.listening {
+      background: #dc2626 !important;
+      color: #ffffff !important;
+      border-color: #b91c1c !important;
+      box-shadow: 0 3px 10px rgba(220, 38, 38, 0.35);
+      animation: pulseMic 1.1s infinite;
     }
 
     /* =========================================================
@@ -2653,9 +2661,10 @@
           개인정보 보호를 위해 <strong>본인 성함과 생년월일 6자리</strong>를 입력하시거나 말씀하셔야 접속됩니다.
         </p>
       </div>
-      <button type="button" id="oneStepVoiceLoginBtn" onclick="startOneStepVoiceLogin()" style="width:100%; padding:16px 14px; background:linear-gradient(135deg, #059669 0%, #10b981 100%); color:#fff; border:none; border-radius:16px; font-size:19px; font-weight:800; cursor:pointer; margin-bottom:14px; box-shadow:0 6px 16px rgba(5,150,105,0.28);">
+      <button type="button" id="oneStepVoiceLoginBtn" onclick="startOneStepVoiceLogin()" style="width:100%; padding:16px 14px; background:linear-gradient(135deg, #059669 0%, #10b981 100%); color:#fff; border:none; border-radius:16px; font-size:19px; font-weight:800; cursor:pointer; margin-bottom:10px; box-shadow:0 6px 16px rgba(5,150,105,0.28);">
         🎤 글자 입력 없이 말로 바로 로그인하기
       </button>
+      <div id="loginVoiceStatusBanner" style="display:none; background:#fef2f2; border:2px solid #fca5a5; color:#b91c1c; border-radius:13px; padding:10px 12px; margin-bottom:12px; font-size:15px; font-weight:800; text-align:center; line-height:1.45; word-break:keep-all;"></div>
       <div class="form-field">
         <label>본인 성함</label>
         <div class="field-voice-row">
@@ -2758,6 +2767,7 @@
   <div id="signupModal" class="modal-overlay">
     <div class="modal-card" style="max-height:92vh; overflow-y:auto;">
       <h3 class="modal-title" style="font-size:22px;">만 60세 이상 음성 회원가입</h3>
+      <div id="signupVoiceStatusBanner" style="display:none; background:#fef2f2; border:2px solid #fca5a5; color:#b91c1c; border-radius:12px; padding:9px 11px; margin-bottom:10px; font-size:14.5px; font-weight:800; text-align:center; line-height:1.45; word-break:keep-all;"></div>
       <div class="form-field">
         <label>성함</label>
         <div class="field-voice-row">
@@ -3780,6 +3790,9 @@
       resetMainMicIdleUI();
       if (typeof resetGreetingVoiceBtnUI === "function") {
         resetGreetingVoiceBtnUI();
+      }
+      if (typeof resetAllDictateButtonsUI === "function") {
+        resetAllDictateButtonsUI();
       }
     }
 
@@ -8159,10 +8172,65 @@
       return digitsOnly;
     }
 
+    let activeDictateInputId = "";
+    let dictateTurnLatestTranscript = "";
+
+    function setActiveModalVoiceBanner(targetInputId, msgText, mode = "listening") {
+      const loginOverlay = document.getElementById("personalLoginOverlay");
+      const signupModal = document.getElementById("signupModal");
+      let bannerEl = null;
+
+      if (targetInputId === "loginNameInput" || targetInputId === "loginBirth6Input" || targetInputId === "oneStepLogin" || (loginOverlay && loginOverlay.style.display === "flex")) {
+        bannerEl = document.getElementById("loginVoiceStatusBanner");
+      } else if (signupModal && signupModal.style.display === "flex") {
+        bannerEl = document.getElementById("signupVoiceStatusBanner");
+      }
+
+      if (!bannerEl) return;
+      if (!msgText) {
+        bannerEl.style.display = "none";
+        return;
+      }
+      bannerEl.style.display = "block";
+      if (mode === "listening") {
+        bannerEl.style.background = "#fef2f2";
+        bannerEl.style.borderColor = "#fca5a5";
+        bannerEl.style.color = "#b91c1c";
+      } else if (mode === "success") {
+        bannerEl.style.background = "#ecfdf5";
+        bannerEl.style.borderColor = "#6ee7b7";
+        bannerEl.style.color = "#047857";
+      } else {
+        bannerEl.style.background = "#eff6ff";
+        bannerEl.style.borderColor = "#93c5fd";
+        bannerEl.style.color = "#1e40af";
+      }
+      bannerEl.innerHTML = msgText;
+    }
+
+    function resetAllDictateButtonsUI() {
+      activeDictateInputId = "";
+      dictateTurnLatestTranscript = "";
+      document.querySelectorAll(".mini-mic-btn").forEach((b) => {
+        b.textContent = "🎤 말하기";
+        b.classList.remove("listening");
+      });
+      const oneStepBtn = document.getElementById("oneStepVoiceLoginBtn");
+      if (oneStepBtn) {
+        oneStepBtn.textContent = "🎤 글자 입력 없이 말로 바로 로그인하기";
+        oneStepBtn.style.background = "linear-gradient(135deg, #059669 0%, #10b981 100%)";
+        oneStepBtn.style.boxShadow = "0 6px 16px rgba(5,150,105,0.28)";
+      }
+    }
+
     async function dictateField(inputId, promptSpeech) {
+      const inputEl = document.getElementById(inputId);
+      const btnEl = inputEl?.parentElement?.querySelector(".mini-mic-btn") || null;
+
       const applyDictatedValue = (rawVal) => {
         let val = String(rawVal || "").trim();
         if (!val) {
+          setActiveModalVoiceBanner(inputId, "목소리가 잘 들리지 않았어요. <strong>[말하기]</strong> 버튼을 다시 누르고 말씀해 주세요.", "info");
           speakText("목소리가 잘 들리지 않았어요. 다시 눌러서 말씀해 주세요.");
           return;
         }
@@ -8182,27 +8250,65 @@
             if (g) g.checked = true;
           }
           val = normalizeSpokenBirth6(val);
-          document.getElementById(inputId).value = val;
+          if (inputEl) inputEl.value = val;
           const calType = document.querySelector('input[name="regCalType"]:checked')?.value === "lunar" ? "음력" : "양력";
+          setActiveModalVoiceBanner(inputId, `✓ 수신 완료: <strong>${val}</strong> (6자리 입력됨)`, "success");
           speakText(`${calType} 생년월일 ${val} 으로 입력되었습니다.`);
           return;
         }
-        document.getElementById(inputId).value = val;
+        if (inputEl) inputEl.value = val;
         if (inputId === "allMyBuddiesSearchInput") renderAllMyBuddiesModalList();
         if (inputId === "distantBuddyQueryInput") renderDistantBuddySearchResults();
+        setActiveModalVoiceBanner(inputId, `✓ 수신 완료: <strong>"${val}"</strong>`, "success");
         speakText(`${val} 으로 입력되었습니다.`);
       };
 
+      // 이미 Gemini 오디오로 해당 항목 녹음 중이면 재클릭 시 즉시 종료·전송
+      if (activeMediaStopper && activeMediaTag === `dictate-${inputId}`) {
+        activeMediaStopper();
+        return;
+      }
+
+      // 이미 브라우저 음성인식으로 해당 항목을 수신 중이면 재클릭 시 즉시 확정 또는 중지
+      if (activeRecognition && activeRecognitionTag === `dictate-${inputId}`) {
+        const spokenSoFar = dictateTurnLatestTranscript.trim();
+        forceReleaseWebSpeech();
+        resetAllDictateButtonsUI();
+        if (spokenSoFar) {
+          applyDictatedValue(spokenSoFar);
+        } else {
+          setActiveModalVoiceBanner(inputId, "음성 수신을 멈췄습니다. 다시 누르시면 말씀하실 수 있습니다.", "info");
+        }
+        return;
+      }
+
+      continuousVoiceMode = false;
+      stopAllSpeechAndMic();
+
+      activeDictateInputId = inputId;
+      dictateTurnLatestTranscript = "";
+      if (btnEl) {
+        btnEl.textContent = "🔴 수신중...";
+        btnEl.classList.add("listening");
+      }
+      const fieldHintExample = inputId === "loginNameInput"
+        ? '본인 성함을 말씀해 주세요 (예: <strong>"김서곤"</strong>)'
+        : (inputId === "loginBirth6Input"
+          ? '생년월일 여섯 자리를 말씀해 주세요 (예: <strong>"660515"</strong> 또는 <strong>"66년 5월 15일"</strong>)'
+          : promptSpeech);
+      setActiveModalVoiceBanner(inputId, `🔴 수신중... ${fieldHintExample}`, "listening");
+      const capEl = document.getElementById("noticeText");
+      if (capEl) capEl.textContent = `🔴 수신중... ${promptSpeech}`;
+
       if (canUseGeminiAudio()) {
-        const inputEl = document.getElementById(inputId);
-        const btnEl = inputEl?.parentElement?.querySelector(".mini-mic-btn") || null;
         const res = await captureTextWithGeminiAudio({
           tag: `dictate-${inputId}`,
           promptHint: promptSpeech,
           buttonEl: btnEl,
-          listeningLabel: "🔴 듣는 중",
+          listeningLabel: "🔴 수신중...",
           idleLabel: "🎤 말하기"
         });
+        resetAllDictateButtonsUI();
         if (res.stoppedExisting || res.cancelled) return;
         applyDictatedValue(res.text);
         return;
@@ -8210,15 +8316,118 @@
 
       const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SpeechRecognition) {
+        resetAllDictateButtonsUI();
+        setActiveModalVoiceBanner(inputId, "현재 브라우저는 음성 인식을 지원하지 않습니다. 왼쪽 칸에 직접 입력해 주세요.", "info");
         alert("음성 인식이 지원되지 않는 브라우저입니다.");
         return;
       }
-      speakText(promptSpeech, () => {
-        const rec = new SpeechRecognition();
-        rec.lang = "ko-KR";
-        rec.onresult = (e) => applyDictatedValue(e.results[0][0].transcript);
+
+      const myToken = ++speechRecToken;
+      const rec = new SpeechRecognition();
+      activeRecognition = rec;
+      activeRecognitionTag = `dictate-${inputId}`;
+      rec.lang = "ko-KR";
+      rec.continuous = false;
+      rec.interimResults = true;
+
+      let gotFinal = false;
+      let latestSpoken = "";
+
+      const commitDictation = (rawSpoken) => {
+        const clean = String(rawSpoken || "").trim();
+        if (!clean || gotFinal) return;
+        gotFinal = true;
+        clearRecWatchdogTimers();
+        if (activeRecognition === rec) {
+          activeRecognition = null;
+          activeRecognitionTag = "";
+        }
+        resetAllDictateButtonsUI();
+        applyDictatedValue(clean);
+      };
+
+      rec.onresult = (event) => {
+        if (myToken !== speechRecToken || gotFinal) return;
+        if (activeRecNoSpeechTimer) {
+          clearTimeout(activeRecNoSpeechTimer);
+          activeRecNoSpeechTimer = null;
+        }
+        let interim = "";
+        let finalText = "";
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          const piece = event.results[i][0].transcript;
+          if (event.results[i].isFinal) finalText += piece;
+          else interim += piece;
+        }
+        const combined = (finalText || interim).trim();
+        if (combined) {
+          latestSpoken = combined;
+          dictateTurnLatestTranscript = combined;
+          setActiveModalVoiceBanner(inputId, `🔴 수신중: <strong>"${combined}"</strong>`, "listening");
+        }
+        if (finalText.trim()) {
+          commitDictation(finalText.trim());
+          return;
+        }
+        if (combined) {
+          if (activeRecPostSpeechTimer) clearTimeout(activeRecPostSpeechTimer);
+          activeRecPostSpeechTimer = setTimeout(() => {
+            if (myToken !== speechRecToken || gotFinal) return;
+            if (latestSpoken.trim()) {
+              commitDictation(latestSpoken.trim());
+            }
+          }, 1900);
+        }
+      };
+
+      rec.onerror = (event) => {
+        if (myToken !== speechRecToken) return;
+        clearRecWatchdogTimers();
+        if (activeRecognition === rec) {
+          activeRecognition = null;
+          activeRecognitionTag = "";
+        }
+        resetAllDictateButtonsUI();
+        const errCode = event && event.error ? String(event.error) : "";
+        if (!gotFinal) {
+          if (errCode === "not-allowed" || errCode === "service-not-allowed") {
+            setActiveModalVoiceBanner(inputId, "마이크 권한이 차단되어 있습니다. 브라우저 주소창 옆 마이크를 허용하거나 직접 입력해 주세요.", "info");
+          } else {
+            setActiveModalVoiceBanner(inputId, "음성이 감지되지 않았습니다. <strong>[말하기]</strong> 버튼을 다시 누르고 말씀해 주세요.", "info");
+          }
+        }
+      };
+
+      rec.onend = () => {
+        if (myToken !== speechRecToken) return;
+        clearRecWatchdogTimers();
+        if (activeRecognition === rec) {
+          activeRecognition = null;
+          activeRecognitionTag = "";
+        }
+        if (!gotFinal && latestSpoken.trim()) {
+          commitDictation(latestSpoken.trim());
+          return;
+        }
+        if (!gotFinal) {
+          resetAllDictateButtonsUI();
+          setActiveModalVoiceBanner(inputId, "음성 입력 대기 중입니다. <strong>[말하기]</strong> 버튼을 누르고 말씀해 주세요.", "info");
+        }
+      };
+
+      try {
         rec.start();
-      });
+        activeRecNoSpeechTimer = setTimeout(() => {
+          if (myToken !== speechRecToken || gotFinal || latestSpoken.trim()) return;
+          forceReleaseWebSpeech();
+          resetAllDictateButtonsUI();
+          setActiveModalVoiceBanner(inputId, "5초 동안 음성이 없어 대기 상태로 돌아왔습니다. <strong>[말하기]</strong>를 다시 누르고 말씀해 주세요.", "info");
+        }, 5000);
+      } catch (err) {
+        forceReleaseWebSpeech();
+        resetAllDictateButtonsUI();
+        setActiveModalVoiceBanner(inputId, "마이크를 다시 준비했습니다. <strong>[말하기]</strong> 버튼을 한 번 더 눌러주세요.", "info");
+      }
     }
 
     const DONG_COORDS_DB = {
@@ -8398,9 +8607,26 @@
       const btn = document.getElementById("oneStepVoiceLoginBtn");
       const idleLabel = "🎤 글자 입력 없이 말로 바로 로그인하기";
 
-      const handleSpokenLogin = (spoken) => {
+      if (activeMediaStopper && activeMediaTag === "voice-login") {
+        activeMediaStopper();
+        return;
+      }
+      if (activeRecognition && activeRecognitionTag === "voice-login") {
+        const spokenSoFar = dictateTurnLatestTranscript.trim();
+        forceReleaseWebSpeech();
+        resetAllDictateButtonsUI();
+        if (spokenSoFar) {
+          handleSpokenLoginHelper(spokenSoFar);
+        } else {
+          setActiveModalVoiceBanner("oneStepLogin", "음성 수신을 멈췄습니다. 다시 누르시면 말씀하실 수 있습니다.", "info");
+        }
+        return;
+      }
+
+      function handleSpokenLoginHelper(spoken) {
         const cleanSpoken = String(spoken || "").trim();
         if (!cleanSpoken) {
+          setActiveModalVoiceBanner("oneStepLogin", "성함과 생년월일이 잘 들리지 않았습니다. 버튼을 다시 누르고 말씀해 주세요.", "info");
           speakText("성함과 생년월일이 잘 들리지 않았습니다. 버튼을 다시 누르고 말씀해 주세요.");
           return;
         }
@@ -8410,40 +8636,145 @@
         if (matched) {
           document.getElementById("loginNameInput").value = matched.name;
           document.getElementById("loginBirth6Input").value = matched.birth6;
+          setActiveModalVoiceBanner("oneStepLogin", `✓ 본인 확인됨: <strong>${matched.name}</strong> 어르신 (${matched.birth6})`, "success");
           submitPersonalLogin();
         } else {
-          speakText(`"${cleanSpoken}" 말씀과 일치하는 회원을 찾지 못했습니다. 아래 칸에서 성함과 생년월일 여섯 자리를 각각 말씀해 주세요.`);
+          setActiveModalVoiceBanner("oneStepLogin", `들린 말씀: <strong>"${cleanSpoken}"</strong> — 일치하는 회원이 없습니다. 아래 칸의 [말하기]로 각각 말씀해 주세요.`, "info");
+          speakText(`${cleanSpoken} 말씀과 일치하는 회원을 찾지 못했습니다. 아래 칸에서 성함과 생년월일 여섯 자리를 각각 말씀해 주세요.`);
         }
-      };
+      }
+
+      continuousVoiceMode = false;
+      stopAllSpeechAndMic();
+
+      if (btn) {
+        btn.textContent = "🔴 성함과 생년월일 수신중... (끝나면 다시 누르기)";
+        btn.style.background = "linear-gradient(135deg, #dc2626 0%, #ef4444 100%)";
+        btn.style.boxShadow = "0 6px 16px rgba(220,38,38,0.35)";
+      }
+      setActiveModalVoiceBanner("oneStepLogin", '🔴 수신중... 본인 성함과 생년월일을 한 번에 말씀해 주세요 (예: <strong>"김서곤, 66년 5월 15일"</strong>)', "listening");
 
       if (canUseGeminiAudio()) {
         const res = await captureTextWithGeminiAudio({
           tag: "voice-login",
-          promptHint: "본인 성함과 생년월일 6자리 (예: 김영수, 58년 5월 15일)",
+          promptHint: "본인 성함과 생년월일 6자리 (예: 김서곤, 66년 5월 15일)",
           buttonEl: btn,
-          listeningLabel: "🔴 성함과 생년월일 듣는 중... (끝나면 다시 누르기)",
+          listeningLabel: "🔴 성함과 생년월일 수신중... (끝나면 다시 누르기)",
           idleLabel
         });
+        resetAllDictateButtonsUI();
         if (res.stoppedExisting || res.cancelled) return;
-        handleSpokenLogin(res.text);
+        handleSpokenLoginHelper(res.text);
         return;
       }
 
       const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SpeechRecognition) {
+        resetAllDictateButtonsUI();
         alert("음성 인식이 지원되지 않는 브라우저입니다. 아래 입력칸을 이용해 주세요.");
         return;
       }
-      speakText("본인 성함과 생년월일을 한 번에 말씀해 주세요. 예: 김영수, 오팔년 오월 십오일", () => {
-        if (btn) btn.textContent = "🔴 성함과 생년월일을 듣고 있습니다...";
-        const rec = new SpeechRecognition();
-        rec.lang = "ko-KR";
-        rec.onresult = (e) => handleSpokenLogin(e.results[0][0].transcript);
-        rec.onend = () => {
-          if (btn) btn.textContent = idleLabel;
-        };
+
+      const myToken = ++speechRecToken;
+      const rec = new SpeechRecognition();
+      activeRecognition = rec;
+      activeRecognitionTag = "voice-login";
+      rec.lang = "ko-KR";
+      rec.continuous = false;
+      rec.interimResults = true;
+
+      let gotFinal = false;
+      let latestSpoken = "";
+      dictateTurnLatestTranscript = "";
+
+      const commitOneStep = (rawText) => {
+        const clean = String(rawText || "").trim();
+        if (!clean || gotFinal) return;
+        gotFinal = true;
+        clearRecWatchdogTimers();
+        if (activeRecognition === rec) {
+          activeRecognition = null;
+          activeRecognitionTag = "";
+        }
+        resetAllDictateButtonsUI();
+        handleSpokenLoginHelper(clean);
+      };
+
+      rec.onresult = (e) => {
+        if (myToken !== speechRecToken || gotFinal) return;
+        if (activeRecNoSpeechTimer) {
+          clearTimeout(activeRecNoSpeechTimer);
+          activeRecNoSpeechTimer = null;
+        }
+        let interim = "";
+        let finalText = "";
+        for (let i = e.resultIndex; i < e.results.length; i++) {
+          const piece = e.results[i][0].transcript;
+          if (e.results[i].isFinal) finalText += piece;
+          else interim += piece;
+        }
+        const combined = (finalText || interim).trim();
+        if (combined) {
+          latestSpoken = combined;
+          dictateTurnLatestTranscript = combined;
+          setActiveModalVoiceBanner("oneStepLogin", `🔴 수신중: <strong>"${combined}"</strong>`, "listening");
+        }
+        if (finalText.trim()) {
+          commitOneStep(finalText.trim());
+          return;
+        }
+        if (combined) {
+          if (activeRecPostSpeechTimer) clearTimeout(activeRecPostSpeechTimer);
+          activeRecPostSpeechTimer = setTimeout(() => {
+            if (myToken !== speechRecToken || gotFinal) return;
+            if (latestSpoken.trim()) commitOneStep(latestSpoken.trim());
+          }, 2100);
+        }
+      };
+
+      rec.onerror = () => {
+        if (myToken !== speechRecToken) return;
+        clearRecWatchdogTimers();
+        if (activeRecognition === rec) {
+          activeRecognition = null;
+          activeRecognitionTag = "";
+        }
+        resetAllDictateButtonsUI();
+        if (!gotFinal) {
+          setActiveModalVoiceBanner("oneStepLogin", "음성이 감지되지 않았습니다. 다시 누르시거나 아래 칸에 입력해 주세요.", "info");
+        }
+      };
+
+      rec.onend = () => {
+        if (myToken !== speechRecToken) return;
+        clearRecWatchdogTimers();
+        if (activeRecognition === rec) {
+          activeRecognition = null;
+          activeRecognitionTag = "";
+        }
+        if (!gotFinal && latestSpoken.trim()) {
+          commitOneStep(latestSpoken.trim());
+          return;
+        }
+        if (!gotFinal) {
+          resetAllDictateButtonsUI();
+          setActiveModalVoiceBanner("oneStepLogin", "음성 입력 대기 중입니다. 버튼을 누르고 말씀해 주세요.", "info");
+        }
+      };
+
+      try {
         rec.start();
-      });
+        activeRecNoSpeechTimer = setTimeout(() => {
+          if (myToken !== speechRecToken || gotFinal || latestSpoken.trim()) return;
+          forceReleaseWebSpeech();
+          resetAllDictateButtonsUI();
+          setActiveModalVoiceBanner("oneStepLogin", "5초 동안 음성이 없어 대기 상태로 돌아왔습니다. 다시 누르고 말씀해 주세요.", "info");
+        }, 5000);
+      } catch (err) {
+        forceReleaseWebSpeech();
+        resetAllDictateButtonsUI();
+        setActiveModalVoiceBanner("oneStepLogin", "마이크를 다시 준비했습니다. 버튼을 한 번 더 눌러주세요.", "info");
+      }
     }
 
     function submitPersonalLogin() {
