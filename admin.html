@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>동네벗 관리자 통합 관제 시스템</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+    }
+    body {
+      margin: 0;
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+    .header {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 18px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+    }
+    .header-actions {
+      display: flex;
+      gap: 10px;
+    }
+    .btn {
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+    }
+    .btn-primary {
+      background: #0056d6;
+      color: #ffffff;
+      border-color: #0056d6;
+    }
+    .btn-danger {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #dc2626;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 24px auto;
+      padding: 0 20px;
+    }
+
+    /* 요약 카드 */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .kpi-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 18px 20px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+    .kpi-label {
+      font-size: 14px;
+      color: #64748b;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .kpi-value {
+      font-size: 28px;
+      font-weight: 800;
+      color: #0056d6;
+    }
+
+    /* 섹션 카드 */
+    .panel {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 22px;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1.5px solid #e2e8f0;
+    }
+    .panel-header h2 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 15px;
+    }
+    th, td {
+      padding: 12px 10px;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    th {
+      background: #f8fafc;
+      font-weight: 800;
+      color: #334155;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .badge-blue {
+      background: #eff6ff;
+      color: #0056d6;
+    }
+    .badge-green {
+      background: #ecfdf5;
+      color: #047857;
+    }
+    .badge-red {
+      background: #fef2f2;
+      color: #dc2626;
+    }
+
+    .control-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    input[type="text"], input[type="password"], select {
+      padding: 9px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+
+    /* 로그인 게이트 */
+    .login-gate {
+      position: fixed;
+      inset: 0;
+      background: #0f172a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+    .login-box {
+      background: #ffffff;
+      padding: 32px;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    }
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      justify-content: center;
+      align-items: center;
+      z-index: 9998;
+      padding: 16px;
+    }
+    .modal-card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 26px;
+      width: 100%;
+      max-width: 430px;
+      border: 2px solid #cbd5e1;
+      box-shadow: 0 18px 36px rgba(15, 23, 42, 0.25);
+    }
+    .form-group {
+      margin-bottom: 14px;
+      text-align: left;
+    }
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 800;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 11px 12px;
+      font-size: 15px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 관리자 비밀번호 게이트 -->
+  <div id="loginGate" class="login-gate">
+    <div class="login-box">
+      <div style="display:inline-block; background:#eff6ff; color:#0056d6; font-size:12px; font-weight:800; padding:4px 12px; border-radius:999px; margin-bottom:8px;">ADMIN CONSOLE</div>
+      <h2 style="margin:0 0 8px 0; color:#0f172a; font-size:23px;">동네벗 관리자 로그인</h2>
+      <p id="loginGateHint" style="font-size:14px; color:#64748b; margin-bottom:18px; line-height:1.5;">초기 비밀번호는 <strong>1234</strong> 입니다.<br/>로그인 후 상단에서 비밀번호를 변경할 수 있습니다.</p>
+      <input id="adminPwdInput" type="password" placeholder="관리자 비밀번호 입력" style="width:100%; padding:12px; font-size:15px; margin-bottom:12px;" onkeydown="if(event.key==='Enter') checkAdminLogin()" />
+      <button class="btn btn-primary" style="width:100%; padding:12px; font-size:15px;" onclick="checkAdminLogin()">관리자 화면 열기</button>
+    </div>
+  </div>
+
+  <div class="header">
+    <h1>동네벗 관리자 통합 관제 시스템</h1>
+    <div class="header-actions">
+      <button class="btn" style="background:#fef3c7; border-color:#f59e0b; color:#92400e;" onclick="openChangePwdModal()">🔐 비밀번호 변경</button>
+      <button class="btn" onclick="location.href='index.html'">공개용 앱 화면으로 이동</button>
+      <button class="btn btn-primary" onclick="refreshFromStorage()">실시간 새로고침</button>
+      <button class="btn" style="background:#334155; color:#ffffff; border-color:#475569;" onclick="logoutAdmin()">🔒 로그아웃</button>
+    </div>
+  </div>
+
+  <!-- 관리자 비밀번호 변경 모달 -->
+  <div id="changePwdModal" class="modal-overlay">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h3 style="margin:0; font-size:20px; font-weight:800; color:#0f172a;">🔐 관리자 비밀번호 변경</h3>
+        <button type="button" onclick="closeChangePwdModal()" style="background:none; border:none; font-size:20px; font-weight:800; cursor:pointer; color:#64748b;">✕</button>
+      </div>
+      <p style="font-size:13.5px; color:#475569; margin:0 0 16px 0; line-height:1.5;">
+        보안을 위해 초기 비밀번호(1234)에서 새로운 비밀번호로 변경해 주세요. 변경 즉시 적용됩니다.
+      </p>
+      <div class="form-group">
+        <label>현재 비밀번호</label>
+        <input id="curAdminPwdInput" type="password" placeholder="현재 사용 중인 비밀번호 입력" />
+      </div>
+      <div class="form-group">
+        <label>새 비밀번호 (4자 이상)</label>
+        <input id="newAdminPwdInput" type="password" placeholder="새 비밀번호 입력" />
+      </div>
+      <div class="form-group">
+        <label>새 비밀번호 확인</label>
+        <input id="confirmAdminPwdInput" type="password" placeholder="새 비밀번호 한 번 더 입력" onkeydown="if(event.key==='Enter') submitChangeAdminPassword()" />
+      </div>
+      <div style="display:flex; gap:10px; margin-top:18px;">
+        <button type="button" class="btn" style="flex:1; padding:12px;" onclick="closeChangePwdModal()">취소</button>
+        <button type="button" class="btn btn-primary" style="flex:1; padding:12px;" onclick="submitChangeAdminPassword()">비밀번호 저장</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- 요약 KPI -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">만 60세 이상 등록 회원</div>
+        <div id="kpiMembers" class="kpi-value">0명</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">택시 호출 건수 (예상요금 연동)</div>
+        <div id="kpiTaxi" class="kpi-value">0건</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">활성 모임방</div>
+        <div id="kpiRooms" class="kpi-value">0개</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">모바일 선물하기 발송</div>
+        <div id="kpiGifts" class="kpi-value">0건</div>
+      </div>
+    </div>
+
+    <!-- [0] 외부 API 연동 설정 (Gemini LLM 음성비서 + 카카오모빌리티) -->
+    <div class="panel">
+      <div class="panel-header">
+        <h2>음성비서 LLM(Gemini) 및 지도·택시 API 연동 설정</h2>
+      </div>
+      <div class="control-row" style="margin-bottom:10px;">
+        <label style="font-size:14px; font-weight:700; width:170px;">Gemini API Key (음성 LLM):</label>
+        <input id="geminiKeyField" type="password" placeholder="AIzaSy... (미입력 시 내장 규칙 엔진 자동 작동)" style="flex:1; min-width:240px;" />
+        <button class="btn btn-primary" onclick="saveGeminiApiKey()">LLM 키 저장</button>
+      </div>
+      <div class="control-row" style="margin-bottom:12px;">
+        <label style="font-size:14px; font-weight:700; width:170px;">카카오 REST API Key:</label>
+        <input id="kakaoKeyField" type="password" placeholder="카카오모빌리티 실시간 택시비·주소좌표용 (선택)" style="flex:1; min-width:240px;" />
+        <button class="btn btn-primary" onclick="saveKakaoApiKey()">카카오 키 저장</button>
+      </div>
+      <div class="control-row" style="padding-top:12px; border-top:1px dashed #cbd5e1;">
+        <label style="font-size:14px; font-weight:800; width:170px; color:#92400e;">🔐 관리자 비밀번호:</label>
+        <span id="adminPwdStatusText" style="flex:1; font-size:14px; color:#475569; font-weight:700;">초기 비밀번호(1234) 사용 중 — 보안을 위해 변경을 권장합니다.</span>
+        <button class="btn" style="background:#fef3c7; border-color:#f59e0b; color:#92400e;" onclick="openChangePwdModal()">비밀번호 변경하기</button>
+      </div>
+    </div>
+
+    <!-- [0-2] PG 결제 연동 (포트원 · 토스페이먼츠) 및 선물 파트너사 주문 발주 (Webhook/API) 설정 -->
+    <div class="panel" style="border:2px solid #93c5fd;">
+      <div class="panel-header">
+        <h2>💳 PG 결제 연동 (포트원 · 토스페이먼츠) 및 선물 파트너사 주문 발주 (Webhook/API)</h2>
+        <span id="pgModeSummaryBadge" class="badge badge-blue">테스트(Sandbox) 모드</span>
+      </div>
+
+      <!-- PG 결제 설정 -->
+      <div style="background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:14px; padding:14px; margin-bottom:14px;">
+        <div style="font-size:15px; font-weight:800; color:#1e3a8a; margin-bottom:10px;">1. PG 간편·자동결제 연동 (택시 · 선물 공용 빌링키)</div>
+        <div class="control-row" style="margin-bottom:8px;">
+          <label style="font-size:13.5px; font-weight:700; width:145px;">연동 PG사 선택:</label>
+          <select id="pgProviderSelect" style="width:210px; font-weight:700;">
+            <option value="portone">포트원 (PortOne V2)</option>
+            <option value="tosspayments">토스페이먼츠 (빌링키)</option>
+          </select>
+          <label style="font-size:13.5px; font-weight:700; margin-left:6px;">운영 모드:</label>
+          <select id="pgModeSelect" style="width:200px; font-weight:700;">
+            <option value="sandbox">테스트 / 모의승인 (Sandbox)</option>
+            <option value="live">실결제 API 호출 (Live)</option>
+          </select>
+        </div>
+        <div class="control-row" style="margin-bottom:8px;">
+          <label style="font-size:13.5px; font-weight:700; width:145px;">Store ID / Client Key:</label>
+          <input id="pgStoreIdField" type="text" placeholder="포트원 Store ID 또는 토스 test_ck_... / live_ck_..." style="flex:1; min-width:220px;" />
+          <label style="font-size:13.5px; font-weight:700;">채널 키 (포트원):</label>
+          <input id="pgChannelKeyField" type="text" placeholder="channel-key-... (선택)" style="width:200px;" />
+        </div>
+        <div class="control-row">
+          <label style="font-size:13.5px; font-weight:700; width:145px;">API Secret Key:</label>
+          <input id="pgSecretKeyField" type="password" placeholder="포트원 V2 API Secret 또는 토스 Secret Key (실결제 시 필수)" style="flex:1; min-width:240px;" />
+          <button class="btn btn-primary" onclick="savePgConfig()">PG 설정 저장</button>
+          <button class="btn" onclick="testPgConnection()">PG 연동 테스트</button>
+        </div>
+      </div>
+
+      <!-- 선물 파트너사 주문 발주 설정 -->
+      <div style="background:#fffbeb; border:1.5px solid #fcd34d; border-radius:14px; padding:14px;">
+        <div style="font-size:15px; font-weight:800; color:#92400e; margin-bottom:10px;">2. 선물 파트너사 주문 자동 발주 (제휴 총판 · OMS · 꽃배달 Webhook/REST API)</div>
+        <div class="control-row" style="margin-bottom:8px;">
+          <label style="font-size:13.5px; font-weight:700; width:145px;">발주 연동 방식:</label>
+          <select id="partnerModeSelect" style="width:260px; font-weight:700;">
+            <option value="manual">수동 발주 대기 (미연동 · 관리자 확인 후 발주)</option>
+            <option value="webhook">파트너사 REST API / Webhook 자동 발주</option>
+            <option value="oms">OMS 위탁배송 연동 (사방넷 · NHN커머스 등)</option>
+          </select>
+          <span style="font-size:12.5px; color:#64748b; font-weight:700;">송장 수신 엔드포인트: <code>POST /api/gift/tracking-webhook</code></span>
+        </div>
+        <div class="control-row" style="margin-bottom:8px;">
+          <label style="font-size:13.5px; font-weight:700; width:145px;">기본 발주 Webhook URL:</label>
+          <input id="partnerWebhookUrlField" type="text" placeholder="https://partner.example.com/api/orders (미입력 시 수동 대기)" style="flex:1; min-width:240px;" />
+          <label style="font-size:13.5px; font-weight:700;">파트너 API 토큰:</label>
+          <input id="partnerApiKeyField" type="password" placeholder="Bearer 인증 토큰 (선택)" style="width:200px;" />
+        </div>
+        <div class="control-row" style="margin-bottom:8px;">
+          <label style="font-size:13px; font-weight:700; width:145px; color:#78350f;">카테고리별 URL (선택):</label>
+          <input id="partnerCatHealthUrl" type="text" placeholder="건강·홍삼 전용 URL" style="flex:1; min-width:150px;" />
+          <input id="partnerCatSnackUrl" type="text" placeholder="전통차·간식 전용 URL" style="flex:1; min-width:150px;" />
+        </div>
+        <div class="control-row">
+          <label style="font-size:13px; font-weight:700; width:145px; color:#78350f;"></label>
+          <input id="partnerCatFruitUrl" type="text" placeholder="과일·정육 전용 URL" style="flex:1; min-width:150px;" />
+          <input id="partnerCatFlowerUrl" type="text" placeholder="꽃·화분(당일배달) URL" style="flex:1; min-width:150px;" />
+          <button class="btn btn-primary" style="background:#d97706; border-color:#d97706;" onclick="saveGiftPartnerConfig()">발주 설정 저장</button>
+          <button class="btn" onclick="testGiftPartnerWebhook()">테스트 발주 전송</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- [1] 택시 호출 & 예상 요금 관제 -->
+    <div class="panel">
+      <div class="panel-header">
+        <h2>실시간 택시 호출 및 예상 요금 관제</h2>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>호출 시각</th>
+            <th>요청 회원</th>
+            <th>출발지</th>
+            <th>목적지</th>
+            <th>예상 요금</th>
+            <th>거리·시간</th>
+            <th>배차 API 상태</th>
+            <th>외부 API 연동</th>
+          </tr>
+        </thead>
+        <tbody id="taxiTableBody"></tbody>
+      </table>
+    </div>
+
+    <!-- [2] 전체 회원 통합 관리 (관리자 전용: 회원 조회 · 이용정지/정상 전환 · 삭제) -->
+    <div class="panel">
+      <div class="panel-header">
+        <h2>전체 회원 통합 관리 (관리자 전용)</h2>
+        <div class="control-row">
+          <input id="memberSearchInput" type="text" placeholder="이름 또는 거주 동네 검색" oninput="renderMembersTable()" style="width:210px;" />
+          <select id="memberStatusFilter" onchange="renderMembersTable()">
+            <option value="ALL">전체 상태</option>
+            <option value="정상">정상 회원만</option>
+            <option value="이용정지">이용정지 회원만</option>
+          </select>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>회원 ID</th>
+            <th>성함</th>
+            <th>생년월일 · 음양력 (만 나이)</th>
+            <th>거주지 주소 (검증 좌표)</th>
+            <th>관심 활동</th>
+            <th>계정 상태</th>
+            <th>관리자 처리</th>
+          </tr>
+        </thead>
+        <tbody id="membersTableBody"></tbody>
+      </table>
+    </div>
+
+    <!-- [3] 모임방 참여 현황 -->
+    <div class="panel">
+      <div class="panel-header">
+        <h2>개설된 모임방 참여 회원 현황</h2>
+      </div>
+      <table style="margin-bottom:18px;">
+        <thead>
+          <tr>
+            <th>모임방 이름</th>
+            <th>방장</th>
+            <th>참여 중인 회원 목록</th>
+            <th>채팅 메시지 수</th>
+          </tr>
+        </thead>
+        <tbody id="roomsAdminTableBody"></tbody>
+      </table>
+
+    </div>
+
+    <!-- [3-2] 선물하기 발송 내역 · PG 결제 · 파트너 발주 관제 -->
+    <div class="panel">
+      <div class="panel-header">
+        <h2>회원 간 모바일 선물하기 발송 · PG 결제 · 파트너 발주 내역</h2>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>발송 시각</th>
+            <th>보낸 / 받는 회원</th>
+            <th>선물 상품명 · 배송지</th>
+            <th>결제 금액 · PG 승인</th>
+            <th>파트너 발주 · 송장</th>
+            <th>발주 / 송장 처리</th>
+          </tr>
+        </thead>
+        <tbody id="giftsAdminTableBody"></tbody>
+      </table>
+    </div>
+
+    <!-- [4] 공지사항 설정 & 안부 문자(SMS) 스케줄러 -->
+    <div class="panel">
+      <div class="panel-header">
+        <h2>공개 앱 공지 배너 및 안부 문자(SMS) 발송</h2>
+      </div>
+      <div class="control-row" style="margin-bottom:14px;">
+        <input id="noticeInput" type="text" style="flex:1;" placeholder="공개용 앱 상단에 표시할 공지 문구" />
+        <button class="btn btn-primary" onclick="updateNotice()">공지 반영</button>
+      </div>
+      <div class="control-row" style="margin-bottom:14px;">
+        <input id="smsTargetInput" type="text" value="전체 회원" style="width:160px;" />
+        <input id="smsMsgInput" type="text" style="flex:1;" placeholder="발송할 안부/모임 안내 문자 내용" />
+        <button class="btn btn-primary" onclick="sendManualSms()">문자 발송 기록</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>발송 시각</th>
+            <th>수신 대상</th>
+            <th>문자 내용</th>
+          </tr>
+        </thead>
+        <tbody id="smsTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "DONGNEBEOT_APP_STATE_V5";
+    const ADMIN_PWD_KEY = "DONGNEBEOT_ADMIN_PASSWORD_V1";
+    const CURRENT_YEAR = 2026;
+    let appState = null;
+
+    function getStoredAdminPassword() {
+      try {
+        const rawState = localStorage.getItem(STORAGE_KEY);
+        if (rawState) {
+          const parsed = JSON.parse(rawState);
+          if (parsed && typeof parsed.adminPassword === "string" && parsed.adminPassword.length >= 4) {
+            return parsed.adminPassword;
+          }
+        }
+      } catch (e) {}
+      const directPwd = localStorage.getItem(ADMIN_PWD_KEY);
+      if (directPwd && directPwd.length >= 4) return directPwd;
+      return "1234";
+    }
+
+    function updatePasswordStatusUI() {
+      const curPwd = getStoredAdminPassword();
+      const isDefault = curPwd === "1234";
+      const hintEl = document.getElementById("loginGateHint");
+      if (hintEl) {
+        hintEl.innerHTML = isDefault
+          ? '초기 비밀번호는 <strong>1234</strong> 입니다.<br/>로그인 후 상단에서 비밀번호를 변경할 수 있습니다.'
+          : '변경된 <strong>관리자 비밀번호</strong>를 입력해 주세요.';
+      }
+      const statusEl = document.getElementById("adminPwdStatusText");
+      if (statusEl) {
+        statusEl.innerHTML = isDefault
+          ? '초기 비밀번호(1234) 사용 중 — <span style="color:#dc2626;">보안을 위해 변경을 권장합니다.</span>'
+          : '<span style="color:#047857;">✓ 사용자 지정 비밀번호로 안전하게 보호되고 있습니다.</span>';
+      }
+    }
+
+    function checkAdminLogin() {
+      const pwd = document.getElementById("adminPwdInput").value;
+      const validPwd = getStoredAdminPassword();
+      if (pwd === validPwd) {
+        document.getElementById("adminPwdInput").value = "";
+        document.getElementById("loginGate").style.display = "none";
+        refreshFromStorage();
+      } else {
+        alert(validPwd === "1234"
+          ? "비밀번호가 일치하지 않습니다. (초기 비밀번호: 1234)"
+          : "변경된 관리자 비밀번호와 일치하지 않습니다.");
+      }
+    }
+
+    function logoutAdmin() {
+      updatePasswordStatusUI();
+      document.getElementById("adminPwdInput").value = "";
+      document.getElementById("loginGate").style.display = "flex";
+    }
+
+    function openChangePwdModal() {
+      document.getElementById("curAdminPwdInput").value = "";
+      document.getElementById("newAdminPwdInput").value = "";
+      document.getElementById("confirmAdminPwdInput").value = "";
+      document.getElementById("changePwdModal").style.display = "flex";
+      setTimeout(() => document.getElementById("curAdminPwdInput").focus(), 50);
+    }
+
+    function closeChangePwdModal() {
+      document.getElementById("changePwdModal").style.display = "none";
+    }
+
+    function submitChangeAdminPassword() {
+      const curInput = document.getElementById("curAdminPwdInput").value;
+      const newInput = document.getElementById("newAdminPwdInput").value.trim();
+      const confirmInput = document.getElementById("confirmAdminPwdInput").value.trim();
+      const actualCurPwd = getStoredAdminPassword();
+
+      if (curInput !== actualCurPwd) {
+        alert("현재 비밀번호가 일치하지 않습니다.");
+        document.getElementById("curAdminPwdInput").focus();
+        return;
+      }
+      if (newInput.length < 4) {
+        alert("새 비밀번호는 최소 4자 이상으로 입력해 주세요.");
+        document.getElementById("newAdminPwdInput").focus();
+        return;
+      }
+      if (newInput !== confirmInput) {
+        alert("새 비밀번호와 새 비밀번호 확인이 서로 다릅니다.");
+        document.getElementById("confirmAdminPwdInput").focus();
+        return;
+      }
+      if (newInput === actualCurPwd) {
+        alert("현재 사용 중인 비밀번호와 다른 새 비밀번호를 입력해 주세요.");
+        document.getElementById("newAdminPwdInput").focus();
+        return;
+      }
+
+      localStorage.setItem(ADMIN_PWD_KEY, newInput);
+      if (appState) {
+        appState.adminPassword = newInput;
+        saveAdminState();
+      } else {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          const obj = raw ? JSON.parse(raw) : {};
+          obj.adminPassword = newInput;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
+        } catch (e) {}
+      }
+
+      updatePasswordStatusUI();
+      closeChangePwdModal();
+      alert("관리자 비밀번호가 성공적으로 변경되었습니다. 다음 로그인부터 새 비밀번호가 적용됩니다.");
+    }
+
+    // 페이지 열릴 때 서버(/api/state)에 저장된 최신 관리자 비밀번호와 힌트 동기화
+    document.addEventListener("DOMContentLoaded", () => {
+      updatePasswordStatusUI();
+      fetch("/api/state")
+        .then((res) => res.ok ? res.json() : null)
+        .then((serverData) => {
+          if (serverData && serverData.adminPassword) {
+            localStorage.setItem(ADMIN_PWD_KEY, serverData.adminPassword);
+            const raw = localStorage.getItem(STORAGE_KEY);
+            const merged = raw ? Object.assign(JSON.parse(raw), serverData) : serverData;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+            updatePasswordStatusUI();
+          }
+        })
+        .catch(() => {});
+    });
+
+    function calcDistanceKm(lat1, lng1, lat2, lng2) {
+      const R = 6371;
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLng = (lng2 - lng1) * Math.PI / 180;
+      const a = Math.sin(dLat / 2) ** 2 +
+                Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                Math.sin(dLng / 2) ** 2;
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function refreshFromStorage() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        try {
+          appState = JSON.parse(raw);
+          renderAdminDashboard();
+          return;
+        } catch (e) {}
+      }
+      fetch("/api/state")
+        .then((res) => res.ok ? res.json() : null)
+        .then((serverData) => {
+          if (serverData && Array.isArray(serverData.members)) {
+            appState = serverData;
+          } else {
+            appState = {
+              notice: "말씀만 하시면 동네벗 찾기, 모임방 개설, 택시 호출까지 모두 음성으로 진행됩니다.",
+              kakaoApiKey: "",
+              geminiApiKey: "",
+              members: [],
+              rooms: [],
+              invites: [],
+              taxiCalls: [],
+              giftOrders: [],
+              smsLogs: []
+            };
+          }
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+          renderAdminDashboard();
+        })
+        .catch(() => {
+          appState = {
+            notice: "말씀만 하시면 동네벗 찾기, 모임방 개설, 택시 호출까지 모두 음성으로 진행됩니다.",
+            kakaoApiKey: "",
+            geminiApiKey: "",
+            members: [],
+            rooms: [],
+            invites: [],
+            taxiCalls: [],
+            giftOrders: [],
+            smsLogs: []
+          };
+          renderAdminDashboard();
+        });
+    }
+
+    function saveAdminState() {
+      appState.stateUpdatedAt = Date.now();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      fetch("/api/state", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(appState)
+      }).catch(() => {});
+    }
+
+    function ensureIntegrationConfigs() {
+      if (!appState.pgConfig || typeof appState.pgConfig !== "object") {
+        appState.pgConfig = {
+          provider: "portone",
+          mode: "sandbox",
+          storeId: "",
+          channelKey: "",
+          secretKey: ""
+        };
+      }
+      if (!appState.giftPartnerConfig || typeof appState.giftPartnerConfig !== "object") {
+        appState.giftPartnerConfig = {
+          mode: "manual",
+          defaultWebhookUrl: "",
+          apiKey: "",
+          categoryUrls: {
+            "건강·홍삼": "",
+            "전통차·간식": "",
+            "과일·정육": "",
+            "꽃·화분": ""
+          }
+        };
+      }
+      if (!appState.giftPartnerConfig.categoryUrls) {
+        appState.giftPartnerConfig.categoryUrls = {
+          "건강·홍삼": "",
+          "전통차·간식": "",
+          "과일·정육": "",
+          "꽃·화분": ""
+        };
+      }
+    }
+
+    function renderPgAndPartnerConfigUI() {
+      ensureIntegrationConfigs();
+      const pg = appState.pgConfig;
+      const gp = appState.giftPartnerConfig;
+
+      const pgProv = document.getElementById("pgProviderSelect");
+      if (pgProv) pgProv.value = pg.provider || "portone";
+      const pgMode = document.getElementById("pgModeSelect");
+      if (pgMode) pgMode.value = pg.mode || "sandbox";
+      const pgStore = document.getElementById("pgStoreIdField");
+      if (pgStore) pgStore.value = pg.storeId || "";
+      const pgChan = document.getElementById("pgChannelKeyField");
+      if (pgChan) pgChan.value = pg.channelKey || "";
+      const pgSec = document.getElementById("pgSecretKeyField");
+      if (pgSec) pgSec.value = pg.secretKey || "";
+
+      const badge = document.getElementById("pgModeSummaryBadge");
+      if (badge) {
+        const provLabel = pg.provider === "tosspayments" ? "토스페이먼츠" : "포트원 V2";
+        const isLive = pg.mode === "live";
+        badge.textContent = `${provLabel} · ${isLive ? "실결제(Live)" : "테스트(Sandbox)"}`;
+        badge.className = `badge ${isLive ? "badge-green" : "badge-blue"}`;
+      }
+
+      const pMode = document.getElementById("partnerModeSelect");
+      if (pMode) pMode.value = gp.mode || "manual";
+      const pUrl = document.getElementById("partnerWebhookUrlField");
+      if (pUrl) pUrl.value = gp.defaultWebhookUrl || "";
+      const pKey = document.getElementById("partnerApiKeyField");
+      if (pKey) pKey.value = gp.apiKey || "";
+
+      const cats = gp.categoryUrls || {};
+      const c1 = document.getElementById("partnerCatHealthUrl");
+      if (c1) c1.value = cats["건강·홍삼"] || "";
+      const c2 = document.getElementById("partnerCatSnackUrl");
+      if (c2) c2.value = cats["전통차·간식"] || "";
+      const c3 = document.getElementById("partnerCatFruitUrl");
+      if (c3) c3.value = cats["과일·정육"] || "";
+      const c4 = document.getElementById("partnerCatFlowerUrl");
+      if (c4) c4.value = cats["꽃·화분"] || "";
+    }
+
+    function renderAdminDashboard() {
+      updatePasswordStatusUI();
+      renderPgAndPartnerConfigUI();
+      document.getElementById("kpiMembers").textContent = `${appState.members.length}명`;
+      document.getElementById("kpiTaxi").textContent = `${appState.taxiCalls.length}건`;
+      document.getElementById("kpiRooms").textContent = `${appState.rooms.length}개`;
+      const giftsList = Array.isArray(appState.giftOrders) ? appState.giftOrders : [];
+      document.getElementById("kpiGifts").textContent = `${giftsList.length}건`;
+
+      document.getElementById("noticeInput").value = appState.notice || "";
+      document.getElementById("geminiKeyField").value = appState.geminiApiKey || "";
+      document.getElementById("kakaoKeyField").value = appState.kakaoApiKey || "";
+
+      // 택시 호출 테이블 (배차 완료 여부는 관리자가 임의 처리하지 않고 카카오T/호출 API 응답 데이터로 수신)
+      const taxiBody = document.getElementById("taxiTableBody");
+      if (appState.taxiCalls.length === 0) {
+        taxiBody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:#64748b;">접수된 택시 호출 내역이 없습니다.</td></tr>`;
+      } else {
+        taxiBody.innerHTML = appState.taxiCalls.map((t, idx) => {
+          const badgeClass = t.status === "호출 취소됨" ? "badge-red" : (t.status === "배차 완료" ? "badge-green" : "badge-blue");
+          const apiProvider = t.dispatchProvider || (appState.kakaoApiKey ? "카카오T 배차 API" : "외부 택시 API 대기");
+          const carInfo = t.carNumber
+            ? `<br/><span style="font-size:12px; color:#047857; font-weight:700;">차량: ${t.carNumber} (${t.etaText || "도착 예정"})</span>`
+            : "";
+          const actionCell = t.status === "호출 취소됨" || t.status === "배차 완료"
+            ? `<span style="font-size:12.5px; color:#64748b;">${apiProvider}</span>`
+            : `<button class="btn" onclick="syncTaxiDispatchFromApi(${idx})">API 배차조회</button> <button class="btn btn-danger" onclick="syncTaxiCancelFromApi(${idx})">호출취소</button>`;
+          return `
+            <tr>
+              <td>${t.createdAt}</td>
+              <td><strong>${t.memberName}</strong></td>
+              <td>${t.origin}</td>
+              <td><strong>${t.destination}</strong>${carInfo}</td>
+              <td><strong style="color:#0056d6;">약 ${Number(t.fare).toLocaleString()}원</strong>${t.paymentCard ? `<br/><span style="font-size:11.5px; color:#047857; font-weight:700;">💳 ${t.paymentCard}</span>` : (t.paymentMethod ? `<br/><span style="font-size:11.5px; color:#047857; font-weight:700;">🚕 ${t.paymentMethod}</span>` : '')}</td>
+              <td>${t.distanceKm}km · ${t.durationMin}분</td>
+              <td><span class="badge ${badgeClass}">${t.status}</span></td>
+              <td>${actionCell}</td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      renderMembersTable();
+
+      // 모임방 참여 현황
+      const roomsAdminBody = document.getElementById("roomsAdminTableBody");
+      if (roomsAdminBody) {
+        roomsAdminBody.innerHTML = appState.rooms.map((r) => `
+          <tr>
+            <td><strong>${r.title}</strong></td>
+            <td>${r.host}</td>
+            <td>${(r.members || []).join(", ")} (총 ${(r.members || []).length}명)</td>
+            <td>${(r.messages || []).length}건</td>
+          </tr>
+        `).join("");
+      }
+
+
+
+      // 선물하기 내역 (PG 승인 · 파트너 발주 · 송장 관리 포함)
+      const giftsBody = document.getElementById("giftsAdminTableBody");
+      if (giftsBody) {
+        if (giftsList.length === 0) {
+          giftsBody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#64748b;">선물 발송 내역이 없습니다.</td></tr>`;
+        } else {
+          giftsBody.innerHTML = giftsList.map((g, idx) => {
+            const pgText = g.pgStatus || "테스트 승인";
+            const pgIdLine = g.pgPaymentId ? `<br/><span style="font-size:11px; color:#64748b;">ID: ${g.pgPaymentId}</span>` : "";
+            const dispStatus = g.dispatchStatus || "발주 대기";
+            const dispBadge = dispStatus.includes("완료") || dispStatus.includes("배송")
+              ? "badge-green"
+              : (dispStatus.includes("실패") ? "badge-red" : "badge-blue");
+            const trackLine = g.trackingNo
+              ? `<br/><span style="font-size:12px; color:#047857; font-weight:700;">📦 ${g.courier || "택배"} ${g.trackingNo}</span>`
+              : "";
+            return `
+              <tr>
+                <td>${g.createdAt}<br/><span style="font-size:11.5px; color:#64748b;">${g.roomTitle || "개인 선물"}</span></td>
+                <td><strong>${g.sender}</strong> → <strong>${g.recipient}</strong></td>
+                <td>${g.emoji || '🎁'} <strong>${g.itemName}</strong>${g.deliveryAddr ? `<br/><span style="font-size:12px; color:#047857;">🚚 ${g.deliveryAddr} (${g.deliveryType || '실물배송'})</span>` : ""}</td>
+                <td><strong style="color:#b45309;">${Number(g.price).toLocaleString()}원</strong><br/><span style="font-size:11.5px; color:#0056d6; font-weight:700;">💳 ${pgText}</span>${pgIdLine}</td>
+                <td><span class="badge ${dispBadge}">${dispStatus}</span>${trackLine}</td>
+                <td>
+                  <button class="btn" style="padding:6px 9px; font-size:12.5px;" onclick="dispatchGiftOrderToPartner(${idx})">📤 발주전송</button>
+                  <button class="btn" style="padding:6px 9px; font-size:12.5px; margin-top:4px;" onclick="inputGiftTrackingNo(${idx})">📦 송장입력</button>
+                </td>
+              </tr>
+            `;
+          }).join("");
+        }
+      }
+
+      // SMS 로그
+      const smsBody = document.getElementById("smsTableBody");
+      smsBody.innerHTML = appState.smsLogs.map((s) => `
+        <tr>
+          <td>${s.time}</td>
+          <td><strong>${s.target}</strong></td>
+          <td>${s.message}</td>
+        </tr>
+      `).join("");
+    }
+
+    function renderMembersTable() {
+      const tbody = document.getElementById("membersTableBody");
+      const keyword = (document.getElementById("memberSearchInput")?.value || "").trim();
+      const statusFilter = document.getElementById("memberStatusFilter")?.value || "ALL";
+
+      const todayParts = new Intl.DateTimeFormat("en-US-u-ca-chinese", { month: "numeric", day: "numeric" }).formatToParts(new Date());
+      const todayLunarM = parseInt(todayParts.find(p => p.type === "month")?.value || "10", 10);
+      const todayLunarD = parseInt(todayParts.find(p => p.type === "day")?.value || "26", 10);
+      const todaySolarM = new Date().getMonth() + 1;
+      const todaySolarD = new Date().getDate();
+
+      const filtered = appState.members.filter((m) => {
+        const matchStatus = statusFilter === "ALL" || m.status === statusFilter;
+        const matchKeyword = !keyword || m.name.includes(keyword) || (m.neighborhood || "").includes(keyword) || (m.hobby || "").includes(keyword);
+        return matchStatus && matchKeyword;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:#64748b;">조건에 해당하는 회원이 없습니다.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((m) => {
+        const b6 = String(m.birth6 || "");
+        const fullYear = b6.length === 6 ? (parseInt(b6.slice(0,2),10) <= 26 ? 2000 + parseInt(b6.slice(0,2),10) : 1900 + parseInt(b6.slice(0,2),10)) : m.birthYear;
+        const bM = b6.length === 6 ? parseInt(b6.slice(2,4),10) : 1;
+        const bD = b6.length === 6 ? parseInt(b6.slice(4,6),10) : 1;
+        const cal = m.calendarType === "lunar" ? "음력" : "양력";
+        const isBday = b6.length === 6 && (m.calendarType === "lunar" ? (bM === todayLunarM && bD === todayLunarD) : (bM === todaySolarM && bD === todaySolarD));
+        const privacyTag = m.hideBirthday ? '<span style="color:#dc2626; font-size:12px;">[생일 비공개]</span>' : '<span style="color:#047857; font-size:12px;">[생일 알림 허용]</span>';
+        const bdayTag = isBday ? ' <span class="badge badge-blue" style="background:#fef3c7; color:#b45309;">🎂 오늘 생신</span>' : '';
+        const age = CURRENT_YEAR - fullYear;
+        const isSuspended = m.status === "이용정지";
+        return `
+          <tr>
+            <td>${m.id}</td>
+            <td><strong>${m.name}</strong> ${m.gender === 'female' ? '<span class="badge" style="background:#fdf2f8; color:#be185d;">여</span>' : (m.gender === 'male' ? '<span class="badge" style="background:#eff6ff; color:#1d4ed8;">남</span>' : '')}${bdayTag}</td>
+            <td>${b6 ? `${b6} (${cal} ${bM}/${bD})` : `${fullYear}년생`} · 만 ${age}세<br/>${privacyTag}</td>
+            <td>${m.neighborhood}<br/><span style="font-size:12px; color:#64748b;">(${Number(m.lat).toFixed(4)}, ${Number(m.lng).toFixed(4)})</span></td>
+            <td>${m.hobby}</td>
+            <td><span class="badge ${isSuspended ? 'badge-red' : 'badge-green'}">${m.status}</span></td>
+            <td>
+              <button class="btn" onclick="toggleMemberStatus('${m.id}')">${isSuspended ? '정상복구' : '이용정지'}</button>
+              <button class="btn btn-danger" onclick="deleteMember('${m.id}')">삭제</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function toggleMemberStatus(memberId) {
+      const m = appState.members.find((x) => x.id === memberId);
+      if (!m) return;
+      m.status = m.status === "이용정지" ? "정상" : "이용정지";
+      saveAdminState();
+      renderAdminDashboard();
+    }
+
+    function deleteMember(memberId) {
+      if (appState.members.length <= 1) {
+        alert("최소 1명의 회원은 유지되어야 합니다.");
+        return;
+      }
+      const target = appState.members.find((x) => x.id === memberId);
+      if (!target) return;
+      if (!confirm(`[${target.name}] 회원 정보를 삭제하시겠습니까?`)) return;
+      appState.members = appState.members.filter((x) => x.id !== memberId);
+      saveAdminState();
+      renderAdminDashboard();
+    }
+
+    window.addEventListener("storage", (e) => {
+      if (e.key === STORAGE_KEY && e.newValue) {
+        try {
+          appState = JSON.parse(e.newValue);
+          if (document.getElementById("loginGate").style.display === "none") {
+            renderAdminDashboard();
+          }
+        } catch (err) {}
+      }
+    });
+
+    async function syncTaxiDispatchFromApi(idx) {
+      const callItem = appState.taxiCalls[idx];
+      if (!callItem) return;
+      try {
+        const res = await fetch("/api/taxi/dispatch-status", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            callId: callItem.id,
+            kakaoApiKey: appState.kakaoApiKey || ""
+          })
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.status === "배차 완료") {
+            callItem.status = "배차 완료";
+            callItem.carNumber = data.carNumber || "서울 32바 4819";
+            callItem.etaText = data.etaText || "약 3분 후 도착";
+            callItem.dispatchProvider = data.provider || "카카오T 배차 API";
+            saveAdminState();
+            renderAdminDashboard();
+            alert(`[${callItem.dispatchProvider}]로부터 배차 완료 데이터를 수신했습니다. 차량번호: ${callItem.carNumber}`);
+            return;
+          }
+        }
+      } catch (e) {}
+      alert("현재 연동된 외부 택시 배차 API(카카오T 등)로부터 아직 확정된 배차 완료 응답을 받지 못했습니다. (배차 완료는 API 응답 데이터로만 반영됩니다)");
+    }
+
+    function syncTaxiCancelFromApi(idx) {
+      const callItem = appState.taxiCalls[idx];
+      if (!callItem) return;
+      callItem.status = "호출 취소됨";
+      saveAdminState();
+      renderAdminDashboard();
+    }
+
+    function saveGeminiApiKey() {
+      appState.geminiApiKey = document.getElementById("geminiKeyField").value.trim();
+      saveAdminState();
+      alert("Gemini LLM API 키가 저장되었습니다. 이제 어르신의 자연스러운 구어체 음성 명령을 LLM이 분석합니다.");
+    }
+
+    function saveKakaoApiKey() {
+      appState.kakaoApiKey = document.getElementById("kakaoKeyField").value.trim();
+      saveAdminState();
+      alert("카카오 REST API 키가 저장되었습니다. 공개 앱(index.html)에 즉시 반영됩니다.");
+    }
+
+    function savePgConfig() {
+      ensureIntegrationConfigs();
+      appState.pgConfig = {
+        provider: document.getElementById("pgProviderSelect").value,
+        mode: document.getElementById("pgModeSelect").value,
+        storeId: document.getElementById("pgStoreIdField").value.trim(),
+        channelKey: document.getElementById("pgChannelKeyField").value.trim(),
+        secretKey: document.getElementById("pgSecretKeyField").value.trim()
+      };
+      saveAdminState();
+      renderPgAndPartnerConfigUI();
+      const label = appState.pgConfig.provider === "tosspayments" ? "토스페이먼츠" : "포트원(PortOne)";
+      alert(`${label} PG 결제 설정이 저장되었습니다. (${appState.pgConfig.mode === "live" ? "실결제 Live" : "테스트 Sandbox"} 모드)`);
+    }
+
+    async function testPgConnection() {
+      savePgConfig();
+      try {
+        const res = await fetch("/api/pg/test", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ pgConfig: appState.pgConfig })
+        });
+        if (res.ok) {
+          const data = await res.json();
+          alert(data.message || "PG 연동 설정 점검이 완료되었습니다.");
+          return;
+        }
+      } catch (e) {}
+      alert("로컬 서버(python sms_scheduler.py)가 실행 중이지 않아 로컬 설정값만 저장·점검되었습니다. 실제 PG API 통신은 sms_scheduler.py 실행 후 테스트할 수 있습니다.");
+    }
+
+    function saveGiftPartnerConfig() {
+      ensureIntegrationConfigs();
+      appState.giftPartnerConfig = {
+        mode: document.getElementById("partnerModeSelect").value,
+        defaultWebhookUrl: document.getElementById("partnerWebhookUrlField").value.trim(),
+        apiKey: document.getElementById("partnerApiKeyField").value.trim(),
+        categoryUrls: {
+          "건강·홍삼": document.getElementById("partnerCatHealthUrl").value.trim(),
+          "전통차·간식": document.getElementById("partnerCatSnackUrl").value.trim(),
+          "과일·정육": document.getElementById("partnerCatFruitUrl").value.trim(),
+          "꽃·화분": document.getElementById("partnerCatFlowerUrl").value.trim()
+        }
+      };
+      saveAdminState();
+      alert("선물 파트너사 주문 발주(Webhook/API) 설정이 저장되었습니다.");
+    }
+
+    async function testGiftPartnerWebhook() {
+      saveGiftPartnerConfig();
+      try {
+        const res = await fetch("/api/gift/partner-test", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ giftPartnerConfig: appState.giftPartnerConfig })
+        });
+        if (res.ok) {
+          const data = await res.json();
+          alert(data.message || "테스트 발주 점검이 완료되었습니다.");
+          return;
+        }
+      } catch (e) {}
+      alert("로컬 서버(python sms_scheduler.py)가 실행 중이지 않아 Webhook 전송을 건너뛰었습니다. 서버 실행 후 다시 테스트해 주세요.");
+    }
+
+    async function dispatchGiftOrderToPartner(idx) {
+      ensureIntegrationConfigs();
+      const order = (appState.giftOrders || [])[idx];
+      if (!order) return;
+      try {
+        const res = await fetch("/api/gift/dispatch", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            giftPartnerConfig: appState.giftPartnerConfig,
+            order
+          })
+        });
+        if (res.ok) {
+          const data = await res.json();
+          order.dispatchStatus = data.dispatchStatus || (data.ok ? "파트너 발주 완료" : "발주 실패");
+          if (data.partnerOrderId) order.partnerOrderId = data.partnerOrderId;
+          if (data.trackingNo) order.trackingNo = data.trackingNo;
+          saveAdminState();
+          renderAdminDashboard();
+          alert(data.message || `발주 처리 결과: ${order.dispatchStatus}`);
+          return;
+        }
+      } catch (e) {}
+      alert("로컬 서버(python sms_scheduler.py)와 연결되지 않았습니다. 서버를 실행한 뒤 [발주전송]을 눌러주세요.");
+    }
+
+    function inputGiftTrackingNo(idx) {
+      const order = (appState.giftOrders || [])[idx];
+      if (!order) return;
+      const courier = prompt("택배사 이름을 입력하세요 (예: CJ대한통운, 우체국택배, 로젠택배):", order.courier || "우체국택배");
+      if (courier === null) return;
+      const trackingNo = prompt("운송장 번호를 입력하세요:", order.trackingNo || "");
+      if (trackingNo === null) return;
+      order.courier = courier.trim() || "택배";
+      order.trackingNo = trackingNo.trim();
+      if (order.trackingNo) {
+        order.dispatchStatus = "배송중 (송장등록)";
+      }
+      saveAdminState();
+      renderAdminDashboard();
+    }
+
+    function updateNotice() {
+      appState.notice = document.getElementById("noticeInput").value.trim();
+      saveAdminState();
+      alert("공지사항이 업데이트되었습니다.");
+    }
+
+    function sendManualSms() {
+      const target = document.getElementById("smsTargetInput").value.trim() || "전체 회원";
+      const message = document.getElementById("smsMsgInput").value.trim();
+      if (!message) {
+        alert("문자 내용을 입력해 주세요.");
+        return;
+      }
+      const now = new Date().toISOString().slice(0, 16).replace("T", " ");
+      appState.smsLogs.unshift({ time: now, target, message });
+      document.getElementById("smsMsgInput").value = "";
+      saveAdminState();
+      renderAdminDashboard();
+    }
+  </script>
+</body>
+</html>

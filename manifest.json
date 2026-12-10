@@ -1,0 +1,9 @@
+{
+  "name": "동네벗",
+  "short_name": "동네벗",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#eff6ff",
+  "theme_color": "#0056d6",
+  "icons": []
+}
