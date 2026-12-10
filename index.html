@@ -2,7 +2,10 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="동네벗" />
   <title>동네벗 - 어르신 음성 중심 친구찾기 · 모임 · 택시 · 선물</title>
   <script src="https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
   <link rel="manifest" href="manifest.json" />
@@ -1299,17 +1302,21 @@
     }
     .field-voice-row {
       display: flex;
+      align-items: stretch;
       gap: 6px;
+      width: 100%;
     }
     .field-voice-row input {
-      flex: 1;
+      flex: 1 1 0;
+      min-width: 0;
+      width: 100%;
       padding: 12px;
-      font-size: 17px;
+      font-size: 16px;
       border: 2px solid #cbd5e1;
       border-radius: 12px;
     }
     .mini-mic-btn {
-      padding: 0 13px;
+      padding: 0 12px;
       background: #eff6ff;
       color: #0056d6;
       border: 1.5px solid #93c5fd;
@@ -1318,6 +1325,443 @@
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* =========================================================
+       [iOS Safari · 모바일 공통 레이아웃 보호]
+       flex 내부 input/select 폭 삐져나감·버튼 잘림·줄바꿈 깨짐 방지
+       ========================================================= */
+    html, body {
+      -webkit-text-size-adjust: 100%;
+      overflow-x: hidden;
+      width: 100%;
+    }
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+    select {
+      min-width: 0;
+      max-width: 100%;
+    }
+    #regCardExpiry,
+    #regCardPwd2 {
+      width: 100%;
+      padding: 11px 10px;
+      font-size: 16px;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+    }
+    .top-bar {
+      gap: 8px;
+    }
+    .brand-left {
+      min-width: 0;
+      flex: 1;
+    }
+    .brand-wrap {
+      min-width: 0;
+    }
+    .brand-wrap p {
+      word-break: keep-all;
+      line-height: 1.3;
+    }
+    .top-actions {
+      flex-shrink: 0;
+    }
+    .pill-btn,
+    .auth-mini-btn,
+    .hero-mic-btn,
+    .nav-tab,
+    .payment-card-btn {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .user-strip {
+      gap: 8px;
+    }
+    #currentUserDisplay {
+      min-width: 0;
+      flex: 1;
+      word-break: keep-all;
+    }
+    .taxi-direct-row input,
+    .create-room-bar input,
+    .aux-text-input {
+      min-width: 0;
+      width: 100%;
+    }
+    .taxi-direct-row button,
+    .create-room-bar button,
+    .aux-text-btn {
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    /* =========================================================
+       [아이폰 / 모바일 화면 최적화] (최대 너비 480px)
+       ========================================================= */
+    @media (max-width: 480px) {
+      body {
+        padding: 0;
+        background: #f8fafc;
+      }
+      .app-shell {
+        max-width: 100%;
+        border-radius: 0;
+        border: none;
+        box-shadow: none;
+        min-height: 100vh;
+        padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+      }
+      .top-bar {
+        padding: calc(14px + env(safe-area-inset-top, 0px)) 12px 14px 12px;
+        gap: 8px;
+      }
+      .brand-left {
+        gap: 9px;
+      }
+      .brand-emblem {
+        width: 42px;
+        height: 42px;
+        border-radius: 13px;
+      }
+      .brand-emblem svg {
+        width: 28px;
+        height: 28px;
+      }
+      .brand-wrap h1 {
+        font-size: 21px;
+      }
+      .brand-wrap p {
+        font-size: 11.5px;
+      }
+      .pill-btn {
+        padding: 6px 10px !important;
+        font-size: 12.5px !important;
+      }
+      .voice-caption-banner {
+        padding: 10px 12px;
+        font-size: 14px;
+        gap: 8px;
+        word-break: keep-all;
+      }
+      .voice-wave-tag {
+        font-size: 12px;
+        padding: 3px 8px;
+        white-space: nowrap;
+      }
+      .user-strip {
+        padding: 10px 12px;
+        font-size: 13.5px;
+      }
+      .user-strip strong {
+        font-size: 14.5px;
+      }
+      .auth-mini-btn {
+        padding: 6px 9px;
+        font-size: 12.5px;
+      }
+      .voice-hub {
+        margin: 12px;
+        padding: 12px;
+        border-radius: 20px;
+      }
+      .hero-mic-btn {
+        font-size: clamp(14.5px, 4.2vw, 17px);
+        letter-spacing: -0.4px;
+        padding: 14px 10px;
+        gap: 6px;
+        border-radius: 15px;
+      }
+      .hero-mic-btn svg {
+        width: 22px;
+        height: 22px;
+        flex-shrink: 0;
+      }
+      .voice-sub-hint {
+        font-size: 13px;
+        word-break: keep-all;
+        line-height: 1.4;
+      }
+      .chip-group {
+        gap: 6px;
+      }
+      .cmd-chip {
+        font-size: 13px;
+        padding: 7px 10px;
+      }
+      .nav-tabs {
+        padding: 0 12px;
+        gap: 6px;
+        margin-bottom: 14px;
+      }
+      .nav-tab {
+        padding: 9px 2px;
+        font-size: 12.5px;
+        border-radius: 14px;
+        gap: 4px;
+      }
+      .nav-tab .tab-icon-wrap {
+        width: 34px;
+        height: 34px;
+      }
+      .tab-panel {
+        padding: 0 12px;
+      }
+      .section-heading {
+        font-size: 17px;
+        flex-wrap: wrap;
+        gap: 6px;
+        word-break: keep-all;
+      }
+      .daily-greeting-card {
+        padding: 12px;
+        border-radius: 18px;
+      }
+      .greeting-post-btn {
+        font-size: 15px;
+        padding: 12px 10px;
+        white-space: nowrap;
+      }
+      .greeting-mini-btn {
+        font-size: 12.5px;
+        padding: 8px 4px;
+        white-space: nowrap;
+      }
+      .distance-filter-card {
+        padding: 12px;
+      }
+      .distance-header {
+        font-size: 14.5px;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .distance-value-badge {
+        font-size: 13.5px;
+        padding: 4px 10px;
+        white-space: nowrap;
+      }
+      .dist-preset-btn {
+        font-size: 13px;
+        padding: 7px 2px;
+        white-space: nowrap;
+      }
+      .friend-card {
+        padding: 12px;
+      }
+      .friend-name {
+        font-size: 17px;
+        word-break: keep-all;
+      }
+      .friend-meta {
+        font-size: 13.5px;
+      }
+      .friend-dist-tag {
+        font-size: 13px;
+        padding: 5px 8px;
+        white-space: nowrap;
+      }
+      .friend-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 7px;
+      }
+      .friend-btn {
+        padding: 11px 6px;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .visual-hero-banner {
+        padding: 13px 14px;
+        gap: 8px;
+      }
+      .hero-banner-text h3 {
+        font-size: 17px;
+        word-break: keep-all;
+      }
+      .hero-banner-text p {
+        font-size: 13px;
+        word-break: keep-all;
+      }
+      .hero-banner-art {
+        width: 66px;
+        height: 54px;
+      }
+      .hero-banner-art svg {
+        width: 64px;
+        height: 52px;
+      }
+      .taxi-direct-box {
+        padding: 11px;
+      }
+      .taxi-direct-row input {
+        padding: 11px 10px;
+        font-size: 16px;
+      }
+      .taxi-direct-row button {
+        padding: 0 13px;
+        font-size: 15px;
+      }
+      .onetouch-grid {
+        gap: 8px;
+      }
+      .onetouch-card {
+        padding: 11px 9px;
+        gap: 8px;
+        border-radius: 14px;
+      }
+      .onetouch-icon {
+        width: 36px;
+        height: 36px;
+      }
+      .onetouch-card strong {
+        font-size: 15px;
+      }
+      .onetouch-card span {
+        font-size: 12px;
+      }
+      .gift-grid {
+        gap: 8px;
+      }
+      .gift-card {
+        padding: 11px 9px;
+      }
+      .gift-name {
+        font-size: 14.5px;
+        word-break: keep-all;
+      }
+      .gift-price {
+        font-size: 15.5px;
+      }
+      .gift-send-btn {
+        font-size: 13.5px;
+        padding: 9px 4px;
+        white-space: nowrap;
+      }
+      .modal-overlay {
+        padding: 10px;
+      }
+      .modal-card {
+        padding: 18px 14px;
+        border-width: 3px;
+        border-radius: 22px;
+        max-width: 100%;
+        overflow-x: hidden;
+      }
+      .modal-title {
+        font-size: 21px;
+        word-break: keep-all;
+      }
+      .modal-info-box {
+        padding: 14px 12px;
+        font-size: 16.5px;
+        word-break: keep-all;
+      }
+      .fare-highlight {
+        font-size: 18px;
+        padding: 10px 12px;
+      }
+      .modal-btn-group {
+        gap: 8px;
+      }
+      .modal-btn {
+        font-size: 16px;
+        padding: 13px 8px;
+        white-space: nowrap;
+      }
+      #oneStepVoiceLoginBtn {
+        font-size: clamp(13.5px, 3.8vw, 15.5px) !important;
+        letter-spacing: -0.5px;
+        padding: 14px 8px !important;
+        white-space: nowrap;
+      }
+      #personalLoginOverlay p,
+      .modal-card p,
+      .form-field label {
+        word-break: keep-all;
+      }
+      .user-strip strong {
+        white-space: nowrap;
+      }
+      .field-voice-row input {
+        padding: 11px 10px;
+        font-size: 16px;
+      }
+      .mini-mic-btn {
+        padding: 0 10px;
+        font-size: 13.5px;
+      }
+      #roomChatModal {
+        padding: 6px;
+      }
+      #roomChatModal .modal-card {
+        width: 100%;
+        padding: 16px 12px;
+        border-width: 3px;
+        border-radius: 20px;
+      }
+      #roomChatTitle {
+        font-size: 21px !important;
+      }
+      #roomChatModal .room-quick-taxi-btn,
+      #roomChatModal .room-quick-gift-btn {
+        font-size: 15.5px;
+        padding: 11px 8px;
+        white-space: nowrap;
+      }
+      #roomChatMessages {
+        min-height: 290px !important;
+        height: 40vh !important;
+        font-size: 18px !important;
+        padding: 12px !important;
+      }
+      #roomChatVoiceBtn {
+        font-size: 17px !important;
+        padding: 14px 10px !important;
+      }
+      #chatModal .modal-card {
+        width: 100%;
+        padding: 16px 12px;
+      }
+      #chatMessages {
+        height: 270px !important;
+        font-size: 17.5px !important;
+      }
+      body.extra-large-mode .hero-mic-btn {
+        font-size: 18.5px;
+        padding: 15px 10px;
+      }
+      body.extra-large-mode .nav-tab {
+        font-size: 13.5px;
+        padding: 10px 2px;
+      }
+      body.extra-large-mode .friend-btn {
+        font-size: 15px;
+      }
+    }
+
+    @media (max-width: 375px) {
+      .brand-wrap h1 {
+        font-size: 19px;
+      }
+      .brand-wrap p {
+        font-size: 11px;
+      }
+      .pill-btn {
+        padding: 5px 8px !important;
+        font-size: 12px !important;
+      }
+      .hero-mic-btn {
+        font-size: 15.5px;
+      }
+      #oneStepVoiceLoginBtn {
+        font-size: 14.5px !important;
+      }
+      .greeting-post-btn {
+        font-size: 14px;
+      }
+      .nav-tab {
+        font-size: 12px;
+      }
     }
   </style>
 </head>
@@ -2846,14 +3290,14 @@
         document.getElementById("voiceInput").value = text;
         processVoiceCommand(text);
       };
-      recognition.onerror = () => {
-        micBtn.innerHTML = "<span>🎤 눌러서 말씀하세요 (음성 명령)</span>";
+      const resetMicBtn = () => {
+        micBtn.innerHTML = "<span>🎤 눌러서 말씀하세요 (음성 비서)</span>";
         micBtn.classList.remove("listening");
       };
+      recognition.onerror = resetMicBtn;
       recognition.onend = () => {
         activeRecognition = null;
-        micBtn.innerHTML = "<span>🎤 눌러서 말씀하세요 (음성 명령)</span>";
-        micBtn.classList.remove("listening");
+        resetMicBtn();
       };
       recognition.start();
     }
@@ -6273,6 +6717,10 @@
       const calLabel = calendarType === "lunar" ? "음력" : "양력";
       const privacyLabel = hideBirthday ? "친구들에게 생일은 알리지 않도록 설정되었으며, " : `${calLabel} 생일에 맞춰 친구들에게 알림이 전달되며, `;
       speakText(`${name} 어르신, ${privacyLabel}${neighborhood} 위치 기준으로 회원가입이 완료되었습니다.`);
+    }
+
+    if ("serviceWorker" in navigator && location.protocol === "https:") {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
 
     document.addEventListener("DOMContentLoaded", () => {
