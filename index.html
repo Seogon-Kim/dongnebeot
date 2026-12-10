@@ -50,8 +50,8 @@
     body.extra-large-mode .friend-name { font-size: 22px; }
     body.extra-large-mode .friend-meta,
     body.extra-large-mode .friend-bio { font-size: 18px; }
-    body.extra-large-mode .friend-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    body.extra-large-mode .friend-btn { font-size: 17px; padding: 14px 8px; white-space: nowrap; }
+    body.extra-large-mode .friend-actions { display: flex; gap: 6px; }
+    body.extra-large-mode .friend-btn { flex: 1 1 0; min-width: 0; font-size: 15px; letter-spacing: -0.5px; padding: 12px 4px; white-space: nowrap; }
     body.extra-large-mode .room-title { font-size: 21px; }
     body.extra-large-mode .room-sub { font-size: 17px; }
     body.extra-large-mode .room-join-btn { font-size: 18px; }
@@ -933,16 +933,17 @@
       line-height: 1.45;
     }
     .friend-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 7px;
+      display: flex;
+      gap: 6px;
+      align-items: stretch;
     }
     .friend-btn {
-      width: 100%;
-      padding: 11px 8px;
+      flex: 1 1 0;
+      min-width: 0;
+      padding: 10px 5px;
       border-radius: 12px;
-      font-size: 15px;
-      letter-spacing: -0.3px;
+      font-size: 13.5px;
+      letter-spacing: -0.5px;
       font-weight: 800;
       cursor: pointer;
       border: 1.5px solid #cbd5e1;
@@ -1709,13 +1710,15 @@
         white-space: nowrap;
       }
       .friend-actions {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 7px;
+        display: flex;
+        gap: 5px;
       }
       .friend-btn {
-        padding: 11px 6px;
-        font-size: 14px;
+        flex: 1 1 0;
+        min-width: 0;
+        padding: 9px 4px;
+        font-size: clamp(11.5px, 3.1vw, 13px);
+        letter-spacing: -0.6px;
         white-space: nowrap;
       }
       .visual-hero-banner {
