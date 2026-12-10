@@ -2637,39 +2637,50 @@
     </div>
   </div>
 
-  <!-- 실시간 음성 통화 모달 (별도 버튼 없이 자동 음성통화 모드 · 내 음성/상대방 음성 색상 구분 표시) -->
+  <!-- 통화하기 모달 (대화창 아래 '음성으로 통화하기' · '문자로 통화하기' 동일 레벨 배치) -->
   <div id="callModal" class="modal-overlay">
     <div class="modal-card" style="text-align:center; max-height:92vh; overflow-y:auto;">
-      <div style="display:flex; justify-content:center; margin-bottom:6px;">
-        <svg width="54" height="54" viewBox="0 0 64 64" fill="none">
+      <div style="display:flex; justify-content:center; margin-bottom:5px;">
+        <svg width="52" height="52" viewBox="0 0 64 64" fill="none">
           <circle cx="32" cy="32" r="30" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
           <path d="M22 20C22 18.8954 22.8954 18 24 18H27.5C28.4 18 29.2 18.6 29.4 19.5L30.6 24.3C30.8 25.1 30.5 25.9 29.9 26.4L27.8 28.1C29.5 31.6 32.4 34.5 35.9 36.2L37.6 34.1C38.1 33.5 38.9 33.2 39.7 33.4L44.5 34.6C45.4 34.8 46 35.6 46 36.5V40C46 41.1046 45.1046 42 44 42C31.8497 42 22 32.1503 22 20Z" fill="#059669"/>
         </svg>
       </div>
-      <div style="font-size:15px; font-weight:800; color:#047857; margin-bottom:3px;">🟢 음성 통화 연결됨</div>
+      <div id="callConnHeaderTag" style="font-size:15px; font-weight:800; color:#047857; margin-bottom:2px;">🟢 통화 연결됨</div>
       <h3 id="callPartnerName" class="modal-title" style="font-size:25px; margin-bottom:2px;">박순자 어르신</h3>
-      <div id="callTimer" style="font-size:20px; font-weight:800; color:#334155; margin-bottom:8px;">00:00</div>
+      <div id="callTimer" style="font-size:19px; font-weight:800; color:#334155; margin-bottom:8px;">00:00</div>
 
       <div style="display:flex; justify-content:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
         <span style="display:inline-flex; align-items:center; gap:5px; background:#eff6ff; border:1.5px solid #3b82f6; color:#1e40af; font-size:13px; font-weight:800; padding:3px 10px; border-radius:999px;">
-          🔵 파란색: 내 음성
+          🔵 파란색: 나
         </span>
         <span style="display:inline-flex; align-items:center; gap:5px; background:#fef3c7; border:1.5px solid #f59e0b; color:#92400e; font-size:13px; font-weight:800; padding:3px 10px; border-radius:999px;">
-          🟡 노란색: 상대방 음성
+          🟡 노란색: 상대방
         </span>
       </div>
 
-      <div id="callVoiceStatusBadge" class="voice-reply-status" style="display:block; margin-bottom:10px;">
-        🔴 음성통화 모드 가동 중 · 편하게 말씀하시면 화면에 바로 표시됩니다
+      <div id="callVoiceStatusBadge" class="voice-reply-status ready" style="display:block; margin-bottom:9px;">
+        💬 아래에서 <strong>[음성으로 통화하기]</strong> 또는 <strong>[문자로 통화하기]</strong>를 눌러주세요
       </div>
 
-      <div id="callRollupLog" class="chat-box" style="height:310px; text-align:left; background:#f8fafc; border:2px solid #93c5fd; border-radius:16px; padding:12px; margin-bottom:14px;">
-        <div id="callRollupEmptyHint" style="text-align:center; color:#64748b; font-size:15.5px; font-weight:700; padding:88px 10px; line-height:1.6; word-break:keep-all;">
-          📞 음성 통화가 연결되었습니다.<br/>별도 버튼을 누르지 않으셔도 나와 상대방의 음성이<br/>서로 다른 색깔의 글자로 여기에 실시간 표시됩니다.
+      <div id="callRollupLog" class="chat-box" style="height:265px; text-align:left; background:#f8fafc; border:2px solid #93c5fd; border-radius:16px; padding:12px; margin-bottom:11px;">
+        <div id="callRollupEmptyHint" style="text-align:center; color:#64748b; font-size:15.5px; font-weight:700; padding:66px 10px; line-height:1.6; word-break:keep-all;">
+          📞 통화가 연결되었습니다.<br/>지하철·공공장소에서는 <strong>[문자로 통화하기]</strong>로 조용히,<br/>편한 곳에서는 <strong>[음성으로 통화하기]</strong>로 대화하세요.
         </div>
       </div>
 
-      <button type="button" class="modal-btn" style="width:100%; background:#dc2626; color:#ffffff; border:none; font-size:20px; padding:16px;" onclick="endSimulatedCall()">통화 종료</button>
+      <!-- 대화창 바로 아래 동일 레벨 통화 방식 선택 버튼 -->
+      <div class="dual-call-mode-bar">
+        <button type="button" id="callModalVoiceBtn" class="dual-mode-btn voice-call" onclick="activateCallVoiceMode(true)">📞 음성으로 통화하기</button>
+        <button type="button" id="callModalTextBtn" class="dual-mode-btn text-call" onclick="activateCallTextMode(true)">⌨️ 문자로 통화하기</button>
+      </div>
+
+      <div id="callTextInputWrap" style="display:none; gap:7px; margin-bottom:11px;">
+        <input id="callTextInput" type="text" placeholder="보내실 문자 내용을 입력하세요" style="flex:1; min-width:0; padding:12px 13px; font-size:17.5px; border:2px solid #3b82f6; border-radius:12px; background:#ffffff;" onkeydown="if(event.key==='Enter') sendCallTextMessage()" />
+        <button type="button" onclick="sendCallTextMessage()" style="padding:0 18px; background:#0056d6; color:#ffffff; border:none; border-radius:12px; font-size:17.5px; font-weight:800; cursor:pointer; white-space:nowrap;">전송</button>
+      </div>
+
+      <button type="button" class="modal-btn" style="width:100%; background:#dc2626; color:#ffffff; border:none; font-size:20px; padding:15px;" onclick="endSimulatedCall()">통화 종료</button>
     </div>
   </div>
 
@@ -2823,7 +2834,7 @@
       <h3 id="friendDetailTitle" class="modal-title" style="font-size:23px;">동네벗 상세 정보</h3>
       <div id="friendDetailBody" class="modal-info-box"></div>
       <div class="modal-btn-group" style="margin-bottom:10px; gap:8px;">
-        <button id="detailCallBtn" class="modal-btn" style="background:#ecfdf5; color:#047857; border:2px solid #6ee7b7; font-size:15px;">📞 음성으로 통화하기</button>
+        <button id="detailCallBtn" class="modal-btn" style="background:#ecfdf5; color:#047857; border:2px solid #6ee7b7; font-size:16px;">📞 통화하기</button>
         <button id="detailChatBtn" class="modal-btn btn-primary" style="font-size:15px;">💬 대화·초대</button>
         <button id="detailGiftBtn" class="modal-btn" style="background:#fee500; color:#191919; border:2px solid #eab308; font-size:16px;">🎁 선물하기</button>
       </div>
@@ -5486,7 +5497,7 @@
             <div class="greeting-action-row">
               <button type="button" class="greeting-mini-btn" style="background:#eff6ff; color:#0056d6; border-color:#93c5fd;" onclick="stopAllSpeechAndMic(); speakText('${g.author} 어르신의 오늘 안부입니다. ${g.text.replace(/'/g, '')}')">🔊 목소리 듣기</button>
               <button type="button" class="greeting-mini-btn" style="background:#fef2f2; color:#dc2626; border-color:#fecaca;" onclick="sendHeartToGreeting('${g.id}')">❤️ 반가워요 (${g.hearts || 0})</button>
-              <button type="button" class="greeting-mini-btn" style="background:#ecfdf5; color:#047857; border-color:#6ee7b7;" onclick="startSimulatedCall('${g.author}')">📞 음성통화</button>
+              <button type="button" class="greeting-mini-btn" style="background:#ecfdf5; color:#047857; border-color:#6ee7b7;" onclick="startSimulatedCall('${g.author}')">📞 통화하기</button>
             </div>
           </div>
         `;
@@ -5975,7 +5986,7 @@
               <button type="button" onclick="toggleMyBuddy('${b.id}'); renderAllMyBuddiesModalList();" style="padding:6px 10px; border-radius:9px; border:1px solid #fca5a5; background:#fef2f2; color:#dc2626; font-size:12.5px; font-weight:800; cursor:pointer; white-space:nowrap;">해제</button>
             </div>
             <div style="display:flex; gap:6px;">
-              <button type="button" onclick="closeModal('allMyBuddiesModal'); startSimulatedCall('${b.name}');" style="flex:1; padding:8px 6px; border-radius:9px; border:1px solid #6ee7b7; background:#ecfdf5; color:#047857; font-size:13.5px; font-weight:800; cursor:pointer;">📞 음성통화</button>
+              <button type="button" onclick="closeModal('allMyBuddiesModal'); startSimulatedCall('${b.name}');" style="flex:1; padding:8px 6px; border-radius:9px; border:1px solid #6ee7b7; background:#ecfdf5; color:#047857; font-size:13.5px; font-weight:800; cursor:pointer;">📞 통화하기</button>
               <button type="button" onclick="closeModal('allMyBuddiesModal'); openChatModal('${b.name}');" style="flex:1; padding:8px 6px; border-radius:9px; border:1px solid #93c5fd; background:#eff6ff; color:#0056d6; font-size:13.5px; font-weight:800; cursor:pointer;">🎤 대화·초대</button>
               <button type="button" onclick="closeModal('allMyBuddiesModal'); openGiftTabForFriend('${b.name}');" style="flex:1; padding:8px 6px; border-radius:9px; border:1px solid #eab308; background:#fee500; color:#191919; font-size:13.5px; font-weight:800; cursor:pointer;">🎁 선물</button>
             </div>
@@ -6147,7 +6158,7 @@
             <div class="friend-actions">
               <button type="button" class="friend-btn buddy-toggle-btn ${savedBuddy ? 'saved' : ''}" onclick="toggleMyBuddy('${f.id}')">${savedBuddy ? '★ 나의 벗 해제' : '+ 나의 벗 추가'}</button>
               <button type="button" class="friend-btn" style="background:#f8fafc; color:#1e293b;" onclick="openFriendDetailModal('${f.id}')">📋 상세 정보</button>
-              <button type="button" class="friend-btn call" onclick="startSimulatedCall('${f.name}')">📞 음성으로 통화하기</button>
+              <button type="button" class="friend-btn call" onclick="startSimulatedCall('${f.name}')">📞 통화하기</button>
               <button type="button" class="friend-btn chat" onclick="openChatModal('${f.name}')">💬 대화·초대</button>
             </div>
           </div>
@@ -6158,6 +6169,7 @@
     let activeCallPartner = "";
     let activeCallRoomId = "";
     let activeCallSessionId = "";
+    let activeCallMode = "standby"; // "standby" | "voice" | "text"
     let callSessionToken = 0;
     let renderedLiveCallMsgIds = new Set();
 
@@ -6196,7 +6208,7 @@
       logBox.scrollTop = logBox.scrollHeight;
     }
 
-    function appendCallRollupBubble(senderType, senderLabel, text, msgId = "") {
+    function appendCallRollupBubble(senderType, senderLabel, text, msgId = "", viaMode = "voice") {
       if (msgId && renderedLiveCallMsgIds.has(msgId)) return;
       if (msgId) renderedLiveCallMsgIds.add(msgId);
 
@@ -6215,7 +6227,8 @@
         ? "background:linear-gradient(135deg, #0056d6 0%, #2563eb 100%); color:#ffffff; border:2px solid #1d4ed8;"
         : "background:#fef3c7; color:#78350f; border:2px solid #f59e0b;";
       const labelColor = isMe ? "#1d4ed8" : "#b45309";
-      const roleTag = isMe ? "🔵 내 음성" : "🟡 상대방 음성";
+      const modeSuffix = viaMode === "text" ? "문자" : "음성";
+      const roleTag = isMe ? `🔵 내 ${modeSuffix}` : `🟡 상대방 ${modeSuffix}`;
       const replayBtnStyle = isMe
         ? "border:1px solid rgba(255,255,255,0.65); background:rgba(255,255,255,0.2); color:#ffffff;"
         : "border:1px solid #d97706; background:#fffbeb; color:#92400e;";
@@ -6270,7 +6283,7 @@
         if ((item.ts || 0) < recentCutoff) continue;
         if (item.from === partnerName && item.to === me.name) {
           receivedAny = true;
-          appendCallRollupBubble("partner", `${partnerName} 어르신`, item.text, item.id);
+          appendCallRollupBubble("partner", `${partnerName} 어르신`, item.text, item.id, activeCallMode === "text" ? "text" : "voice");
         }
       }
       return receivedAny;
@@ -6294,12 +6307,12 @@
         return `맞아요, 오늘 날씨가 참 인상적이네요. 외출하실 때 옷차림 따뜻하게 챙겨 나오세요.`;
       }
       if (t.includes("안녕") || t.includes("반갑") || t.includes("잘 지내") || t.includes("어떻게")) {
-        return `안녕하세요! 이렇게 먼저 목소리 들려주시니 정말 반갑습니다. 오늘 하루 어떻게 보내고 계세요?`;
+        return `안녕하세요! 이렇게 먼저 연락 주시니 정말 반갑습니다. 오늘 하루 어떻게 보내고 계세요?`;
       }
       return `네, 말씀 잘 들었습니다! 그렇게 이야기 나누니 마음이 참 따뜻하고 반갑네요. 또 하실 말씀 있으신가요?`;
     }
 
-    async function sendSimulatedCallMessage(rawText) {
+    async function sendSimulatedCallMessage(rawText, viaMode = "voice") {
       const msg = String(rawText || "").trim();
       if (!msg || !isSimulatedCallOpen()) return;
       const mySession = callSessionToken;
@@ -6320,25 +6333,27 @@
       }
 
       const myMsgId = me ? pushLiveCallTranscriptToSharedState(me.name, responderName, msg) : ("LC_ME_" + Date.now());
-      appendCallRollupBubble("me", "나", msg, myMsgId);
+      appendCallRollupBubble("me", "나", msg, myMsgId, viaMode);
 
       const statusEl = document.getElementById("callVoiceStatusBadge");
       if (statusEl) {
         statusEl.className = "voice-reply-status ready";
-        statusEl.textContent = targetRoom
-          ? `🟡 '${targetRoom.title}' 회원들의 음성 대답을 수신하고 있습니다...`
-          : `🟡 ${responderName} 어르신의 음성 대답을 수신하고 있습니다...`;
+        statusEl.textContent = viaMode === "text"
+          ? `🟡 ${responderName} 어르신의 문자 답장을 기다리고 있습니다...`
+          : (targetRoom
+            ? `🟡 '${targetRoom.title}' 회원들의 음성 대답을 수신하고 있습니다...`
+            : `🟡 ${responderName} 어르신의 음성 대답을 수신하고 있습니다...`);
       }
 
-      // 1) 실제 상대방 기기가 동시 접속해 음성을 보냈는지 짧은 대기 후 확인
-      await new Promise((r) => setTimeout(r, 900));
+      // 1) 실제 상대방 기기가 동시 접속해 메시지를 보냈는지 짧은 대기 후 확인
+      await new Promise((r) => setTimeout(r, viaMode === "text" ? 500 : 900));
       if (!isSimulatedCallOpen() || mySession !== callSessionToken) return;
       if (!targetRoom && syncIncomingPeerCallTranscripts()) {
-        listenInSimulatedCall(false);
+        if (viaMode === "voice" && activeCallMode === "voice") listenInSimulatedCall(false);
         return;
       }
 
-      // 2) 상대방 음성 응답 생성 및 노란색 말풍선 표시 + 음성 출력
+      // 2) 상대방 응답 생성 및 노란색 말풍선 표시
       let partnerReply = "";
       if (geminiVoiceState.endpointAvailable && (geminiVoiceState.configured || Boolean((appState.geminiApiKey || "").trim()))) {
         try {
@@ -6346,8 +6361,8 @@
             mode: "intent",
             transcript: msg,
             promptHint: targetRoom
-              ? `${targetRoom.title} 모임방 단체 음성 통화 대화`
-              : `${responderName} 어르신과의 실시간 음성 통화 대화`
+              ? `${targetRoom.title} 모임방 대화`
+              : `${responderName} 어르신과의 통화 대화`
           });
           if (data && data.ok && data.reply_speech) {
             partnerReply = String(data.reply_speech).trim();
@@ -6358,7 +6373,7 @@
       if (!isSimulatedCallOpen() || mySession !== callSessionToken) return;
       if (!partnerReply) {
         partnerReply = targetRoom && responderName === "모임 안내"
-          ? `네, 말씀하신 내용이 '${targetRoom.title}'에 전달되었습니다. 아래 초대 기능으로 동네벗을 초대하시면 함께 대화하실 수 있어요.`
+          ? `네, 말씀하신 내용이 '${targetRoom.title}'에 전달되었습니다.`
           : generateLocalCallPartnerReply(responderName, msg);
       }
 
@@ -6372,15 +6387,24 @@
         saveState(appState);
       }
 
-      appendCallRollupBubble("partner", speakerLabel, partnerReply, "LC_PT_" + Date.now());
+      appendCallRollupBubble("partner", speakerLabel, partnerReply, "LC_PT_" + Date.now(), viaMode);
+
+      if (viaMode === "text" || activeCallMode === "text") {
+        if (statusEl) {
+          statusEl.className = "voice-reply-status ready";
+          statusEl.innerHTML = '⌨️ <strong>문자로 통화하기</strong> 모드 · 아래 칸에 문자를 입력해 보내세요';
+        }
+        return;
+      }
+
       speakText(partnerReply, () => {
-        if (!isSimulatedCallOpen() || mySession !== callSessionToken) return;
+        if (!isSimulatedCallOpen() || mySession !== callSessionToken || activeCallMode !== "voice") return;
         listenInSimulatedCall(false);
       });
     }
 
     async function listenInSimulatedCall(fromUserClick = false) {
-      if (!isSimulatedCallOpen()) return;
+      if (!isSimulatedCallOpen() || activeCallMode !== "voice") return;
       const mySession = callSessionToken;
       const statusEl = document.getElementById("callVoiceStatusBadge");
       const targetRoom = activeCallRoomId ? appState.rooms.find((r) => r.id === activeCallRoomId) : null;
@@ -6398,7 +6422,7 @@
             maxMs: 9000,
             silenceMs: 1450
           });
-          if (!isSimulatedCallOpen() || mySession !== callSessionToken) return;
+          if (!isSimulatedCallOpen() || mySession !== callSessionToken || activeCallMode !== "voice") return;
           if (recResult.cancelled) return;
           if (recResult.audioBase64) {
             if (statusEl) {
@@ -6411,23 +6435,22 @@
               mode: "transcribe",
               promptHint: `${promptSubject}께 통화로 하실 말씀`
             });
-            if (!isSimulatedCallOpen() || mySession !== callSessionToken) return;
+            if (!isSimulatedCallOpen() || mySession !== callSessionToken || activeCallMode !== "voice") return;
             const heard = String(data?.transcript || "").trim();
             if (heard) {
-              await sendSimulatedCallMessage(heard);
+              await sendSimulatedCallMessage(heard, "voice");
               return;
             }
           }
-          if (isSimulatedCallOpen() && mySession === callSessionToken) {
+          if (isSimulatedCallOpen() && mySession === callSessionToken && activeCallMode === "voice") {
             setTimeout(() => listenInSimulatedCall(false), 250);
           }
           return;
         } catch (err) {
-          // 권한 거부 시 무한 루프 방지
           if (err && (err.name === "NotAllowedError" || err.name === "PermissionDeniedError")) {
             if (statusEl) {
               statusEl.className = "voice-reply-status ready";
-              statusEl.textContent = "마이크 권한이 차단되어 있습니다. 브라우저 주소창 옆 마이크를 허용해 주세요.";
+              statusEl.textContent = "마이크 권한이 차단되어 있습니다. [문자로 통화하기]를 이용하시거나 마이크를 허용해 주세요.";
             }
             return;
           }
@@ -6438,7 +6461,7 @@
       if (!SpeechRecognition) {
         if (statusEl) {
           statusEl.className = "voice-reply-status ready";
-          statusEl.textContent = "현재 브라우저는 음성 인식을 지원하지 않습니다.";
+          statusEl.textContent = "음성 인식이 지원되지 않는 브라우저입니다. [문자로 통화하기]를 이용해 주세요.";
         }
         return;
       }
@@ -6462,7 +6485,7 @@
       }
 
       rec.onresult = (event) => {
-        if (myToken !== speechRecToken || !isSimulatedCallOpen()) return;
+        if (myToken !== speechRecToken || !isSimulatedCallOpen() || activeCallMode !== "voice") return;
         let interim = "";
         let finalText = "";
         for (let i = event.resultIndex; i < event.results.length; i++) {
@@ -6486,7 +6509,7 @@
             activeRecognition = null;
             activeRecognitionTag = "";
           }
-          sendSimulatedCallMessage(finalText.trim());
+          sendSimulatedCallMessage(finalText.trim(), "voice");
         }
       };
 
@@ -6500,13 +6523,13 @@
         if (errCode === "not-allowed" || errCode === "service-not-allowed") {
           if (statusEl && isSimulatedCallOpen()) {
             statusEl.className = "voice-reply-status ready";
-            statusEl.textContent = "마이크 권한이 차단되어 있습니다. 브라우저 마이크 권한을 허용해 주세요.";
+            statusEl.textContent = "마이크 권한이 차단되어 있습니다. [문자로 통화하기]를 이용하시거나 마이크를 허용해 주세요.";
           }
           return;
         }
-        if (isSimulatedCallOpen() && mySession === callSessionToken && !gotFinal) {
+        if (isSimulatedCallOpen() && mySession === callSessionToken && activeCallMode === "voice" && !gotFinal) {
           setTimeout(() => {
-            if (isSimulatedCallOpen() && mySession === callSessionToken) {
+            if (isSimulatedCallOpen() && mySession === callSessionToken && activeCallMode === "voice") {
               listenInSimulatedCall(false);
             }
           }, 350);
@@ -6519,15 +6542,15 @@
           activeRecognition = null;
           activeRecognitionTag = "";
         }
-        if (!isSimulatedCallOpen() || mySession !== callSessionToken) return;
+        if (!isSimulatedCallOpen() || mySession !== callSessionToken || activeCallMode !== "voice") return;
         if (!gotFinal && latestSpoken.trim()) {
           gotFinal = true;
-          sendSimulatedCallMessage(latestSpoken.trim());
+          sendSimulatedCallMessage(latestSpoken.trim(), "voice");
           return;
         }
         if (!gotFinal) {
           setTimeout(() => {
-            if (isSimulatedCallOpen() && mySession === callSessionToken) {
+            if (isSimulatedCallOpen() && mySession === callSessionToken && activeCallMode === "voice") {
               listenInSimulatedCall(false);
             }
           }, 300);
@@ -6541,10 +6564,95 @@
           activeRecognition = null;
           activeRecognitionTag = "";
         }
-        if (isSimulatedCallOpen() && mySession === callSessionToken) {
+        if (isSimulatedCallOpen() && mySession === callSessionToken && activeCallMode === "voice") {
           setTimeout(() => listenInSimulatedCall(false), 450);
         }
       }
+    }
+
+    function syncCallModalModeUI() {
+      const headerTag = document.getElementById("callConnHeaderTag");
+      const statusEl = document.getElementById("callVoiceStatusBadge");
+      const textWrap = document.getElementById("callTextInputWrap");
+      const voiceBtn = document.getElementById("callModalVoiceBtn");
+      const textBtn = document.getElementById("callModalTextBtn");
+
+      if (voiceBtn) {
+        voiceBtn.style.boxShadow = activeCallMode === "voice" ? "0 0 0 3px #6ee7b7" : "0 5px 14px rgba(5, 150, 105, 0.25)";
+      }
+      if (textBtn) {
+        textBtn.classList.toggle("active-mode", activeCallMode === "text");
+      }
+
+      if (activeCallMode === "voice") {
+        if (headerTag) headerTag.textContent = "🟢 음성 통화 중";
+        if (textWrap) textWrap.style.display = "none";
+        if (statusEl) {
+          statusEl.className = "voice-reply-status";
+          statusEl.style.display = "block";
+          statusEl.innerHTML = "🔴 음성통화 중 · 말씀하시면 파란색/노란색 글자로 실시간 표시됩니다";
+        }
+      } else if (activeCallMode === "text") {
+        if (headerTag) headerTag.textContent = "🔵 문자 통화 중 (무음 모드)";
+        if (textWrap) textWrap.style.display = "flex";
+        if (statusEl) {
+          statusEl.className = "voice-reply-status ready";
+          statusEl.style.display = "block";
+          statusEl.innerHTML = '⌨️ <strong>문자로 통화하기</strong> · 지하철·공공장소에서도 소리 없이 대화하세요';
+        }
+      } else {
+        if (headerTag) headerTag.textContent = "🟢 통화 연결됨";
+        if (textWrap) textWrap.style.display = "none";
+        if (statusEl) {
+          statusEl.className = "voice-reply-status ready";
+          statusEl.style.display = "block";
+          statusEl.innerHTML = '💬 아래에서 <strong>[음성으로 통화하기]</strong> 또는 <strong>[문자로 통화하기]</strong>를 눌러주세요';
+        }
+      }
+    }
+
+    function activateCallVoiceMode(announce = true) {
+      if (!isSimulatedCallOpen()) return;
+      stopAllSpeechAndMic();
+      activeCallMode = "voice";
+      const mySession = ++callSessionToken;
+      syncCallModalModeUI();
+
+      const targetRoom = activeCallRoomId ? appState.rooms.find((r) => r.id === activeCallRoomId) : null;
+      const introVoice = targetRoom
+        ? `${targetRoom.title} 음성 통화를 시작합니다. 편하게 말씀하세요.`
+        : `${activeCallPartner} 어르신과 음성 통화를 시작합니다. 편하게 말씀하세요.`;
+
+      listenInSimulatedCall(false);
+      if (announce) {
+        speakText(introVoice, () => {
+          if (!isSimulatedCallOpen() || mySession !== callSessionToken || activeCallMode !== "voice") return;
+          if (!activeRecognition && !activeMediaStopper) {
+            listenInSimulatedCall(false);
+          }
+        });
+      }
+    }
+
+    function activateCallTextMode(focusInput = true) {
+      if (!isSimulatedCallOpen()) return;
+      stopAllSpeechAndMic();
+      activeCallMode = "text";
+      callSessionToken++;
+      syncCallModalModeUI();
+      if (focusInput) {
+        const inp = document.getElementById("callTextInput");
+        if (inp) inp.focus();
+      }
+    }
+
+    function sendCallTextMessage() {
+      const inp = document.getElementById("callTextInput");
+      if (!inp) return;
+      const txt = inp.value.trim();
+      if (!txt) return;
+      inp.value = "";
+      sendSimulatedCallMessage(txt, "text");
     }
 
     function startSimulatedCall(partnerName, roomContext = null) {
@@ -6553,29 +6661,28 @@
       activeCallPartner = partnerName || "";
       activeCallRoomId = roomContext ? roomContext.id : "";
       activeCallSessionId = "CALL_" + Date.now();
+      activeCallMode = "standby";
       renderedLiveCallMsgIds = new Set();
-      const mySession = ++callSessionToken;
+      callSessionToken++;
 
       const displayTarget = roomContext
-        ? `${roomContext.title} (모임 음성통화)`
+        ? `${roomContext.title}`
         : `${partnerName} 어르신`;
       document.getElementById("callPartnerName").textContent = displayTarget;
       document.getElementById("callTimer").textContent = "00:00";
+      const textInp = document.getElementById("callTextInput");
+      if (textInp) textInp.value = "";
+
       const logBox = document.getElementById("callRollupLog");
       if (logBox) {
         logBox.innerHTML = `
-          <div id="callRollupEmptyHint" style="text-align:center; color:#64748b; font-size:15.5px; font-weight:700; padding:88px 10px; line-height:1.6; word-break:keep-all;">
-            📞 ${displayTarget}과 음성 통화가 연결되었습니다.<br/>별도 버튼을 누르지 않으셔도 나와 상대방의 음성이<br/>서로 다른 색깔의 글자로 여기에 실시간 표시됩니다.
+          <div id="callRollupEmptyHint" style="text-align:center; color:#64748b; font-size:15.5px; font-weight:700; padding:66px 10px; line-height:1.6; word-break:keep-all;">
+            📞 ${displayTarget}과 통화가 연결되었습니다.<br/>지하철·공공장소에서는 <strong>[문자로 통화하기]</strong>로 조용히,<br/>편한 곳에서는 <strong>[음성으로 통화하기]</strong>로 대화하세요.
           </div>
         `;
       }
-      const statusEl = document.getElementById("callVoiceStatusBadge");
-      if (statusEl) {
-        statusEl.className = "voice-reply-status";
-        statusEl.style.display = "block";
-        statusEl.innerHTML = "🔴 음성통화 모드 가동 중 · 편하게 말씀하세요";
-      }
 
+      syncCallModalModeUI();
       document.getElementById("callModal").style.display = "flex";
 
       let sec = 0;
@@ -6588,25 +6695,26 @@
         syncIncomingPeerCallTranscripts();
       }, 1000);
 
-      // 음성으로 통화하기 클릭 즉시 연속 음성통화 모드(마이크 수신) 시작 + 연결 음성 안내
-      listenInSimulatedCall(false);
-      const introVoice = roomContext
-        ? `${roomContext.title} 모임 음성 통화가 연결되었습니다. 편하게 말씀하세요.`
-        : `${partnerName} 어르신과 음성 통화가 연결되었습니다. 편하게 말씀하세요.`;
-      speakText(introVoice, () => {
-        if (!isSimulatedCallOpen() || mySession !== callSessionToken) return;
-        if (!activeRecognition && !activeMediaStopper) {
-          listenInSimulatedCall(false);
+      // 모임방에서 '음성으로 통화하기'를 직접 눌렀을 때만 즉시 음성통화 시작,
+      // 일반 '통화하기' 클릭 시에는 조용히 대기하며 아래 '음성으로 통화하기' / '문자로 통화하기' 선택 유도
+      if (roomContext && roomContext.autoStartVoice) {
+        activateCallVoiceMode(true);
+      } else {
+        const cap = document.getElementById("noticeText");
+        if (cap) {
+          cap.textContent = `${displayTarget} 통화 화면입니다. 아래에서 [음성으로 통화하기] 또는 [문자로 통화하기]를 선택해 주세요.`;
         }
-      });
+      }
     }
 
     function endSimulatedCall() {
       const endedRoomId = activeCallRoomId;
+      const wasVoiceMode = activeCallMode === "voice";
       callSessionToken++;
       activeCallPartner = "";
       activeCallRoomId = "";
       activeCallSessionId = "";
+      activeCallMode = "standby";
       clearInterval(callInterval);
       stopAllSpeechAndMic();
       document.getElementById("callModal").style.display = "none";
@@ -6617,7 +6725,12 @@
           renderRoomsAndInvites();
         }
       }
-      speakText("통화가 종료되었습니다.");
+      if (wasVoiceMode) {
+        speakText("통화가 종료되었습니다.");
+      } else {
+        const cap = document.getElementById("noticeText");
+        if (cap) cap.textContent = "통화가 종료되었습니다.";
+      }
     }
 
     function switchChatToVoiceCall() {
@@ -6625,6 +6738,7 @@
       if (!targetFriend) return;
       document.getElementById("chatModal").style.display = "none";
       startSimulatedCall(targetFriend);
+      activateCallVoiceMode(true);
     }
 
     function activateChatTextMode(focusInput = true) {
@@ -6734,7 +6848,7 @@
     function startRoomVoiceCall() {
       const room = appState.rooms.find((r) => r.id === activeRoomChatId);
       if (!room) return;
-      startSimulatedCall(room.title, { id: room.id, title: room.title });
+      startSimulatedCall(room.title, { id: room.id, title: room.title, autoStartVoice: true });
     }
 
     function activateRoomTextMode(focusInput = true) {
