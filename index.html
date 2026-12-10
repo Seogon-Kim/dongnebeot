@@ -1931,9 +1931,9 @@
       </div>
     </div>
 
-    <!-- 주요 4대 메뉴 탭 (직관적인 전용 SVG 아이콘 + 텍스트) -->
+    <!-- 주요 4대 메뉴 탭 (직관적인 전용 SVG 아이콘 + 텍스트 · 음성 ON/OFF 토글 스위치) -->
     <div class="nav-tabs">
-      <button id="tabBtn-friends" class="nav-tab active" onclick="switchTab('friends', true)">
+      <button id="tabBtn-friends" class="nav-tab active" aria-pressed="true" onclick="onNavTabClick('friends')">
         <span class="tab-icon-wrap">
           <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
             <circle cx="11" cy="11" r="4.5" fill="#2563EB"/>
@@ -1944,7 +1944,7 @@
         </span>
         <span>동네벗 찾기</span>
       </button>
-      <button id="tabBtn-rooms" class="nav-tab" onclick="switchTab('rooms', true)">
+      <button id="tabBtn-rooms" class="nav-tab" aria-pressed="false" onclick="onNavTabClick('rooms')">
         <span class="tab-icon-wrap">
           <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
             <path d="M5 13C5 9.134 8.582 6 13 6H19C23.418 6 27 9.134 27 13V18C27 21.866 23.418 25 19 25H12L6 29V23.5C5.36 21.9 5 20.0 5 18V13Z" fill="#10B981"/>
@@ -1955,7 +1955,7 @@
         </span>
         <span>모임방</span>
       </button>
-      <button id="tabBtn-taxi" class="nav-tab" onclick="switchTab('taxi', true)">
+      <button id="tabBtn-taxi" class="nav-tab" aria-pressed="false" onclick="onNavTabClick('taxi')">
         <span class="tab-icon-wrap">
           <svg width="28" height="26" viewBox="0 0 36 30" fill="none">
             <rect x="13" y="3" width="10" height="4" rx="1.5" fill="#2563EB"/>
@@ -1971,7 +1971,7 @@
         </span>
         <span>택시 호출</span>
       </button>
-      <button id="tabBtn-gift" class="nav-tab" onclick="switchTab('gift', true)">
+      <button id="tabBtn-gift" class="nav-tab" aria-pressed="false" onclick="onNavTabClick('gift')">
         <span class="tab-icon-wrap">
           <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
             <rect x="6" y="14" width="20" height="14" rx="2.5" fill="#EF4444"/>
@@ -1999,6 +1999,14 @@
         <button type="button" id="postGreetingVoiceBtn" class="greeting-post-btn" onclick="postDailyGreetingByVoice()">
           🎤 내 오늘의 안부 한마디 남기기 (말하기)
         </button>
+        <div id="greetingVoiceStatus" style="display:none; background:#fef2f2; border:1.5px solid #fecaca; color:#b91c1c; border-radius:12px; padding:9px 11px; margin-bottom:8px; font-size:14.5px; font-weight:800; text-align:center; line-height:1.45; word-break:keep-all;"></div>
+        <div style="text-align:center; margin-bottom:6px;">
+          <button type="button" class="aux-toggle-link" style="font-size:13px; padding:4px 12px;" onclick="const w=document.getElementById('auxGreetingInputWrap'); w.style.display=w.style.display==='none'?'flex':'none';">⌨️ 글자로 안부 남길 때 열기</button>
+        </div>
+        <div id="auxGreetingInputWrap" style="display:none; gap:6px; margin-bottom:8px;">
+          <input id="greetingManualInput" type="text" placeholder="이웃들에게 전할 오늘의 안부 입력" style="flex:1; min-width:0; padding:10px 11px; font-size:15.5px; border:2px solid #6ee7b7; border-radius:11px; background:#ffffff;" onkeydown="if(event.key==='Enter') submitManualDailyGreeting()" />
+          <button type="button" onclick="submitManualDailyGreeting()" style="padding:0 15px; background:#059669; color:#ffffff; border:none; border-radius:11px; font-size:15.5px; font-weight:800; cursor:pointer; white-space:nowrap;">등록</button>
+        </div>
         <div id="dailyGreetingList" style="max-height:430px; overflow-y:auto; padding-right:2px;"></div>
       </div>
 
@@ -2575,22 +2583,42 @@
     </div>
   </div>
 
-  <!-- 모의 전화 모달 -->
+  <!-- 모의 전화 모달 (음성 메시지 실시간 연속 롤업 대화창) -->
   <div id="callModal" class="modal-overlay">
-    <div class="modal-card" style="text-align:center;">
-      <div style="display:flex; justify-content:center; margin-bottom:8px;">
-        <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+    <div class="modal-card" style="text-align:center; max-height:92vh; overflow-y:auto;">
+      <div style="display:flex; justify-content:center; margin-bottom:6px;">
+        <svg width="56" height="56" viewBox="0 0 64 64" fill="none">
           <circle cx="32" cy="32" r="30" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
           <path d="M22 20C22 18.8954 22.8954 18 24 18H27.5C28.4 18 29.2 18.6 29.4 19.5L30.6 24.3C30.8 25.1 30.5 25.9 29.9 26.4L27.8 28.1C29.5 31.6 32.4 34.5 35.9 36.2L37.6 34.1C38.1 33.5 38.9 33.2 39.7 33.4L44.5 34.6C45.4 34.8 46 35.6 46 36.5V40C46 41.1046 45.1046 42 44 42C31.8497 42 22 32.1503 22 20Z" fill="#059669"/>
         </svg>
       </div>
-      <div style="font-size:16px; font-weight:800; color:#047857; margin-bottom:6px;">모의 안심 통화 연결됨</div>
-      <h3 id="callPartnerName" class="modal-title" style="font-size:26px; margin-bottom:12px;">박순자 어르신</h3>
-      <div id="callTimer" style="font-size:22px; font-weight:800; color:#334155; margin-bottom:16px;">00:01</div>
-      <div class="modal-info-box" style="font-size:17px; text-align:left;">
-        "안녕하세요! 동네벗에서 반가워서 전화드렸습니다. 오늘 시간 괜찮으시면 같이 산책이나 파크골프 한 게임 어떠세요?"
+      <div style="font-size:15px; font-weight:800; color:#047857; margin-bottom:4px;">모의 안심 통화 연결됨</div>
+      <h3 id="callPartnerName" class="modal-title" style="font-size:25px; margin-bottom:4px;">박순자 어르신</h3>
+      <div id="callTimer" style="font-size:20px; font-weight:800; color:#334155; margin-bottom:10px;">00:00</div>
+
+      <div id="callVoiceStatusBadge" class="voice-reply-status ready" style="margin-bottom:10px;">
+        🎙️ 통화 연결 안내 후 말씀하시면 아래 대화창에 계속 쌓입니다
       </div>
-      <button class="modal-btn" style="width:100%; background:#dc2626; color:#ffffff; border:none;" onclick="endSimulatedCall()">통화 종료</button>
+
+      <div id="callRollupLog" class="chat-box" style="height:240px; text-align:left; background:#f8fafc; border:2px solid #93c5fd; border-radius:16px; padding:12px; margin-bottom:10px;">
+        <div id="callRollupEmptyHint" style="text-align:center; color:#64748b; font-size:15.5px; font-weight:700; padding:64px 10px; line-height:1.55; word-break:keep-all;">
+          📞 통화가 연결되었습니다.<br/>편하게 말씀하시면 음성 메시지가 여기에 차례대로 롤업됩니다.
+        </div>
+      </div>
+
+      <button type="button" id="callVoiceSpeakBtn" onclick="listenInSimulatedCall(true)" style="width:100%; padding:15px 12px; background:linear-gradient(135deg, #059669 0%, #10b981 100%); color:#ffffff; border:none; border-radius:14px; font-size:19px; font-weight:800; cursor:pointer; margin-bottom:8px; box-shadow:0 5px 14px rgba(5, 150, 105, 0.25);">
+        🎤 말씀하기 (음성 보내기)
+      </button>
+
+      <div style="text-align:center; margin-bottom:8px;">
+        <button type="button" class="aux-toggle-link" onclick="const b=document.getElementById('auxCallInputWrap'); b.style.display=b.style.display==='none'?'flex':'none';">⌨️ 글자로 입력할 때 열기</button>
+      </div>
+      <div id="auxCallInputWrap" style="display:none; gap:6px; margin-bottom:10px;">
+        <input id="callManualInput" type="text" placeholder="통화 내용 글자로 입력" style="flex:1; padding:11px; font-size:16px; border:2px solid #cbd5e1; border-radius:12px;" onkeydown="if(event.key==='Enter') sendSimulatedCallMessage(this.value)" />
+        <button type="button" onclick="sendSimulatedCallMessage(document.getElementById('callManualInput').value)" style="padding:0 16px; background:#334155; color:#fff; border:none; border-radius:12px; font-size:16px; font-weight:800; cursor:pointer;">전송</button>
+      </div>
+
+      <button type="button" class="modal-btn" style="width:100%; background:#dc2626; color:#ffffff; border:none;" onclick="endSimulatedCall()">통화 종료</button>
     </div>
   </div>
 
@@ -2609,11 +2637,19 @@
             <path d="M48 56C48 48 54 43 62 43C70 43 76 48 76 56" fill="#F59E0B"/>
           </svg>
         </div>
-        <div style="display:inline-block; background:#eff6ff; color:#0056d6; font-size:14px; font-weight:800; padding:4px 12px; border-radius:999px; margin-bottom:6px;">
-          만 60세 이상 어르신 전용 안심 서비스
+        <div style="background:linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); border:2.5px solid #f59e0b; border-radius:16px; padding:11px 12px; margin-bottom:10px; box-shadow:0 4px 12px rgba(245, 158, 11, 0.18);">
+          <div style="display:inline-block; background:#b45309; color:#ffffff; font-size:13px; font-weight:900; padding:3px 11px; border-radius:999px; margin-bottom:5px; letter-spacing:-0.2px;">
+            🎂 시니어 전용 안심 서비스 안내
+          </div>
+          <div style="font-size:clamp(16.5px, 4.5vw, 19px); font-weight:900; color:#78350f; line-height:1.38; word-break:keep-all;">
+            <span style="color:#dc2626; text-decoration:underline; text-underline-offset:3px;">만 60세 이상</span>만 가입 가능합니다
+          </div>
+          <div style="font-size:13.5px; font-weight:800; color:#92400e; margin-top:3px; word-break:keep-all;">
+            (1966년 이전 출생 어르신 전용 · 60세 미만 가입 불가)
+          </div>
         </div>
         <h3 class="modal-title" style="font-size:25px; margin:0;">동네벗 본인 로그인</h3>
-        <p style="font-size:15px; color:#475569; margin:6px 0 0 0; line-height:1.5;">
+        <p style="font-size:15px; color:#475569; margin:6px 0 0 0; line-height:1.5; word-break:keep-all;">
           개인정보 보호를 위해 <strong>본인 성함과 생년월일 6자리</strong>를 입력하시거나 말씀하셔야 접속됩니다.
         </p>
       </div>
@@ -2636,8 +2672,10 @@
       </div>
       <button type="button" class="modal-btn btn-primary" style="width:100%; margin-bottom:10px;" onclick="submitPersonalLogin()">본인 확인 로그인</button>
       <div style="border-top:1.5px solid #e2e8f0; padding-top:12px; text-align:center;">
-        <div style="font-size:14px; color:#64748b; margin-bottom:8px;">아직 가입하지 않으셨나요?</div>
-        <button type="button" class="modal-btn btn-secondary" style="width:100%; border-color:#0056d6; color:#0056d6;" onclick="openSignupModal()">🎤 처음 오셨나요? 신규 회원가입</button>
+        <div style="font-size:14.5px; font-weight:800; color:#b45309; margin-bottom:7px; word-break:keep-all;">
+          ※ 신규 회원가입은 <strong>만 60세 이상</strong> 어르신만 가능합니다
+        </div>
+        <button type="button" class="modal-btn btn-secondary" style="width:100%; border:2.5px solid #0056d6; background:#eff6ff; color:#0047b3; font-size:clamp(14.5px, 4vw, 17px); letter-spacing:-0.4px;" onclick="openSignupModal()">🎤 신규 회원가입 (만 60세 이상 전용)</button>
       </div>
     </div>
   </div>
@@ -3196,7 +3234,21 @@
     // 2. 핵심 음성 엔진 (TTS 발화 + 자막 동기화 + 확인 대답 자동 듣기)
     // =================================================================
     let currentActiveTab = "friends";
+    let activeVoiceTab = "friends";
+    let pendingAutoSpeakText = "";
     let awaitingRoomSelection = false;
+
+    function syncTabVoiceVisual(voiceTabName) {
+      activeVoiceTab = voiceTabName || null;
+      ["friends", "rooms", "taxi", "gift"].forEach((t) => {
+        const btn = document.getElementById(`tabBtn-${t}`);
+        const isOn = (t === activeVoiceTab);
+        if (btn) {
+          btn.classList.toggle("active", isOn);
+          btn.setAttribute("aria-pressed", isOn ? "true" : "false");
+        }
+      });
+    }
     let isReadingRoomsQueue = false;
     let roomReadSessionToken = 0;
     let isReadingGreetingsQueue = false;
@@ -3246,6 +3298,15 @@
     }
 
     function onVoiceTranscriptEditFocus() {
+      continuousVoiceMode = false;
+      forceReleaseWebSpeech();
+      if (activeMediaCanceller) {
+        try { activeMediaCanceller(); } catch (e) {}
+        activeMediaCanceller = null;
+        activeMediaStopper = null;
+        activeMediaTag = "";
+      }
+      resetMainMicIdleUI();
       const hint = document.getElementById("voiceTranscriptHint");
       if (hint) {
         hint.textContent = "✏️ 수정 후 오른쪽 [실행] 버튼을 누르세요";
@@ -3575,7 +3636,7 @@
               const elapsed = now - startedAt;
               if (hasSpoken && elapsed > 1200 && (now - lastLoudAt) >= silenceMs) {
                 stopNow();
-              } else if (!hasSpoken && elapsed >= 6200) {
+              } else if (!hasSpoken && elapsed >= 5000) {
                 stopNow();
               }
             }, 90);
@@ -3611,6 +3672,8 @@
             neighborhood: getMe()?.neighborhood || "",
             currentDistanceKm: maxDistanceKm,
             currentTab: currentActiveTab,
+            inSimulatedCall: isSimulatedCallOpen(),
+            callPartner: activeCallPartner || "",
             myRooms: getMyRooms().map((r, i) => ({ no: i + 1, title: r.title }))
           }
         })
@@ -3622,13 +3685,70 @@
     let speechRecToken = 0;
     let activeRecognitionTag = "";
     let activeRecStopFallbackTimer = null;
+    let activeRecNoSpeechTimer = null;
+    let activeRecPostSpeechTimer = null;
+    let continuousVoiceMode = false;
+    let mainTurnLatestTranscript = "";
+    let nextTurnResumeTimer = null;
 
-    function forceReleaseWebSpeech() {
-      speechRecToken++;
+    function isAnyBlockingModalOpen() {
+      const overlays = document.querySelectorAll(".modal-overlay");
+      for (const el of overlays) {
+        if (el && el.style && el.style.display === "flex") return true;
+      }
+      return false;
+    }
+
+    function clearRecWatchdogTimers() {
       if (activeRecStopFallbackTimer) {
         clearTimeout(activeRecStopFallbackTimer);
         activeRecStopFallbackTimer = null;
       }
+      if (activeRecNoSpeechTimer) {
+        clearTimeout(activeRecNoSpeechTimer);
+        activeRecNoSpeechTimer = null;
+      }
+      if (activeRecPostSpeechTimer) {
+        clearTimeout(activeRecPostSpeechTimer);
+        activeRecPostSpeechTimer = null;
+      }
+      if (nextTurnResumeTimer) {
+        clearTimeout(nextTurnResumeTimer);
+        nextTurnResumeTimer = null;
+      }
+    }
+
+    function resetMainMicIdleUI() {
+      mainTurnLatestTranscript = "";
+      const micBtn = document.getElementById("micBtn");
+      if (micBtn) {
+        micBtn.innerHTML = "<span>🎤 눌러서 말씀하세요 (음성 비서)</span>";
+        micBtn.classList.remove("listening");
+      }
+      const hint = document.getElementById("voiceTranscriptHint");
+      if (hint && hint.classList.contains("listening")) {
+        hint.textContent = "자동 실행 · 누르면 직접 수정 가능";
+        hint.className = "voice-transcript-hint";
+      }
+    }
+
+    function scheduleNextVoiceTurnAfterTTS() {
+      if (!continuousVoiceMode) return;
+      if (nextTurnResumeTimer) clearTimeout(nextTurnResumeTimer);
+      nextTurnResumeTimer = setTimeout(() => {
+        nextTurnResumeTimer = null;
+        if (!continuousVoiceMode || !ttsEnabled) return;
+        if (window.speechSynthesis && (window.speechSynthesis.speaking || window.speechSynthesis.pending)) return;
+        if (isAnyBlockingModalOpen()) return;
+        if (activeRecognition || activeMediaStopper) return;
+        if (isReadingGreetingsQueue || isReadingRoomsQueue) return;
+        beginMainVoiceTurn({ preserveLastTextUntilSpoken: true });
+      }, 360);
+    }
+
+    function forceReleaseWebSpeech() {
+      speechRecToken++;
+      clearRecWatchdogTimers();
       if (activeRecognition) {
         const oldRec = activeRecognition;
         activeRecognition = null;
@@ -3657,16 +3777,28 @@
         activeMediaStopper = null;
         activeMediaTag = "";
       }
+      resetMainMicIdleUI();
+      if (typeof resetGreetingVoiceBtnUI === "function") {
+        resetGreetingVoiceBtnUI();
+      }
+    }
+
+    function setGlobalTTSState(enabled) {
+      ttsEnabled = !!enabled;
+      const btn = document.getElementById("ttsBtn");
+      if (btn) {
+        btn.textContent = ttsEnabled ? "🔊 음성 켜짐" : "🔇 음성 꺼짐";
+        btn.classList.toggle("muted", !ttsEnabled);
+      }
     }
 
     function toggleTTS() {
-      ttsEnabled = !ttsEnabled;
-      const btn = document.getElementById("ttsBtn");
-      btn.textContent = ttsEnabled ? "🔊 음성 켜짐" : "🔇 음성 꺼짐";
-      btn.classList.toggle("muted", !ttsEnabled);
+      setGlobalTTSState(!ttsEnabled);
       if (!ttsEnabled) {
+        syncTabVoiceVisual(null);
         stopAllSpeechAndMic();
       } else {
+        syncTabVoiceVisual(currentActiveTab);
         try {
           if (window.speechSynthesis && window.speechSynthesis.paused) {
             window.speechSynthesis.resume();
@@ -3687,12 +3819,18 @@
     let activeUtteranceRef = null;
     let speechWatchdogTimer = null;
 
-    function speakText(text, onEndCallback = null) {
+    function speakText(text, onEndCallback = null, options = {}) {
+      if (!options.keepPendingAuto) {
+        pendingAutoSpeakText = "";
+      }
       const captionEl = document.getElementById("noticeText");
       if (captionEl) captionEl.textContent = text;
 
       if (!ttsEnabled || !window.speechSynthesis) {
-        if (onEndCallback) setTimeout(onEndCallback, 250);
+        setTimeout(() => {
+          if (onEndCallback) onEndCallback();
+          scheduleNextVoiceTurnAfterTTS();
+        }, 250);
         return;
       }
 
@@ -3717,6 +3855,7 @@
         }
         activeUtteranceRef = null;
         if (onEndCallback) onEndCallback();
+        scheduleNextVoiceTurnAfterTTS();
       };
 
       const startSpeak = () => {
@@ -3733,8 +3872,16 @@
           const koVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("ko"));
           if (koVoice) utter.voice = koVoice;
 
+          utter.onstart = () => {
+            pendingAutoSpeakText = "";
+          };
           utter.onend = done;
-          utter.onerror = done;
+          utter.onerror = (ev) => {
+            if (options.isAutoLoad && (ev?.error === "not-allowed" || ev?.error === "interrupted")) {
+              pendingAutoSpeakText = text;
+            }
+            done();
+          };
           activeUtteranceRef = utter;
 
           const approxMs = Math.max(2500, Math.min(25000, text.length * 140 + 1500));
@@ -3742,7 +3889,18 @@
 
           synth.speak(utter);
           if (synth.paused) synth.resume();
+
+          if (options.isAutoLoad) {
+            setTimeout(() => {
+              if (!synth.speaking && !finished) {
+                pendingAutoSpeakText = text;
+              }
+            }, 350);
+          }
         } catch (e) {
+          if (options.isAutoLoad) {
+            pendingAutoSpeakText = text;
+          }
           done();
         }
       };
@@ -3777,6 +3935,7 @@
           statusBox.className = "voice-reply-status ready";
           statusBox.textContent = `들린 대답: "${reply}"`;
         }
+        setVoiceTranscriptBox(reply, "✨ 확인 응답 인식됨");
         if (customReplyHandler && customReplyHandler(reply) === true) {
           return;
         }
@@ -3821,18 +3980,44 @@
     }
 
     async function startVoiceRecognition() {
-      const micBtn = document.getElementById("micBtn");
-      const resetMicBtn = () => {
-        if (!micBtn) return;
-        micBtn.innerHTML = "<span>🎤 눌러서 말씀하세요 (음성 비서)</span>";
-        micBtn.classList.remove("listening");
-      };
-
-      // 이미 Gemini 오디오 녹음 중이라면 버튼 재클릭 시 즉시 녹음 종료 및 전송
+      // 이미 Gemini 오디오 녹음 중이라면: 재클릭 시 즉시 현재 녹음 종료 및 전송
       if (activeMediaStopper && activeMediaTag === "main") {
         activeMediaStopper();
         return;
       }
+
+      // 이미 브라우저 음성인식(Web Speech API) 듣는 중이라면:
+      // - 현재 턴에 이미 들린 말이 있으면 즉시 실행
+      // - 들린 말이 없으면 연속 음성 모드를 끄고 파란 대기 버튼으로 복귀
+      if (activeRecognition && activeRecognitionTag === "main") {
+        const spokenSoFar = mainTurnLatestTranscript.trim();
+        continuousVoiceMode = false;
+        forceReleaseWebSpeech();
+        resetMainMicIdleUI();
+        if (spokenSoFar) {
+          setVoiceTranscriptBox(spokenSoFar, "✨ 자동 실행됨 · 누르면 수정 가능");
+          processVoiceCommand(spokenSoFar);
+        } else {
+          setVoiceTranscriptBox(null, "자동 실행 · 누르면 직접 수정 가능");
+          const cap = document.getElementById("noticeText");
+          if (cap) cap.textContent = "음성 입력을 멈췄습니다. 말씀하시려면 파란 버튼을 다시 눌러주세요.";
+        }
+        return;
+      }
+
+      // 새로 음성 비서를 시작할 때는 연속 대화 모드를 켜고 이전 입력창을 즉시 비움(refresh)
+      continuousVoiceMode = true;
+      await beginMainVoiceTurn({ preserveLastTextUntilSpoken: false });
+    }
+
+    async function beginMainVoiceTurn({ preserveLastTextUntilSpoken = false } = {}) {
+      const micBtn = document.getElementById("micBtn");
+      const resetMicBtn = () => {
+        mainTurnLatestTranscript = "";
+        if (!micBtn) return;
+        micBtn.innerHTML = "<span>🎤 눌러서 말씀하세요 (음성 비서)</span>";
+        micBtn.classList.remove("listening");
+      };
 
       // 1순위: Gemini 오디오 직접 입력 (Vercel /api/voice 또는 로컬 서버 연동 시)
       if (canUseGeminiAudio()) {
@@ -3844,22 +4029,37 @@
             silenceMs: 1650,
             onStart: () => {
               if (micBtn) {
-                micBtn.innerHTML = "<span>🔴 말씀하세요... (끝나면 다시 누르기)</span>";
+                micBtn.innerHTML = preserveLastTextUntilSpoken
+                  ? "<span>🔴 다음 말씀을 듣고 있습니다... (끝나면 다시 누르기)</span>"
+                  : "<span>🔴 말씀하세요... (끝나면 다시 누르기)</span>";
                 micBtn.classList.add("listening");
               }
-              setVoiceTranscriptBox("", "🔴 말씀하세요... 끝나면 자동으로 여기에 표시·실행됩니다", "listening");
+              setVoiceTranscriptBox(
+                preserveLastTextUntilSpoken ? null : "",
+                preserveLastTextUntilSpoken
+                  ? "🔴 다음 말씀을 하시면 아래 내용이 새로 바뀝니다"
+                  : "🔴 말씀하세요... 끝나면 자동으로 여기에 표시·실행됩니다",
+                "listening"
+              );
               const captionEl = document.getElementById("noticeText");
-              if (captionEl) captionEl.textContent = "말씀을 듣고 있습니다. 말씀이 끝나면 잠시 멈추시거나 빨간 버튼을 다시 눌러주세요.";
+              if (captionEl && !preserveLastTextUntilSpoken) {
+                captionEl.textContent = "말씀을 듣고 있습니다. 말씀이 끝나면 잠시 멈추시거나 빨간 버튼을 다시 눌러주세요.";
+              }
             }
           });
 
           if (recResult.cancelled) {
+            continuousVoiceMode = false;
             resetMicBtn();
+            setVoiceTranscriptBox(null, "자동 실행 · 누르면 직접 수정 가능");
             return;
           }
           if (!recResult.audioBase64) {
+            continuousVoiceMode = false;
             resetMicBtn();
-            speakText("목소리가 잘 들리지 않았어요. 버튼을 다시 누르고 편하게 말씀해 주세요.");
+            setVoiceTranscriptBox(null, "자동 실행 · 누르면 직접 수정 가능");
+            const cap = document.getElementById("noticeText");
+            if (cap) cap.textContent = "일정 시간 음성이 없어 대기 상태로 돌아왔습니다. 파란색 버튼을 눌러 다시 말씀해 주세요.";
             return;
           }
 
@@ -3879,7 +4079,7 @@
           if (data && data.ok && data.action) {
             const heard = String(data.transcript || "").trim();
             if (heard) {
-              setVoiceTranscriptBox(heard, "✨ AI 인식 · 자동 실행됨 (누르면 수정 가능)");
+              setVoiceTranscriptBox(heard, "✨ AI 인식 · 다음 말씀을 하시면 새로 표시됩니다");
             }
             if (awaitingRoomSelection && heard) {
               const directRoom = findMyRoomByQuery(heard, getMyRooms());
@@ -3897,46 +4097,23 @@
             geminiVoiceState.configured = false;
             updateVoiceEngineBadge();
           }
+          continuousVoiceMode = false;
           speakText("음성 분석에 잠시 문제가 생겼습니다. 한 번 더 말씀해 주세요.");
           return;
         } catch (err) {
+          continuousVoiceMode = false;
           resetMicBtn();
           if (err && (err.name === "NotAllowedError" || err.name === "PermissionDeniedError")) {
             speakText("마이크 권한이 허용되지 않았습니다. 아이폰 Safari 설정에서 마이크를 허용해 주세요.");
             return;
           }
-          // MediaRecorder 미지원 등 예외 시 브라우저 기본 음성인식으로 자연 폴백
         }
       }
 
-      // 이미 브라우저 음성인식(Web Speech API) 듣는 중이라면: 재클릭 시 안전하게 종료(토글)
-      if (activeRecognition && activeRecognitionTag === "main") {
-        const runningRec = activeRecognition;
-        if (micBtn) {
-          micBtn.innerHTML = "<span>⏳ 음성 인식을 정리하고 있습니다...</span>";
-          micBtn.classList.remove("listening");
-        }
-        try {
-          runningRec.stop();
-        } catch (e) {
-          forceReleaseWebSpeech();
-          resetMicBtn();
-          return;
-        }
-        // 일부 브라우저에서 stop() 후 onend가 지연되거나 누락되는 현상 방지
-        if (activeRecStopFallbackTimer) clearTimeout(activeRecStopFallbackTimer);
-        activeRecStopFallbackTimer = setTimeout(() => {
-          if (activeRecognition === runningRec) {
-            forceReleaseWebSpeech();
-            resetMicBtn();
-          }
-        }, 900);
-        return;
-      }
-
-      // 2순위: 브라우저 기본 Web Speech API 폴백
+      // 2순위: 브라우저 기본 Web Speech API (연속 턴 자동 리프레시 지원)
       const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SpeechRecognition) {
+        continuousVoiceMode = false;
         speakText("현재 브라우저에서는 마이크 음성 인식이 지원되지 않습니다. 예시 문장 버튼을 눌러주세요.");
         return;
       }
@@ -3952,15 +4129,75 @@
 
       let gotResult = false;
       let latestTranscript = "";
+      let turnBoxRefreshed = !preserveLastTextUntilSpoken;
+      mainTurnLatestTranscript = "";
 
       if (micBtn) {
-        micBtn.innerHTML = "<span>🔴 말씀을 듣고 있습니다... (끝나면 다시 누르기)</span>";
+        micBtn.innerHTML = preserveLastTextUntilSpoken
+          ? "<span>🔴 다음 말씀을 듣고 있습니다... (끝나면 다시 누르기)</span>"
+          : "<span>🔴 말씀을 듣고 있습니다... (끝나면 다시 누르기)</span>";
         micBtn.classList.add("listening");
       }
-      setVoiceTranscriptBox("", "🔴 말씀하시면 실시간으로 여기에 표시됩니다", "listening");
+      setVoiceTranscriptBox(
+        preserveLastTextUntilSpoken ? null : "",
+        preserveLastTextUntilSpoken
+          ? "🔴 다음 말씀을 하시면 아래 내용이 새로 바뀝니다"
+          : "🔴 말씀하시면 실시간으로 여기에 표시됩니다",
+        "listening"
+      );
+
+      const returnToIdleAfterSilence = (msgText) => {
+        if (myToken !== speechRecToken || gotResult) return;
+        continuousVoiceMode = false;
+        forceReleaseWebSpeech();
+        resetMicBtn();
+        setVoiceTranscriptBox(null, "자동 실행 · 누르면 직접 수정 가능");
+        const cap = document.getElementById("noticeText");
+        if (cap && msgText) cap.textContent = msgText;
+      };
+
+      const commitTurnSpeech = (spokenRaw) => {
+        const cleanSpoken = String(spokenRaw || "").trim();
+        if (!cleanSpoken || gotResult) return;
+        gotResult = true;
+        clearRecWatchdogTimers();
+        if (activeRecognition === recognition) {
+          activeRecognition = null;
+          activeRecognitionTag = "";
+        }
+        resetMicBtn();
+        setVoiceTranscriptBox(
+          cleanSpoken,
+          continuousVoiceMode
+            ? "✨ 실행됨 · 다음 말씀을 하시면 새로 표시됩니다"
+            : "✨ 자동 실행됨 · 누르면 수정 가능"
+        );
+        processVoiceCommand(cleanSpoken);
+      };
+
+      recognition.onspeechstart = () => {
+        if (myToken !== speechRecToken || gotResult) return;
+        if (activeRecNoSpeechTimer) {
+          clearTimeout(activeRecNoSpeechTimer);
+          activeRecNoSpeechTimer = null;
+        }
+        if (!turnBoxRefreshed) {
+          turnBoxRefreshed = true;
+          setVoiceTranscriptBox("", "🔴 새 말씀을 실시간으로 표시합니다...", "listening");
+        }
+      };
 
       recognition.onresult = (event) => {
-        if (myToken !== speechRecToken) return;
+        if (myToken !== speechRecToken || gotResult) return;
+        if (activeRecNoSpeechTimer) {
+          clearTimeout(activeRecNoSpeechTimer);
+          activeRecNoSpeechTimer = null;
+        }
+        if (!turnBoxRefreshed) {
+          turnBoxRefreshed = true;
+          setVoiceTranscriptBox("", "🔴 새 말씀을 실시간으로 표시합니다...", "listening");
+        }
+
         let interim = "";
         let finalText = "";
         for (let i = event.resultIndex; i < event.results.length; i++) {
@@ -3974,70 +4211,96 @@
         const combined = (finalText || interim).trim();
         if (combined) {
           latestTranscript = combined;
+          mainTurnLatestTranscript = combined;
           setVoiceTranscriptBox(
             combined,
-            finalText ? "✨ 자동 실행됨 · 누르면 수정 가능" : "🔴 실시간으로 듣고 있습니다...",
+            finalText ? "✨ 실행됨 · 다음 말씀을 하시면 새로 표시됩니다" : "🔴 실시간으로 듣고 있습니다...",
             finalText ? "" : "listening"
           );
         }
-        if (finalText.trim() && !gotResult) {
-          gotResult = true;
-          if (activeRecognition === recognition) {
-            activeRecognition = null;
-            activeRecognitionTag = "";
-          }
-          resetMicBtn();
-          processVoiceCommand(finalText.trim());
+        if (finalText.trim()) {
+          commitTurnSpeech(finalText.trim());
+          return;
+        }
+        // 중간 인식 후 2.1초간 추가 발화가 없으면 자동 확정 실행
+        if (combined) {
+          if (activeRecPostSpeechTimer) clearTimeout(activeRecPostSpeechTimer);
+          activeRecPostSpeechTimer = setTimeout(() => {
+            if (myToken !== speechRecToken || gotResult) return;
+            if (latestTranscript.trim()) {
+              commitTurnSpeech(latestTranscript.trim());
+            }
+          }, 2100);
         }
       };
 
       recognition.onerror = (event) => {
         if (myToken !== speechRecToken) return;
-        if (activeRecStopFallbackTimer) {
-          clearTimeout(activeRecStopFallbackTimer);
-          activeRecStopFallbackTimer = null;
-        }
+        clearRecWatchdogTimers();
         if (activeRecognition === recognition) {
           activeRecognition = null;
           activeRecognitionTag = "";
         }
-        resetMicBtn();
         const errCode = event && event.error ? String(event.error) : "";
         const cap = document.getElementById("noticeText");
         if (errCode === "not-allowed" || errCode === "service-not-allowed") {
+          continuousVoiceMode = false;
+          resetMicBtn();
+          setVoiceTranscriptBox(null, "자동 실행 · 누르면 직접 수정 가능");
           if (cap) cap.textContent = "마이크 권한이 차단되어 있습니다. 브라우저 주소창 옆 자물쇠/마이크 아이콘에서 허용해 주세요.";
         } else if (errCode === "audio-capture") {
+          continuousVoiceMode = false;
+          resetMicBtn();
+          setVoiceTranscriptBox(null, "자동 실행 · 누르면 직접 수정 가능");
           if (cap) cap.textContent = "마이크 장치를 찾을 수 없거나 다른 프로그램이 사용 중입니다.";
         } else if (errCode === "network") {
+          continuousVoiceMode = false;
+          resetMicBtn();
+          setVoiceTranscriptBox(null, "자동 실행 · 누르면 직접 수정 가능");
           if (cap) cap.textContent = "브라우저 음성인식 서버 연결이 차단되었거나 불안정합니다. Gemini AI 음성 연결 또는 아래 예시 버튼을 이용해 주세요.";
         } else if (errCode === "no-speech" && !gotResult) {
-          if (cap) cap.textContent = "목소리가 들리지 않았습니다. 파란 버튼을 다시 누르고 말씀해 주세요.";
+          continuousVoiceMode = false;
+          resetMicBtn();
+          setVoiceTranscriptBox(null, "자동 실행 · 누르면 직접 수정 가능");
+          if (cap) cap.textContent = "일정 시간 음성이 없어 대기 상태로 돌아왔습니다. 파란색 버튼을 눌러 다시 말씀해 주세요.";
+        } else {
+          resetMicBtn();
         }
       };
 
       recognition.onend = () => {
         if (myToken !== speechRecToken) return;
-        if (activeRecStopFallbackTimer) {
-          clearTimeout(activeRecStopFallbackTimer);
-          activeRecStopFallbackTimer = null;
-        }
+        clearRecWatchdogTimers();
         if (activeRecognition === recognition) {
           activeRecognition = null;
           activeRecognitionTag = "";
         }
-        resetMicBtn();
         if (!gotResult && latestTranscript.trim()) {
-          gotResult = true;
-          setVoiceTranscriptBox(latestTranscript.trim(), "✨ 자동 실행됨 · 누르면 수정 가능");
-          processVoiceCommand(latestTranscript.trim());
+          commitTurnSpeech(latestTranscript.trim());
+          return;
+        }
+        if (!gotResult) {
+          continuousVoiceMode = false;
+          resetMicBtn();
+          setVoiceTranscriptBox(null, "자동 실행 · 누르면 직접 수정 가능");
+          const cap = document.getElementById("noticeText");
+          if (cap) cap.textContent = "음성 입력 대기 중입니다. 파란색 버튼을 눌러 말씀해 주세요.";
         }
       };
 
       try {
         recognition.start();
+        // 5초 동안 아무 음성이 없으면 연속 음성 모드를 종료하고 파란 음성입력 대기 상태로 전환
+        activeRecNoSpeechTimer = setTimeout(() => {
+          if (!gotResult && !latestTranscript.trim()) {
+            returnToIdleAfterSilence("일정 시간(5초) 음성이 없어 다시 음성 입력 대기 상태로 돌아왔습니다. 파란색 버튼을 눌러 말씀해 주세요.");
+          }
+        }, 5000);
       } catch (err) {
+        continuousVoiceMode = false;
         forceReleaseWebSpeech();
         resetMicBtn();
+        setVoiceTranscriptBox(null, "자동 실행 · 누르면 직접 수정 가능");
         const cap = document.getElementById("noticeText");
         if (cap) cap.textContent = "마이크를 다시 준비했습니다. 버튼을 한 번 더 눌러 말씀해 주세요.";
       }
@@ -4423,6 +4686,7 @@
       rec.onresult = (event) => {
         if (myToken !== speechRecToken) return;
         const spoken = event.results[0][0].transcript.trim();
+        if (spoken) setVoiceTranscriptBox(spoken, "✨ 목적지 음성 인식됨");
         const dest = extractTaxiDestination(spoken);
         if (dest) {
           submitAskedTaxiDest(dest);
@@ -4658,7 +4922,7 @@
         .sort((a, b) => a.distance - b.distance);
     }
 
-    function readFriendsSummaryAloud() {
+    function readFriendsSummaryAloud(prefixSpeech = "", speakOptions = {}) {
       const nearby = getNearbyFriends();
       const bdayFriends = getTodayBirthdayFriends();
       let bdaySpeech = "";
@@ -4670,7 +4934,7 @@
       }
 
       if (nearby.length === 0) {
-        speakText(`${bdaySpeech}현재 ${maxDistanceKm}킬로미터 이내에 등록된 동네벗이 없습니다. 거리를 늘려보시겠어요?`);
+        speakText(`${prefixSpeech}${bdaySpeech}현재 ${maxDistanceKm}킬로미터 이내에 등록된 동네벗이 없습니다. 거리를 늘려보시겠어요?`, null, speakOptions);
         return;
       }
       const shownCount = Math.min(nearby.length, 10);
@@ -4678,7 +4942,7 @@
       const countSpeech = nearby.length > 10
         ? `${maxDistanceKm}킬로미터 이내에 해당 동네벗이 총 ${nearby.length}명 있으며, 화면에는 가까운 순 ${shownCount}명이 표시됩니다.`
         : `${maxDistanceKm}킬로미터 이내에 총 ${nearby.length}명의 동네벗이 있습니다.`;
-      speakText(`${bdaySpeech}${countSpeech} 가장 가까운 분은 ${names}입니다.`);
+      speakText(`${prefixSpeech}${bdaySpeech}${countSpeech} 가장 가까운 분은 ${names}입니다.`, null, speakOptions);
     }
 
     function renderAll() {
@@ -4709,17 +4973,44 @@
       renderVoiceExampleChips(currentActiveTab);
     }
 
+    const TAB_DISPLAY_NAMES = {
+      friends: "동네벗 찾기",
+      rooms: "모임방",
+      taxi: "택시 호출",
+      gift: "선물하기"
+    };
+
+    function onNavTabClick(tabName) {
+      // 이미 파란색(음성 ON)으로 선택된 탭을 다시 누르면: 파란색 선택 해제 + 음성 OFF
+      if (currentActiveTab === tabName && activeVoiceTab === tabName) {
+        awaitingRoomSelection = false;
+        stopAllSpeechAndMic();
+        syncTabVoiceVisual(null);
+        const cap = document.getElementById("noticeText");
+        if (cap) {
+          cap.textContent = `🔇 '${TAB_DISPLAY_NAMES[tabName] || tabName}' 음성이 꺼졌습니다. 다시 누르시면 음성이 켜집니다.`;
+        }
+        return;
+      }
+
+      // 음성 OFF 상태의 같은 탭을 다시 누르거나, 다른 탭을 누르면: 파란색 선택 + 음성 ON 및 즉시 안내 시작
+      if (!ttsEnabled) {
+        setGlobalTTSState(true);
+      }
+      switchTab(tabName, true);
+    }
+
     function switchTab(tabName, announce = true) {
       currentActiveTab = tabName;
       awaitingRoomSelection = false;
       clearRoomReadingHighlight();
 
       ["friends", "rooms", "taxi", "gift"].forEach((t) => {
-        const btn = document.getElementById(`tabBtn-${t}`);
         const panel = document.getElementById(`panel-${t}`);
-        if (btn) btn.classList.toggle("active", t === tabName);
         if (panel) panel.classList.toggle("active", t === tabName);
       });
+
+      syncTabVoiceVisual(tabName);
 
       if (tabName === "gift") {
         renderGiftTab();
@@ -4727,6 +5018,9 @@
       renderVoiceExampleChips(tabName);
 
       if (!announce) return;
+      if (!ttsEnabled) {
+        setGlobalTTSState(true);
+      }
       if (tabName === "friends") {
         readFriendsSummaryAloud();
       } else if (tabName === "rooms") {
@@ -5191,12 +5485,89 @@
       }
     }
 
+    let greetingTurnLatestTranscript = "";
+
+    function resetGreetingVoiceBtnUI(statusMsg = "", isError = false) {
+      greetingTurnLatestTranscript = "";
+      const btn = document.getElementById("postGreetingVoiceBtn");
+      if (btn) {
+        btn.textContent = "🎤 내 오늘의 안부 한마디 남기기 (말하기)";
+        btn.style.background = "linear-gradient(135deg, #059669 0%, #10b981 100%)";
+        btn.style.boxShadow = "0 4px 12px rgba(5, 150, 105, 0.25)";
+      }
+      const statusBox = document.getElementById("greetingVoiceStatus");
+      if (statusBox) {
+        if (statusMsg) {
+          statusBox.style.display = "block";
+          statusBox.style.background = isError ? "#fef2f2" : "#eff6ff";
+          statusBox.style.borderColor = isError ? "#fecaca" : "#bfdbfe";
+          statusBox.style.color = isError ? "#b91c1c" : "#1e40af";
+          statusBox.textContent = statusMsg;
+        } else {
+          statusBox.style.display = "none";
+        }
+      }
+    }
+
+    function submitManualDailyGreeting() {
+      const me = getMe();
+      if (!me) return;
+      const inp = document.getElementById("greetingManualInput");
+      const val = (inp ? inp.value : "").trim();
+      if (!val) {
+        speakText("남기실 안부 말씀을 먼저 입력하거나 말씀해 주세요.");
+        return;
+      }
+      if (inp) inp.value = "";
+      saveDailyGreeting(me, val);
+    }
+
     async function postDailyGreetingByVoice() {
       const me = getMe();
       if (!me) return;
       const btn = document.getElementById("postGreetingVoiceBtn");
+      const statusBox = document.getElementById("greetingVoiceStatus");
       const idleLabel = "🎤 내 오늘의 안부 한마디 남기기 (말하기)";
 
+      // 이미 Gemini 오디오로 안부 녹음 중이면 재클릭 시 즉시 종료·전송
+      if (activeMediaStopper && activeMediaTag === "greeting") {
+        activeMediaStopper();
+        return;
+      }
+
+      // 이미 브라우저 음성인식으로 안부를 듣는 중이면 재클릭 시 즉시 확정 등록 또는 종료
+      if (activeRecognition && activeRecognitionTag === "greeting") {
+        const spokenSoFar = greetingTurnLatestTranscript.trim();
+        forceReleaseWebSpeech();
+        if (spokenSoFar) {
+          resetGreetingVoiceBtnUI(`✓ 등록됨: "${spokenSoFar}"`, false);
+          saveDailyGreeting(me, spokenSoFar);
+        } else {
+          resetGreetingVoiceBtnUI("안부 음성 입력을 멈췄습니다. 다시 누르시면 말씀하실 수 있습니다.", false);
+        }
+        return;
+      }
+
+      // 기존 연속 음성 모드 및 기존 마이크 점유 즉시 정리
+      continuousVoiceMode = false;
+      stopAllSpeechAndMic();
+
+      if (btn) {
+        btn.textContent = "🔴 안부 말씀을 듣고 있습니다... (끝나면 다시 누르기)";
+        btn.style.background = "linear-gradient(135deg, #dc2626 0%, #ef4444 100%)";
+        btn.style.boxShadow = "0 6px 16px rgba(220, 38, 38, 0.32)";
+      }
+      if (statusBox) {
+        statusBox.style.display = "block";
+        statusBox.style.background = "#fef2f2";
+        statusBox.style.borderColor = "#fecaca";
+        statusBox.style.color = "#b91c1c";
+        statusBox.innerHTML = '🔴 지금 말씀하시면 오늘의 안부로 바로 등록됩니다... (예: <strong>"오늘 날씨 참 좋네요, 건강 챙기세요"</strong>)';
+      }
+      const capEl = document.getElementById("noticeText");
+      if (capEl) capEl.textContent = "오늘의 안부 한마디를 듣고 있습니다. 편하게 말씀해 주세요.";
+
+      // 1순위: Gemini 오디오 직접 입력
       if (canUseGeminiAudio()) {
         const res = await captureTextWithGeminiAudio({
           tag: "greeting",
@@ -5205,36 +5576,144 @@
           listeningLabel: "🔴 안부 말씀 듣는 중... (끝나면 다시 누르기)",
           idleLabel
         });
+        resetGreetingVoiceBtnUI();
         if (res.stoppedExisting || res.cancelled) return;
         if (res.text) {
           saveDailyGreeting(me, res.text);
         } else {
-          speakText("안부 말씀이 잘 들리지 않았어요. 버튼을 다시 누르고 편하게 말씀해 주세요.");
+          resetGreetingVoiceBtnUI("일정 시간 음성이 들리지 않았습니다. 초록 버튼을 다시 누르거나 아래 글자로 입력을 이용해 주세요.", false);
         }
         return;
       }
 
+      // 2순위: 브라우저 기본 Web Speech API (클릭 제스처 내부에서 즉시 start 호출)
       const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SpeechRecognition) {
+        resetGreetingVoiceBtnUI("이 브라우저는 음성 인식을 지원하지 않아 아래 글자 입력창을 열었습니다.", true);
+        const wrap = document.getElementById("auxGreetingInputWrap");
+        if (wrap) wrap.style.display = "flex";
         const fallback = prompt("동네 이웃들에게 남길 오늘의 안부 한마디를 입력하세요:");
         if (fallback && fallback.trim()) {
           saveDailyGreeting(me, fallback.trim());
         }
         return;
       }
-      speakText("이웃들에게 전할 오늘의 안부 한마디를 편하게 말씀해 주세요.", () => {
-        if (btn) btn.textContent = "🔴 안부 말씀을 듣고 있습니다...";
-        const rec = new SpeechRecognition();
-        rec.lang = "ko-KR";
-        rec.onresult = (e) => {
-          const spoken = e.results[0][0].transcript.trim();
-          if (spoken) saveDailyGreeting(me, spoken);
-        };
-        rec.onend = () => {
-          if (btn) btn.textContent = idleLabel;
-        };
+
+      const myToken = ++speechRecToken;
+      const rec = new SpeechRecognition();
+      activeRecognition = rec;
+      activeRecognitionTag = "greeting";
+      rec.lang = "ko-KR";
+      rec.continuous = false;
+      rec.interimResults = true;
+
+      let gotFinal = false;
+      let latestSpoken = "";
+      greetingTurnLatestTranscript = "";
+
+      const commitGreeting = (rawSpoken) => {
+        const clean = String(rawSpoken || "").trim();
+        if (!clean || gotFinal) return;
+        gotFinal = true;
+        clearRecWatchdogTimers();
+        if (activeRecognition === rec) {
+          activeRecognition = null;
+          activeRecognitionTag = "";
+        }
+        setVoiceTranscriptBox(clean, "✨ 오늘의 안부 등록됨");
+        resetGreetingVoiceBtnUI(`✓ 등록 완료: "${clean}"`, false);
+        saveDailyGreeting(me, clean);
+      };
+
+      rec.onresult = (event) => {
+        if (myToken !== speechRecToken || gotFinal) return;
+        if (activeRecNoSpeechTimer) {
+          clearTimeout(activeRecNoSpeechTimer);
+          activeRecNoSpeechTimer = null;
+        }
+        let interim = "";
+        let finalText = "";
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          const piece = event.results[i][0].transcript;
+          if (event.results[i].isFinal) finalText += piece;
+          else interim += piece;
+        }
+        const combined = (finalText || interim).trim();
+        if (combined) {
+          latestSpoken = combined;
+          greetingTurnLatestTranscript = combined;
+          setVoiceTranscriptBox(combined, "🔴 오늘의 안부 듣는 중...", "listening");
+          if (statusBox) {
+            statusBox.style.display = "block";
+            statusBox.textContent = `듣는 중: "${combined}"`;
+          }
+        }
+        if (finalText.trim()) {
+          commitGreeting(finalText.trim());
+          return;
+        }
+        if (combined) {
+          if (activeRecPostSpeechTimer) clearTimeout(activeRecPostSpeechTimer);
+          activeRecPostSpeechTimer = setTimeout(() => {
+            if (myToken !== speechRecToken || gotFinal) return;
+            if (latestSpoken.trim()) {
+              commitGreeting(latestSpoken.trim());
+            }
+          }, 2100);
+        }
+      };
+
+      rec.onerror = (event) => {
+        if (myToken !== speechRecToken) return;
+        clearRecWatchdogTimers();
+        if (activeRecognition === rec) {
+          activeRecognition = null;
+          activeRecognitionTag = "";
+        }
+        const errCode = event && event.error ? String(event.error) : "";
+        if (errCode === "not-allowed" || errCode === "service-not-allowed") {
+          resetGreetingVoiceBtnUI("마이크 권한이 차단되어 있습니다. 주소창 옆 마이크 권한을 허용하시거나 아래 [글자로 안부 남길 때 열기]를 이용해 주세요.", true);
+          const wrap = document.getElementById("auxGreetingInputWrap");
+          if (wrap) wrap.style.display = "flex";
+        } else if (errCode === "audio-capture") {
+          resetGreetingVoiceBtnUI("마이크 장치를 찾을 수 없습니다. 아래 [글자로 안부 남길 때 열기]를 이용해 주세요.", true);
+          const wrap = document.getElementById("auxGreetingInputWrap");
+          if (wrap) wrap.style.display = "flex";
+        } else if (errCode === "no-speech" && !gotFinal) {
+          resetGreetingVoiceBtnUI("일정 시간 음성이 없어 대기 상태로 돌아왔습니다. 초록 버튼을 다시 누르고 말씀해 주세요.", false);
+        } else if (!gotFinal) {
+          resetGreetingVoiceBtnUI("음성 인식이 중단되었습니다. 버튼을 다시 누르시거나 아래 글자 입력을 이용해 주세요.", false);
+        }
+      };
+
+      rec.onend = () => {
+        if (myToken !== speechRecToken) return;
+        clearRecWatchdogTimers();
+        if (activeRecognition === rec) {
+          activeRecognition = null;
+          activeRecognitionTag = "";
+        }
+        if (!gotFinal && latestSpoken.trim()) {
+          commitGreeting(latestSpoken.trim());
+          return;
+        }
+        if (!gotFinal) {
+          resetGreetingVoiceBtnUI("음성 입력 대기 중입니다. 초록 버튼을 누르고 말씀해 주세요.", false);
+        }
+      };
+
+      try {
         rec.start();
-      });
+        // 5초간 무음 시 자동 복귀
+        activeRecNoSpeechTimer = setTimeout(() => {
+          if (myToken !== speechRecToken || gotFinal || latestSpoken.trim()) return;
+          forceReleaseWebSpeech();
+          resetGreetingVoiceBtnUI("5초 동안 음성이 없어 대기 상태로 돌아왔습니다. 초록 버튼을 다시 누르고 말씀해 주세요.", false);
+        }, 5000);
+      } catch (err) {
+        forceReleaseWebSpeech();
+        resetGreetingVoiceBtnUI("마이크를 다시 준비했습니다. 초록 버튼을 한 번 더 눌러 말씀해 주세요.", true);
+      }
     }
 
     function saveDailyGreeting(me, text) {
@@ -5558,10 +6037,258 @@
       }).join("");
     }
 
+    let activeCallPartner = "";
+    let callSessionToken = 0;
+
+    function isSimulatedCallOpen() {
+      const m = document.getElementById("callModal");
+      return Boolean(activeCallPartner && m && m.style.display === "flex");
+    }
+
+    function appendCallRollupBubble(senderType, senderLabel, text) {
+      const logBox = document.getElementById("callRollupLog");
+      if (!logBox) return;
+      const emptyHint = document.getElementById("callRollupEmptyHint");
+      if (emptyHint) emptyHint.remove();
+
+      const timeStr = new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      const isMe = senderType === "me";
+      const safeSpeech = `${senderLabel}: ${String(text || "").replace(/'/g, "")}`;
+
+      const row = document.createElement("div");
+      row.style.marginBottom = "11px";
+      row.style.textAlign = isMe ? "right" : "left";
+      row.innerHTML = `
+        <div style="font-size:12.5px; font-weight:800; color:#475569; margin-bottom:3px;">
+          ${senderLabel} · ${timeStr}
+        </div>
+        <div style="display:inline-block; max-width:88%; padding:11px 14px; border-radius:15px; font-size:17.5px; line-height:1.48; font-weight:700; text-align:left; word-break:keep-all; background:${isMe ? '#0056d6' : '#ffffff'}; color:${isMe ? '#ffffff' : '#0f172a'}; border:${isMe ? 'none' : '1.5px solid #cbd5e1'}; box-shadow:0 2px 6px rgba(15,23,42,0.06);">
+          ${text}
+          <div style="margin-top:5px; text-align:right;">
+            <button type="button" onclick="speakText('${safeSpeech}')" style="padding:3px 8px; border-radius:8px; border:1px solid ${isMe ? 'rgba(255,255,255,0.55)' : '#93c5fd'}; background:${isMe ? 'rgba(255,255,255,0.18)' : '#eff6ff'}; color:${isMe ? '#ffffff' : '#0056d6'}; font-size:12.5px; font-weight:800; cursor:pointer;">🔊 듣기</button>
+          </div>
+        </div>
+      `;
+      logBox.appendChild(row);
+      logBox.scrollTop = logBox.scrollHeight;
+    }
+
+    function generateLocalCallPartnerReply(partnerName, userText) {
+      const t = String(userText || "").trim();
+      const partnerObj = (appState.members || []).find((m) => m.name === partnerName);
+      const hobby = partnerObj?.hobby || "산책";
+
+      if (t.includes("식사") || t.includes("밥") || t.includes("점심") || t.includes("저녁") || t.includes("아침")) {
+        return `네, 덕분에 맛있게 잘 챙겨 먹었습니다. ${getMe()?.name || "어르신"}께서도 식사 거르지 마시고 따뜻하게 드세요!`;
+      }
+      if (t.includes("산책") || t.includes("걷") || t.includes("운동") || t.includes("골프")) {
+        return `좋지요! 저도 요즘 ${hobby} 하면서 몸을 풀고 있었어요. 시간 맞춰서 같이 한 바퀴 걸으면 참 좋겠습니다.`;
+      }
+      if (t.includes("건강") || t.includes("아프") || t.includes("병원") || t.includes("무릎") || t.includes("허리")) {
+        return `요즘 일교차가 크니 무리하지 마시고 몸조리 잘하셔야 해요. 늘 건강 챙기세요!`;
+      }
+      if (t.includes("날씨") || t.includes("춥") || t.includes("덥") || t.includes("비")) {
+        return `맞아요, 오늘 날씨가 참 인상적이네요. 외출하실 때 옷차림 따뜻하게 챙겨 나오세요.`;
+      }
+      if (t.includes("안녕") || t.includes("반갑") || t.includes("잘 지내") || t.includes("어떻게")) {
+        return `안녕하세요! 이렇게 먼저 목소리 들려주시니 정말 반갑습니다. 오늘 하루 어떻게 보내고 계세요?`;
+      }
+      return `네, 말씀 잘 들었습니다! 그렇게 이야기 나누니 마음이 참 따뜻하고 반갑네요. 또 하실 말씀 있으신가요?`;
+    }
+
+    async function sendSimulatedCallMessage(rawText) {
+      const msg = String(rawText || "").trim();
+      if (!msg || !isSimulatedCallOpen()) return;
+      const mySession = callSessionToken;
+      const partnerName = activeCallPartner;
+
+      const manualInput = document.getElementById("callManualInput");
+      if (manualInput) manualInput.value = "";
+
+      appendCallRollupBubble("me", "나 (음성)", msg);
+
+      const statusEl = document.getElementById("callVoiceStatusBadge");
+      if (statusEl) {
+        statusEl.className = "voice-reply-status ready";
+        statusEl.textContent = `💬 ${partnerName} 어르신이 말씀을 듣고 대답을 준비 중입니다...`;
+      }
+
+      let partnerReply = "";
+      if (geminiVoiceState.endpointAvailable && (geminiVoiceState.configured || Boolean((appState.geminiApiKey || "").trim()))) {
+        try {
+          const data = await sendAudioToGeminiVoice({
+            mode: "intent",
+            transcript: msg,
+            promptHint: `${partnerName} 어르신과의 안심 전화 통화 대화`
+          });
+          if (data && data.ok && data.reply_speech) {
+            partnerReply = String(data.reply_speech).trim();
+          }
+        } catch (e) {}
+      }
+
+      if (!isSimulatedCallOpen() || mySession !== callSessionToken) return;
+      if (!partnerReply) {
+        partnerReply = generateLocalCallPartnerReply(partnerName, msg);
+      }
+
+      appendCallRollupBubble("partner", `${partnerName} 어르신`, partnerReply);
+      speakText(partnerReply, () => {
+        if (!isSimulatedCallOpen() || mySession !== callSessionToken) return;
+        listenInSimulatedCall(false);
+      });
+    }
+
+    async function listenInSimulatedCall(fromUserClick = false) {
+      if (!isSimulatedCallOpen()) return;
+      const mySession = callSessionToken;
+      const btn = document.getElementById("callVoiceSpeakBtn");
+      const statusEl = document.getElementById("callVoiceStatusBadge");
+      const idleLabel = "🎤 말씀하기 (음성 보내기)";
+
+      if (fromUserClick && canUseGeminiAudio()) {
+        const res = await captureTextWithGeminiAudio({
+          tag: "sim-call",
+          promptHint: `${activeCallPartner} 어르신께 통화로 하실 말씀`,
+          buttonEl: btn,
+          listeningLabel: "🔴 말씀 듣는 중... (끝나면 다시 누르기)",
+          idleLabel
+        });
+        if (!isSimulatedCallOpen() || mySession !== callSessionToken) return;
+        if (res.stoppedExisting || res.cancelled) return;
+        if (res.text) {
+          sendSimulatedCallMessage(res.text);
+        } else {
+          if (statusEl) {
+            statusEl.className = "voice-reply-status ready";
+            statusEl.innerHTML = '🎤 위 <strong>[말씀하기]</strong> 버튼을 누르고 편하게 말씀해 주세요';
+          }
+        }
+        return;
+      }
+
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        if (statusEl) {
+          statusEl.className = "voice-reply-status ready";
+          statusEl.textContent = "마이크 미지원 브라우저입니다. 아래 글자로 입력을 이용해 주세요.";
+        }
+        return;
+      }
+
+      forceReleaseWebSpeech();
+      const myToken = ++speechRecToken;
+      const rec = new SpeechRecognition();
+      activeRecognition = rec;
+      activeRecognitionTag = "sim-call";
+      rec.lang = "ko-KR";
+      rec.interimResults = true;
+
+      let gotFinal = false;
+      let latestSpoken = "";
+
+      if (btn) btn.textContent = "🔴 말씀하세요... (자동으로 대화창에 올라갑니다)";
+      if (statusEl) {
+        statusEl.className = "voice-reply-status";
+        statusEl.style.display = "block";
+        statusEl.innerHTML = "🔴 지금 말씀하시면 통화 대화창에 바로 기록됩니다";
+      }
+
+      rec.onresult = (event) => {
+        if (myToken !== speechRecToken || !isSimulatedCallOpen()) return;
+        let interim = "";
+        let finalText = "";
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          const piece = event.results[i][0].transcript;
+          if (event.results[i].isFinal) finalText += piece;
+          else interim += piece;
+        }
+        const combined = (finalText || interim).trim();
+        if (combined) {
+          latestSpoken = combined;
+          if (statusEl) {
+            statusEl.className = "voice-reply-status";
+            statusEl.style.display = "block";
+            statusEl.textContent = `듣는 중: "${combined}"`;
+          }
+        }
+        if (finalText.trim() && !gotFinal) {
+          gotFinal = true;
+          if (activeRecognition === rec) {
+            activeRecognition = null;
+            activeRecognitionTag = "";
+          }
+          if (btn) btn.textContent = idleLabel;
+          sendSimulatedCallMessage(finalText.trim());
+        }
+      };
+
+      rec.onerror = () => {
+        if (myToken !== speechRecToken) return;
+        if (activeRecognition === rec) {
+          activeRecognition = null;
+          activeRecognitionTag = "";
+        }
+        if (btn) btn.textContent = idleLabel;
+        if (statusEl && isSimulatedCallOpen()) {
+          statusEl.className = "voice-reply-status ready";
+          statusEl.innerHTML = '🎤 위 <strong>[말씀하기]</strong> 버튼을 누르고 말씀해 주세요';
+        }
+      };
+
+      rec.onend = () => {
+        if (myToken !== speechRecToken) return;
+        if (activeRecognition === rec) {
+          activeRecognition = null;
+          activeRecognitionTag = "";
+        }
+        if (btn) btn.textContent = idleLabel;
+        if (!isSimulatedCallOpen()) return;
+        if (!gotFinal && latestSpoken.trim()) {
+          gotFinal = true;
+          sendSimulatedCallMessage(latestSpoken.trim());
+        } else if (!gotFinal && statusEl) {
+          statusEl.className = "voice-reply-status ready";
+          statusEl.innerHTML = '🎤 하실 말씀이 떠오르면 위 <strong>[말씀하기]</strong> 버튼을 눌러주세요';
+        }
+      };
+
+      try {
+        rec.start();
+      } catch (e) {
+        if (activeRecognition === rec) {
+          activeRecognition = null;
+          activeRecognitionTag = "";
+        }
+        if (btn) btn.textContent = idleLabel;
+      }
+    }
+
     function startSimulatedCall(partnerName) {
+      stopAllSpeechAndMic();
+      activeCallPartner = partnerName;
+      const mySession = ++callSessionToken;
+
       document.getElementById("callPartnerName").textContent = `${partnerName} 어르신`;
+      document.getElementById("callTimer").textContent = "00:00";
+      const logBox = document.getElementById("callRollupLog");
+      if (logBox) {
+        logBox.innerHTML = `
+          <div id="callRollupEmptyHint" style="text-align:center; color:#64748b; font-size:15.5px; font-weight:700; padding:64px 10px; line-height:1.55; word-break:keep-all;">
+            📞 ${partnerName} 어르신과 통화가 연결되었습니다.<br/>편하게 말씀하시면 음성 메시지가 여기에 차례대로 롤업됩니다.
+          </div>
+        `;
+      }
+      const statusEl = document.getElementById("callVoiceStatusBadge");
+      if (statusEl) {
+        statusEl.className = "voice-reply-status ready";
+        statusEl.textContent = "🎙️ 연결 안내 후 말씀하시면 아래 대화창에 계속 쌓입니다";
+      }
+      const auxWrap = document.getElementById("auxCallInputWrap");
+      if (auxWrap) auxWrap.style.display = "none";
+
       document.getElementById("callModal").style.display = "flex";
-      speakText(`${partnerName} 어르신과 통화가 연결되었습니다. 안녕하세요! 반가워서 전화드렸습니다. 오늘 같이 산책이나 파크골프 어떠세요?`);
+
       let sec = 0;
       clearInterval(callInterval);
       callInterval = setInterval(() => {
@@ -5570,10 +6297,18 @@
         const s = String(sec % 60).padStart(2, "0");
         document.getElementById("callTimer").textContent = `${m}:${s}`;
       }, 1000);
+
+      speakText(`${partnerName} 어르신과 모의 안심 통화가 연결되었습니다. 하실 말씀을 편하게 말씀해 주세요.`, () => {
+        if (!isSimulatedCallOpen() || mySession !== callSessionToken) return;
+        listenInSimulatedCall(false);
+      });
     }
 
     function endSimulatedCall() {
+      callSessionToken++;
+      activeCallPartner = "";
       clearInterval(callInterval);
+      stopAllSpeechAndMic();
       document.getElementById("callModal").style.display = "none";
       speakText("통화가 종료되었습니다.");
     }
@@ -7743,10 +8478,10 @@
       localStorage.setItem(SESSION_USER_KEY, matched.id);
       document.getElementById("loginNameInput").value = "";
       document.getElementById("loginBirth6Input").value = "";
+      setGlobalTTSState(true);
       renderAll();
-
-      const nearbyCount = getNearbyFriends().length;
-      speakText(`${matched.name} 어르신, 본인 확인이 완료되었습니다. ${matched.neighborhood} 기준으로 반경 ${maxDistanceKm}킬로미터 이내 동네벗 ${nearbyCount}명이 있습니다.`);
+      switchTab("friends", false);
+      readFriendsSummaryAloud(`${matched.name} 어르신, 동네벗에 오신 것을 환영합니다. 동네벗 찾기 화면입니다. `);
     }
 
     function logoutMyAccount() {
@@ -7965,11 +8700,13 @@
       localStorage.setItem(SESSION_USER_KEY, newMember.id);
       saveState(appState);
       closeModal("signupModal");
+      setGlobalTTSState(true);
       renderAll();
+      switchTab("friends", false);
 
       const calLabel = calendarType === "lunar" ? "음력" : "양력";
       const privacyLabel = hideBirthday ? "친구들에게 생일은 알리지 않도록 설정되었으며, " : `${calLabel} 생일에 맞춰 친구들에게 알림이 전달되며, `;
-      speakText(`${name} 어르신, ${privacyLabel}${neighborhood} 위치 기준으로 회원가입이 완료되었습니다.`);
+      readFriendsSummaryAloud(`${name} 어르신, ${privacyLabel}${neighborhood} 위치 기준으로 회원가입이 완료되었습니다. 동네벗 찾기 화면입니다. `);
     }
 
     if ("serviceWorker" in navigator && location.protocol === "https:") {
@@ -7980,21 +8717,29 @@
       renderVoiceExampleChips(currentActiveTab);
       checkGeminiVoiceAvailability();
       renderAll();
+
+      // 모바일/브라우저 자동재생 정책으로 초기 로딩 음성이 대기된 경우 첫 터치 시 즉시 재생
+      const flushPendingAutoSpeak = () => {
+        if (pendingAutoSpeakText && ttsEnabled) {
+          const toSpeak = pendingAutoSpeakText;
+          pendingAutoSpeakText = "";
+          speakText(toSpeak);
+        }
+      };
+      document.addEventListener("touchstart", flushPendingAutoSpeak, { once: true, passive: true });
+      document.addEventListener("click", flushPendingAutoSpeak, { once: true });
+
       const me = getMe();
       if (!me) {
-        speakText("안녕하세요, 동네벗입니다. 본인 성함과 생년월일 여섯 자리를 입력하시거나 말씀하셔서 본인 계정으로 로그인해 주세요.");
+        speakText(
+          "안녕하세요, 만 60세 이상 어르신 전용 동네벗입니다. 만 60세 이상만 가입과 이용이 가능합니다. 본인 성함과 생년월일 여섯 자리를 입력하시거나 말씀해 주세요.",
+          null,
+          { isAutoLoad: true }
+        );
         return;
       }
-      const bdayFriends = getTodayBirthdayFriends();
-      let bdayNotice = "";
-      if (bdayFriends.length > 0) {
-        const b = bdayFriends[0];
-        const p = parseBirth6(b.birth6, b.birthYear);
-        const cLabel = b.calendarType === "lunar" ? `음력 ${p.month}월 ${p.day}일` : `양력 ${p.month}월 ${p.day}일`;
-        bdayNotice = ` 오늘 ${b.name} 어르신의 ${cLabel} 생신 알림이 있습니다.`;
-      }
-      const welcomeMsg = `안녕하세요, ${me.name} 어르신. 동네벗입니다.${bdayNotice} 화면 위 파란색 말하기 버튼을 누르시고 편하게 말씀하세요.`;
-      speakText(welcomeMsg);
+      switchTab("friends", false);
+      readFriendsSummaryAloud(`안녕하세요, ${me.name} 어르신. 동네벗 찾기 화면입니다. `, { isAutoLoad: true });
     });
   </script>
 </body>

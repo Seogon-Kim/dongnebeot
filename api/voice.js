@@ -94,6 +94,7 @@ function buildIntentPrompt(userContext, transcriptHint) {
     "6. 글씨 키우기는 LARGE_FONT, 택시 취소는 CANCEL_TAXI, 자주 가는 곳 추가/삭제는 ADD_FAV_PLACE/DEL_FAV_PLACE + place_name.\n" +
     "7. 들리는 음성이 없거나 단순 잡음뿐이면 transcript='', action='SMALL_TALK', reply_speech='목소리가 잘 들리지 않았어요. 버튼을 다시 누르고 천천히 말씀해 주세요.' 로 반환해.\n" +
     "8. 일상 인사나 잡담이면 action='SMALL_TALK' 이고 따뜻하고 공손한 한국어 어르신 응대 문장을 reply_speech에 작성해.\n" +
+    "9. 사용자 문맥에 inSimulatedCall=true 와 callPartner 가 있으면, 명령 실행 대신 통화 상대방(callPartner 어르신)이 방금 들은 말에 다정하고 자연스럽게 대답하는 한두 문장을 action='SMALL_TALK', reply_speech에 작성해.\n" +
     `사용자 문맥: ${ctxJson}${hintLine}`
   );
 }
