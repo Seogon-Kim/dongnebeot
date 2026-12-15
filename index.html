@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="동네벗" />
-  <title>동네벗 - 어르신 음성 중심 친구찾기 · 모임 · 택시 · 선물</title>
+  <title>동네벗 - 어르신 음성 중심 친구찾기 · 모임</title>
   <script src="https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#0056d6" />
@@ -447,8 +447,8 @@
        ========================================================= */
     .nav-tabs {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
       padding: 0 18px;
       margin-bottom: 18px;
     }
@@ -1936,7 +1936,7 @@
         </div>
         <div class="brand-wrap">
           <h1>동네벗</h1>
-          <p>어르신 음성 중심 친구찾기 · 모임 · 택시 · 선물</p>
+          <p>어르신 음성 중심 친구찾기 · 모임</p>
         </div>
       </div>
       <div class="top-actions" style="flex-direction:column; gap:5px; align-items:flex-end;">
@@ -1948,7 +1948,7 @@
     <!-- 현재 음성 안내 자막 -->
     <div class="voice-caption-banner">
       <span class="voice-wave-tag">음성 안내</span>
-      <span id="noticeText">말씀만 하시면 동네벗 찾기, 모임방 개설, 택시 호출, 선물하기까지 모두 음성으로 진행됩니다.</span>
+      <span id="noticeText">말씀만 하시면 동네벗 찾기와 모임방 개설·대화를 모두 음성으로 진행됩니다.</span>
     </div>
 
     <!-- 현재 로그인 회원 정보 -->
@@ -2011,35 +2011,7 @@
         </span>
         <span>모임방</span>
       </button>
-      <button id="tabBtn-taxi" class="nav-tab" aria-pressed="false" onclick="onNavTabClick('taxi')">
-        <span class="tab-icon-wrap">
-          <svg width="28" height="26" viewBox="0 0 36 30" fill="none">
-            <rect x="13" y="3" width="10" height="4" rx="1.5" fill="#2563EB"/>
-            <path d="M7 13L10 7H26L29 13H7Z" fill="#FBBF24"/>
-            <rect x="4" y="13" width="28" height="9" rx="3.5" fill="#F59E0B"/>
-            <rect x="10" y="8.5" width="7" height="4" rx="1" fill="#E0F2FE"/>
-            <rect x="19" y="8.5" width="7" height="4" rx="1" fill="#E0F2FE"/>
-            <circle cx="10" cy="23" r="3.5" fill="#1E293B"/>
-            <circle cx="10" cy="23" r="1.5" fill="#CBD5E1"/>
-            <circle cx="26" cy="23" r="3.5" fill="#1E293B"/>
-            <circle cx="26" cy="23" r="1.5" fill="#CBD5E1"/>
-          </svg>
-        </span>
-        <span>택시 호출</span>
-      </button>
-      <button id="tabBtn-gift" class="nav-tab" aria-pressed="false" onclick="onNavTabClick('gift')">
-        <span class="tab-icon-wrap">
-          <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
-            <rect x="6" y="14" width="20" height="14" rx="2.5" fill="#EF4444"/>
-            <rect x="4" y="10" width="24" height="5" rx="2" fill="#F87171"/>
-            <rect x="14.2" y="10" width="3.6" height="18" fill="#FACC15"/>
-            <path d="M16 10C16 10 10 10 10 6.5C10 4.5 12 4 13.5 5.2C15 6.4 16 10 16 10Z" fill="#FACC15"/>
-            <path d="M16 10C16 10 22 10 22 6.5C22 4.5 20 4 18.5 5.2C17 6.4 16 10 16 10Z" fill="#FACC15"/>
-          </svg>
-        </span>
-        <span>선물하기</span>
-      </button>
-    </div>
+      </div>
 
     <!-- [탭 1] 동네벗 찾기 (이웃 안부 연결 + 생신 알림 + 거리별 친구) -->
     <div id="panel-friends" class="tab-panel active">
@@ -2103,7 +2075,7 @@
       <div class="visual-hero-banner room-theme">
         <div class="hero-banner-text">
           <h3>우리 동네 정겨운 모임방</h3>
-          <p>모임방에 들어가시면 회원들과 대화하며<br/><strong>택시 호출</strong>과 <strong>선물하기</strong>를 바로 쓰실 수 있어요.</p>
+          <p>모임방에 들어가시면 회원들과<br/><strong>음성 및 문자 대화</strong>를 편하게 나누실 수 있어요.</p>
         </div>
         <div class="hero-banner-art">
           <svg width="80" height="64" viewBox="0 0 80 64" fill="none">
@@ -2137,288 +2109,20 @@
       </div>
     </div>
 
-    <!-- [탭 3] 택시 호출 (택시 일러스트 히어로 배너 + 장소별 아이콘 카드) -->
-    <div id="panel-taxi" class="tab-panel">
-      <div class="visual-hero-banner taxi-theme">
-        <div class="hero-banner-text">
-          <h3>안심 음성 택시 호출</h3>
-          <p>가실 곳만 말씀하시면 <strong>예상 요금과 거리</strong>를<br/>미리 알려드리고 택시를 바로 불러드립니다.</p>
-        </div>
-        <div class="hero-banner-art">
-          <svg width="86" height="68" viewBox="0 0 96 72" fill="none">
-            <ellipse cx="48" cy="62" rx="38" ry="5" fill="#93C5FD" opacity="0.5"/>
-            <rect x="36" y="10" width="24" height="9" rx="3" fill="#1D4ED8"/>
-            <text x="48" y="17" text-anchor="middle" fill="#FFFFFF" font-size="7" font-weight="bold">TAXI</text>
-            <path d="M20 33L27 19H69L76 33H20Z" fill="#FDE047"/>
-            <rect x="10" y="33" width="76" height="21" rx="7" fill="#F59E0B"/>
-            <rect x="10" y="42" width="76" height="4" fill="#1D4ED8"/>
-            <rect x="27" y="21" width="18" height="10" rx="2" fill="#E0F2FE"/>
-            <rect x="51" y="21" width="18" height="10" rx="2" fill="#E0F2FE"/>
-            <circle cx="15" cy="40" r="3" fill="#FEF08A"/>
-            <circle cx="81" cy="40" r="3" fill="#FCA5A5"/>
-            <circle cx="27" cy="55" r="8" fill="#1E293B"/>
-            <circle cx="27" cy="55" r="3.5" fill="#E2E8F0"/>
-            <circle cx="69" cy="55" r="8" fill="#1E293B"/>
-            <circle cx="69" cy="55" r="3.5" fill="#E2E8F0"/>
-          </svg>
-        </div>
-      </div>
-
-      <!-- 등록 결제 카드 안내 바 (내 정보 등록 공용 카드 연동) -->
-      <div id="taxiRegisteredCardBanner" class="payment-card-box">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-          <span class="payment-card-badge">💳 공용 결제 카드 (택시 · 선물)</span>
-          <button type="button" class="payment-card-btn" onclick="openCardRegisterModal()">카드 등록 · 변경</button>
-        </div>
-        <div id="registeredCardSummaryTaxi" style="margin-top:8px; font-size:15px; font-weight:800; color:#1e293b; line-height:1.45;">
-          내 정보에서 카드를 등록하시면 택시 호출과 선물하기 모두 자동 결제됩니다.
-        </div>
-      </div>
-
-      <div id="dispatchCard" class="dispatch-active-box">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-          <span class="dispatch-badge" style="margin-bottom:0;">택시 배차 요청 중</span>
-          <svg width="48" height="32" viewBox="0 0 64 42" fill="none">
-            <rect x="24" y="4" width="16" height="6" rx="2" fill="#0056D6"/>
-            <path d="M12 20L17 10H47L52 20H12Z" fill="#FDE047"/>
-            <rect x="6" y="20" width="52" height="14" rx="5" fill="#F59E0B"/>
-            <circle cx="18" cy="35" r="5" fill="#1E293B"/>
-            <circle cx="46" cy="35" r="5" fill="#1E293B"/>
-          </svg>
-        </div>
-        <div id="dispatchDetails" class="dispatch-details"></div>
-        <button class="cancel-taxi-btn" onclick="openTaxiCancelConfirm()">택시 호출 취소하기</button>
-      </div>
-
-      <h2 class="section-heading">목적지 입력 후 예상 요금 확인</h2>
-      <div class="taxi-direct-box">
-        <div class="taxi-direct-row">
-          <input id="taxiDestInput" type="text" placeholder="어디로 가실까요? (예: 노원구청)" />
-          <button onclick="callTaxiFromInput()">택시 부르기</button>
-        </div>
-      </div>
-
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
-        <h2 class="section-heading" style="margin:0;">자주 가는 곳 원터치 호출</h2>
-        <div style="display:flex; gap:6px;">
-          <button type="button" onclick="openAddFavoritePlaceModal()" style="padding:7px 12px; background:#0056d6; color:#ffffff; border:none; border-radius:10px; font-size:14px; font-weight:800; cursor:pointer;">+ 장소 추가</button>
-          <button type="button" id="toggleFavEditBtn" onclick="toggleFavoriteEditMode()" style="padding:7px 12px; background:#ffffff; color:#dc2626; border:1.5px solid #fca5a5; border-radius:10px; font-size:14px; font-weight:800; cursor:pointer;">🗑️ 삭제</button>
-        </div>
-      </div>
-      <div id="favEditNoticeBar" style="display:none; background:#fef2f2; border:1.5px solid #fecaca; color:#b91c1c; border-radius:12px; padding:9px 12px; margin-bottom:10px; font-size:14.5px; font-weight:800; text-align:center;">
-        삭제할 장소 오른쪽의 빨간색 <strong>[✕]</strong> 버튼을 누르세요. 완료되면 상단 <strong>[✓ 완료]</strong>를 누르세요.
-      </div>
-      <div id="onetouchPlacesGrid" class="onetouch-grid"></div>
-    </div>
-
-    <!-- [탭 4] 선물하기 (카카오톡 선물하기 스타일 일러스트 상품관) -->
-    <div id="panel-gift" class="tab-panel">
-      <div class="visual-hero-banner gift-theme">
-        <div class="hero-banner-text">
-          <h3>마음을 전하는 동네벗 선물하기</h3>
-          <p>생신 축하부터 가벼운 커피 한 잔까지<br/><strong>음성 또는 터치</strong>로 따뜻하게 선물하세요.</p>
-        </div>
-        <div class="hero-banner-art">
-          <svg width="84" height="68" viewBox="0 0 88 72" fill="none">
-            <rect x="14" y="30" width="38" height="28" rx="4" fill="#EF4444"/>
-            <rect x="11" y="23" width="44" height="8" rx="3" fill="#F87171"/>
-            <rect x="30" y="23" width="6" height="35" fill="#FACC15"/>
-            <path d="M33 23C33 23 22 23 22 17C22 13.5 25.5 12.5 28.5 14.5C31.5 16.5 33 23 33 23Z" fill="#FACC15"/>
-            <path d="M33 23C33 23 44 23 44 17C44 13.5 40.5 12.5 37.5 14.5C34.5 16.5 33 23 33 23Z" fill="#FACC15"/>
-            <rect x="46" y="38" width="28" height="20" rx="3.5" fill="#3B82F6"/>
-            <rect x="44" y="33" width="32" height="6" rx="2.5" fill="#60A5FA"/>
-            <rect x="58" y="33" width="4" height="25" fill="#FDE047"/>
-            <path d="M68 14C66.2 14 65 15.4 65 17C65 20.2 70 23.5 70 23.5C70 23.5 75 20.2 75 17C75 15.4 73.8 14 72 14C70.9 14 70.3 14.6 70 15.2C69.7 14.6 69.1 14 68 14Z" fill="#EC4899"/>
-          </svg>
-        </div>
-      </div>
-
-      <!-- 등록 결제 카드 안내 바 (내 정보 등록 공용 카드 연동) -->
-      <div id="registeredCardBanner" class="payment-card-box">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-          <span class="payment-card-badge">💳 공용 결제 카드 (택시 · 선물)</span>
-          <button type="button" class="payment-card-btn" onclick="openCardRegisterModal()">카드 등록 · 변경</button>
-        </div>
-        <div id="registeredCardSummary" style="margin-top:8px; font-size:15px; font-weight:800; color:#1e293b; line-height:1.45;">
-          내 정보에서 카드를 등록하시면 택시 호출과 선물하기 모두 자동 결제됩니다.
-        </div>
-      </div>
-
-      <div style="background:#fefce8; border:2px solid #facc15; border-radius:16px; padding:13px 14px; margin-bottom:14px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:8px; flex-wrap:wrap;">
-          <div style="font-size:15.5px; font-weight:800; color:#854d0e;">
-            🎁 선물 받으실 동네벗 선택 <span id="mainGiftSelectedBadge" style="display:inline-block; margin-left:4px; background:#eab308; color:#191919; font-size:12.5px; font-weight:800; padding:2px 9px; border-radius:999px;">0명 선택</span>
-          </div>
-          <div style="display:flex; gap:5px;">
-            <button type="button" onclick="toggleSelectAllMainGiftRecipients(true)" style="padding:5px 10px; border-radius:9px; border:1.5px solid #eab308; background:#ffffff; color:#854d0e; font-size:13px; font-weight:800; cursor:pointer;">전체 선택</button>
-            <button type="button" onclick="toggleSelectAllMainGiftRecipients(false)" style="padding:5px 10px; border-radius:9px; border:1.5px solid #cbd5e1; background:#ffffff; color:#475569; font-size:13px; font-weight:800; cursor:pointer;">해제</button>
-          </div>
-        </div>
-        <div style="font-size:13px; color:#92400e; font-weight:700; margin-bottom:8px;">
-          한 분은 물론 여러 분을 체크해 같은 선물을 동시에 보내실 수 있습니다.
-        </div>
-        <div id="giftRecipientChecklist" style="display:flex; flex-direction:column; gap:7px; max-height:195px; overflow-y:auto; padding-right:2px;"></div>
-      </div>
-
-      <div class="gift-cat-bar" id="giftCategoryBar">
-        <button class="gift-cat-btn active" onclick="filterGiftCategory('전체', this)">전체 실물선물</button>
-        <button class="gift-cat-btn" onclick="filterGiftCategory('건강·홍삼', this)">건강·홍삼</button>
-        <button class="gift-cat-btn" onclick="filterGiftCategory('전통차·간식', this)">전통차·간식</button>
-        <button class="gift-cat-btn" onclick="filterGiftCategory('과일·정육', this)">과일·정육</button>
-        <button class="gift-cat-btn" onclick="filterGiftCategory('꽃·화분', this)">꽃·화분</button>
-      </div>
-
-      <h2 class="section-heading">
-        <span>추천 모바일 선물</span>
-        <span style="font-size:14px; color:#b45309;">터치 또는 음성 주문</span>
-      </h2>
-      <div id="giftCatalogGrid" class="gift-grid"></div>
-
-      <h2 class="section-heading" style="margin-top:16px;">
-        <span>내 선물함 (받은 선물 · 보낸 선물)</span>
-        <span id="giftHistoryCount" style="font-size:14px; color:#0056d6;"></span>
-      </h2>
-      <div id="giftHistoryContainer"></div>
-    </div>
-  </div>
-
   <!-- =========================================================
        공통 확인 모달 (상황별 일러스트 헤더 포함)
        ========================================================= -->
   <div id="confirmModal" class="modal-overlay" style="z-index:10200;">
     <div class="modal-card">
       <div id="modalVisualHeader" class="modal-visual-header"></div>
-      <h3 id="modalTitle" class="modal-title" style="text-align:center;">택시 호출 최종 확인</h3>
+      <h3 id="modalTitle" class="modal-title" style="text-align:center;">최종 확인</h3>
       <div id="modalBody" class="modal-info-box"></div>
       <div id="modalVoiceReplyBox" class="voice-reply-status ready">
         🎤 안내 말씀을 들으신 후 <strong>"예"</strong> 또는 <strong>"아니요"</strong>라고 대답해 주세요
       </div>
       <div class="modal-btn-group">
         <button id="modalLeftBtn" class="modal-btn btn-secondary">다시 말하기</button>
-        <button id="modalRightBtn" class="modal-btn btn-primary">예, 호출할게요</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 택시 목적지 물어보기 모달 ("택시 불러줘"만 말씀하셨을 때 음성으로 목적지 질문) -->
-  <div id="askTaxiDestModal" class="modal-overlay" style="z-index:10050;">
-    <div class="modal-card">
-      <div class="modal-visual-header">
-        <svg width="92" height="62" viewBox="0 0 96 72" fill="none">
-          <rect x="36" y="10" width="24" height="9" rx="3" fill="#1D4ED8"/>
-          <text x="48" y="17" text-anchor="middle" fill="#FFFFFF" font-size="7" font-weight="bold">TAXI</text>
-          <path d="M20 33L27 19H69L76 33H20Z" fill="#FDE047"/>
-          <rect x="10" y="33" width="76" height="21" rx="7" fill="#F59E0B"/>
-          <rect x="10" y="42" width="76" height="4" fill="#1D4ED8"/>
-          <rect x="27" y="21" width="18" height="10" rx="2" fill="#E0F2FE"/>
-          <rect x="51" y="21" width="18" height="10" rx="2" fill="#E0F2FE"/>
-          <circle cx="27" cy="55" r="8" fill="#1E293B"/>
-          <circle cx="69" cy="55" r="8" fill="#1E293B"/>
-        </svg>
-      </div>
-      <h3 class="modal-title" style="text-align:center; font-size:26px;">목적지가 어디예요?</h3>
-      <div class="modal-info-box" style="text-align:center; font-size:20px; font-weight:800; margin-bottom:12px;">
-        어르신, 택시 타고 가실 곳을 말씀해 주세요.<br/>
-        <span style="font-size:15px; font-weight:600; color:#475569;">예: "노원구청", "상계백병원", "서울시청"</span>
-      </div>
-      <div id="askDestVoiceStatus" class="voice-reply-status ready" style="margin-bottom:12px;">
-        🎤 잠시 후 자동으로 마이크가 켜집니다. 가실 곳을 말씀해 주세요
-      </div>
-      <button type="button" id="askDestMicBtn" onclick="listenForTaxiDestination(true)" style="width:100%; padding:16px; background:linear-gradient(135deg, #0056d6 0%, #2563eb 100%); color:#fff; border:none; border-radius:14px; font-size:20px; font-weight:800; cursor:pointer; margin-bottom:12px;">
-        🎤 목적지 말하기
-      </button>
-      <div id="askDestQuickGrid" style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px;"></div>
-      <div style="display:flex; gap:6px; margin-bottom:12px;">
-        <input id="askDestManualInput" type="text" placeholder="(보조) 목적지 직접 입력" style="flex:1; padding:12px; font-size:17px; border:2px solid #cbd5e1; border-radius:12px;" onkeydown="if(event.key==='Enter') submitAskedTaxiDest(this.value)" />
-        <button type="button" onclick="submitAskedTaxiDest(document.getElementById('askDestManualInput').value)" style="padding:0 16px; background:#334155; color:#fff; border:none; border-radius:12px; font-size:17px; font-weight:800; cursor:pointer;">확인</button>
-      </div>
-      <button type="button" class="modal-btn btn-secondary" style="width:100%;" onclick="closeModal('askTaxiDestModal')">취소</button>
-    </div>
-  </div>
-
-  <!-- 자주 가는 곳 원터치 호출 장소 추가 모달 -->
-  <div id="addFavoritePlaceModal" class="modal-overlay" style="z-index:10060;">
-    <div class="modal-card">
-      <h3 class="modal-title" style="font-size:23px; text-align:center;">📍 자주 가는 곳 추가하기</h3>
-      <div class="form-field">
-        <label>장소 이름 (말씀하시거나 입력하세요)</label>
-        <div class="field-voice-row">
-          <input id="newFavPlaceName" type="text" placeholder="예: 양주시청, 덕계역, 성모병원" />
-          <button type="button" class="mini-mic-btn" onclick="dictateField('newFavPlaceName', '자주 가는 곳에 추가할 장소 이름을 말씀해 주세요.')">🎤 말하기</button>
-        </div>
-      </div>
-      <div class="form-field">
-        <label>장소 종류 선택 (아이콘 자동 지정)</label>
-        <div id="favCategoryChips" style="display:flex; flex-wrap:wrap; gap:6px;">
-          <button type="button" class="place-cat-chip active" data-cat="civic" onclick="selectFavCategory('civic', this)">🏛️ 구청·주민센터</button>
-          <button type="button" class="place-cat-chip" data-cat="hospital" onclick="selectFavCategory('hospital', this)">🏥 병원·약국</button>
-          <button type="button" class="place-cat-chip" data-cat="station" onclick="selectFavCategory('station', this)">🚇 지하철역·터미널</button>
-          <button type="button" class="place-cat-chip" data-cat="park" onclick="selectFavCategory('park', this)">🌳 공원·복지관</button>
-          <button type="button" class="place-cat-chip" data-cat="market" onclick="selectFavCategory('market', this)">🛒 시장·마트</button>
-        </div>
-      </div>
-      <div class="form-field">
-        <label>간단 설명 (선택 사항)</label>
-        <div class="field-voice-row">
-          <input id="newFavPlaceDesc" type="text" placeholder="예: 정기 진료, 파크골프 모임, 장보기" />
-          <button type="button" class="mini-mic-btn" onclick="dictateField('newFavPlaceDesc', '간단한 설명을 말씀해 주세요.')">🎤 말하기</button>
-        </div>
-      </div>
-      <div class="modal-btn-group">
-        <button type="button" class="modal-btn btn-secondary" onclick="closeModal('addFavoritePlaceModal')">취소</button>
-        <button type="button" class="modal-btn btn-primary" onclick="submitAddFavoritePlace()">추가 완료</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 공용 자동 결제 카드 등록/변경 모달 (택시 호출 · 선물하기 공용 · 최상위 z-index) -->
-  <div id="cardRegisterModal" class="modal-overlay" style="z-index:10300;">
-    <div class="modal-card">
-      <div class="modal-visual-header">
-        <svg width="76" height="52" viewBox="0 0 84 56" fill="none">
-          <rect x="6" y="8" width="72" height="42" rx="8" fill="#1E3A8A"/>
-          <rect x="6" y="16" width="72" height="9" fill="#0F172A"/>
-          <rect x="14" y="31" width="16" height="10" rx="2.5" fill="#FACC15"/>
-          <rect x="38" y="34" width="28" height="4" rx="2" fill="#93C5FD"/>
-        </svg>
-      </div>
-      <h3 class="modal-title" style="font-size:23px; text-align:center;">💳 공용 결제 카드 등록 (택시 · 선물)</h3>
-      <p style="font-size:14.5px; color:#475569; margin:0 0 14px 0; text-align:center; line-height:1.45;">
-        내 정보에 카드를 한 번 등록해 두시면 <strong>택시 호출</strong>과 <strong>선물하기</strong> 모두 <strong>자동 결제</strong>로 간편하게 이용하실 수 있습니다.
-      </p>
-      <div class="form-field">
-        <label>카드사 선택</label>
-        <select id="regCardCompany" style="width:100%; padding:12px; font-size:16px; font-weight:700; border:2px solid #cbd5e1; border-radius:12px; background:#ffffff;">
-          <option value="국민카드">국민카드</option>
-          <option value="신한카드">신한카드</option>
-          <option value="삼성카드">삼성카드</option>
-          <option value="현대카드">현대카드</option>
-          <option value="농협카드">농협카드</option>
-          <option value="우리카드">우리카드</option>
-          <option value="하나카드">하나카드</option>
-          <option value="BC카드">BC카드</option>
-        </select>
-      </div>
-      <div class="form-field">
-        <label>카드 번호 (12~16자리)</label>
-        <div class="field-voice-row">
-          <input id="regCardNumber" type="text" inputmode="numeric" maxlength="19" placeholder="예: 1234-5678-9012-3456" oninput="formatCardNumberInput(this)" />
-          <button type="button" class="mini-mic-btn" onclick="dictateField('regCardNumber', '카드 번호를 말씀해 주세요.')">🎤 말하기</button>
-        </div>
-      </div>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-        <div class="form-field">
-          <label>유효기간 (MM/YY)</label>
-          <input id="regCardExpiry" type="text" inputmode="numeric" maxlength="5" placeholder="예: 12/29" oninput="formatCardExpiryInput(this)" />
-        </div>
-        <div class="form-field">
-          <label>카드 비밀번호 앞 2자리</label>
-          <input id="regCardPwd2" type="password" inputmode="numeric" maxlength="2" placeholder="●●" />
-        </div>
-      </div>
-      <div class="modal-btn-group">
-        <button type="button" class="modal-btn btn-secondary" onclick="closeModal('cardRegisterModal')">취소</button>
-        <button type="button" class="modal-btn btn-primary" onclick="submitRegisterCard()">카드 등록 완료</button>
+        <button id="modalRightBtn" class="modal-btn btn-primary">예, 진행할게요</button>
       </div>
     </div>
   </div>
@@ -2431,7 +2135,7 @@
         <button type="button" onclick="openDistantBuddyAddModal()" style="padding:7px 11px; background:#0056d6; color:#ffffff; border:none; border-radius:10px; font-size:13px; font-weight:800; cursor:pointer; white-space:nowrap;">+ 먼 거리 벗 추가</button>
       </div>
       <p style="font-size:14px; color:#475569; margin:0 0 10px 0; line-height:1.45;">
-        가까운 동네벗과 50km 이상 떨어진 원거리 벗을 포함해 등록한 <strong>내 벗 전체</strong>를 조회하고 바로 연락·선물·해제할 수 있습니다.
+        가까운 동네벗과 50km 이상 떨어진 원거리 벗을 포함해 등록한 <strong>내 벗 전체</strong>를 조회하고 바로 연락·대화·해제할 수 있습니다.
       </p>
       <div class="form-field">
         <div class="field-voice-row">
@@ -2511,35 +2215,11 @@
 
       <div id="roomChatMembersBar" style="background:#f8fafc; border:2px solid #cbd5e1; border-radius:14px; padding:12px 14px; margin-bottom:12px; font-size:17px; line-height:1.6;"></div>
 
-      <!-- 모임방 내 바로 실행 버튼 (일러스트 SVG 포함) -->
-      <div class="room-quick-bar">
-        <button type="button" class="room-quick-taxi-btn" onclick="openRoomTaxiPicker()">
-          <svg width="28" height="22" viewBox="0 0 36 30" fill="none">
-            <rect x="13" y="3" width="10" height="4" rx="1.5" fill="#2563EB"/>
-            <path d="M7 13L10 7H26L29 13H7Z" fill="#FDE047"/>
-            <rect x="4" y="13" width="28" height="9" rx="3.5" fill="#F59E0B"/>
-            <circle cx="10" cy="23" r="3.5" fill="#1E293B"/>
-            <circle cx="26" cy="23" r="3.5" fill="#1E293B"/>
-          </svg>
-          <span>택시호출</span>
-        </button>
-        <button type="button" class="room-quick-gift-btn" onclick="openRoomGiftShop()">
-          <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
-            <rect x="6" y="14" width="20" height="14" rx="2.5" fill="#EF4444"/>
-            <rect x="4" y="10" width="24" height="5" rx="2" fill="#F87171"/>
-            <rect x="14.2" y="10" width="3.6" height="18" fill="#FACC15"/>
-            <path d="M16 10C16 10 10 10 10 6.5C10 4.5 12 4 13.5 5.2C15 6.4 16 10 16 10Z" fill="#FACC15"/>
-            <path d="M16 10C16 10 22 10 22 6.5C22 4.5 20 4 18.5 5.2C17 6.4 16 10 16 10Z" fill="#FACC15"/>
-          </svg>
-          <span>선물하기</span>
-        </button>
-      </div>
-
       <div id="roomChatMessages" class="chat-box"></div>
 
       <div class="quick-starter-bar">
         <button type="button" class="starter-chip" onclick="sendQuickRoomGreeting('다들 오늘 건강히 잘 지내시죠?')">"다들 잘 지내시죠?"</button>
-        <button type="button" class="starter-chip" onclick="sendQuickRoomGreeting('우리 같이 택시 타고 이동할까요?')">"같이 택시 타고 갈까요?"</button>
+        <button type="button" class="starter-chip" onclick="sendQuickRoomGreeting('날씨 좋은데 같이 산책하실래요?')">"같이 산책하실래요?"</button>
         <button type="button" class="starter-chip" onclick="sendQuickRoomGreeting('반갑습니다! 모임에서 뵈어요.')">"모임에서 뵈어요!"</button>
       </div>
 
@@ -2568,75 +2248,6 @@
         <button class="modal-btn" style="background:#fff; color:#dc2626; border:2px solid #fca5a5; font-size:18px; padding:16px;" onclick="leaveActiveRoomChat()">모임방 나가기</button>
         <button class="modal-btn btn-secondary" style="font-size:18px; padding:16px;" onclick="closeRoomChatModal()">목록으로 닫기</button>
       </div>
-    </div>
-  </div>
-
-  <!-- 모임방 내 택시 목적지 선택 모달 (택시 일러스트 포함) -->
-  <div id="roomTaxiModal" class="modal-overlay" style="z-index:10100;">
-    <div class="modal-card">
-      <div style="display:flex; justify-content:center; margin-bottom:8px;">
-        <svg width="84" height="56" viewBox="0 0 96 72" fill="none">
-          <rect x="36" y="10" width="24" height="9" rx="3" fill="#1D4ED8"/>
-          <path d="M20 33L27 19H69L76 33H20Z" fill="#FDE047"/>
-          <rect x="10" y="33" width="76" height="21" rx="7" fill="#F59E0B"/>
-          <rect x="10" y="42" width="76" height="4" fill="#1D4ED8"/>
-          <rect x="27" y="21" width="18" height="10" rx="2" fill="#E0F2FE"/>
-          <rect x="51" y="21" width="18" height="10" rx="2" fill="#E0F2FE"/>
-          <circle cx="27" cy="55" r="8" fill="#1E293B"/>
-          <circle cx="69" cy="55" r="8" fill="#1E293B"/>
-        </svg>
-      </div>
-      <h3 class="modal-title" style="font-size:22px; text-align:center;">모임방 택시 바로 호출</h3>
-      <p id="roomTaxiSub" style="font-size:15px; color:#475569; margin:0 0 12px 0; line-height:1.5;">
-        모임 회원들과 함께 이동하실 목적지를 선택하시거나 말씀해 주세요.
-      </p>
-      <div style="display:flex; gap:6px; margin-bottom:10px;">
-        <input id="roomTaxiDestInput" type="text" placeholder="목적지 입력 (예: 노원구청)" style="flex:1; padding:12px; font-size:17px; border:2px solid #cbd5e1; border-radius:12px;" />
-        <button type="button" class="mini-mic-btn" onclick="dictateField('roomTaxiDestInput', '모임 회원들과 택시 타고 가실 목적지를 말씀해 주세요.')">🎤 말하기</button>
-      </div>
-      <div id="roomTaxiQuickChips" style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:14px;"></div>
-      <div class="modal-btn-group">
-        <button class="modal-btn btn-secondary" onclick="closeModal('roomTaxiModal')">취소</button>
-        <button class="modal-btn btn-primary" onclick="submitRoomTaxiDest()">예상 요금 확인</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 모임방 내 선물하기 모달 (선물 일러스트 포함) -->
-  <div id="roomGiftModal" class="modal-overlay" style="z-index:10100;">
-    <div class="modal-card" style="max-height:92vh; overflow-y:auto;">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <div style="display:flex; align-items:center; gap:8px;">
-          <svg width="34" height="34" viewBox="0 0 32 32" fill="none">
-            <rect x="6" y="14" width="20" height="14" rx="2.5" fill="#EF4444"/>
-            <rect x="4" y="10" width="24" height="5" rx="2" fill="#F87171"/>
-            <rect x="14.2" y="10" width="3.6" height="18" fill="#FACC15"/>
-            <path d="M16 10C16 10 10 10 10 6.5C10 4.5 12 4 13.5 5.2C15 6.4 16 10 16 10Z" fill="#FACC15"/>
-            <path d="M16 10C16 10 22 10 22 6.5C22 4.5 20 4 18.5 5.2C17 6.4 16 10 16 10Z" fill="#FACC15"/>
-          </svg>
-          <h3 class="modal-title" style="font-size:22px; margin:0;">모임방 선물하기</h3>
-        </div>
-        <button type="button" onclick="closeModal('roomGiftModal')" style="background:none; border:none; font-size:22px; font-weight:800; cursor:pointer;">✕</button>
-      </div>
-      <div style="background:#fefce8; border:1.5px solid #facc15; border-radius:12px; padding:10px 12px; margin-bottom:10px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px;">
-          <label style="font-size:14px; font-weight:800; color:#854d0e; margin:0;">선물 받으실 모임 회원 선택 (여러 명 체크 가능)</label>
-          <div style="display:flex; gap:5px;">
-            <button type="button" onclick="toggleSelectAllRoomGiftRecipients(true)" style="padding:4px 8px; border-radius:8px; border:1px solid #eab308; background:#fff; color:#854d0e; font-size:12px; font-weight:800; cursor:pointer;">전체 선택</button>
-            <button type="button" onclick="toggleSelectAllRoomGiftRecipients(false)" style="padding:4px 8px; border-radius:8px; border:1px solid #cbd5e1; background:#fff; color:#475569; font-size:12px; font-weight:800; cursor:pointer;">해제</button>
-          </div>
-        </div>
-        <div id="roomGiftRecipientChecklist" style="display:flex; flex-direction:column; gap:6px; max-height:145px; overflow-y:auto;"></div>
-      </div>
-      <div class="gift-cat-bar" id="roomGiftCategoryBar">
-        <button class="gift-cat-btn active" onclick="filterRoomGiftCategory('전체', this)">전체</button>
-        <button class="gift-cat-btn" onclick="filterRoomGiftCategory('건강·홍삼', this)">건강·홍삼</button>
-        <button class="gift-cat-btn" onclick="filterRoomGiftCategory('전통차·간식', this)">전통차·간식</button>
-        <button class="gift-cat-btn" onclick="filterRoomGiftCategory('과일·정육', this)">과일·정육</button>
-        <button class="gift-cat-btn" onclick="filterRoomGiftCategory('꽃·화분', this)">꽃·화분</button>
-      </div>
-      <div id="roomGiftCatalogGrid" class="gift-grid"></div>
-      <button class="modal-btn btn-secondary" style="width:100%;" onclick="closeModal('roomGiftModal')">모임방으로 돌아가기</button>
     </div>
   </div>
 
@@ -2715,26 +2326,16 @@
         </div>
         <h3 class="modal-title" style="font-size:25px; margin:0;">동네벗 본인 로그인</h3>
         <p style="font-size:15px; color:#475569; margin:6px 0 0 0; line-height:1.5; word-break:keep-all;">
-          개인정보 보호를 위해 <strong>본인 성함과 생년월일 6자리</strong>를 입력하시거나 말씀하셔야 접속됩니다.
+          개인정보 보호를 위해 <strong>본인 성함과 생년월일 6자리</strong>를 입력하셔야 접속됩니다.
         </p>
       </div>
-      <button type="button" id="oneStepVoiceLoginBtn" onclick="startOneStepVoiceLogin()" style="width:100%; padding:16px 14px; background:linear-gradient(135deg, #059669 0%, #10b981 100%); color:#fff; border:none; border-radius:16px; font-size:19px; font-weight:800; cursor:pointer; margin-bottom:10px; box-shadow:0 6px 16px rgba(5,150,105,0.28);">
-        🎤 글자 입력 없이 말로 바로 로그인하기
-      </button>
-      <div id="loginVoiceStatusBanner" style="display:none; background:#fef2f2; border:2px solid #fca5a5; color:#b91c1c; border-radius:13px; padding:10px 12px; margin-bottom:12px; font-size:15px; font-weight:800; text-align:center; line-height:1.45; word-break:keep-all;"></div>
       <div class="form-field">
         <label>본인 성함</label>
-        <div class="field-voice-row">
-          <input id="loginNameInput" type="text" placeholder="예: 김서곤" onkeydown="if(event.key==='Enter') submitPersonalLogin()" />
-          <button type="button" class="mini-mic-btn" onclick="dictateField('loginNameInput', '본인 성함을 말씀해 주세요.')">🎤 말하기</button>
-        </div>
+        <input id="loginNameInput" type="text" placeholder="예: 김서곤" style="width:100%; padding:12px; font-size:16px; border:2px solid #cbd5e1; border-radius:12px;" onkeydown="if(event.key==='Enter') submitPersonalLogin()" />
       </div>
       <div class="form-field">
         <label>생년월일 6자리 (음력 또는 양력 등록 기준)</label>
-        <div class="field-voice-row">
-          <input id="loginBirth6Input" type="text" inputmode="numeric" maxlength="6" placeholder="예: 660515" onkeydown="if(event.key==='Enter') submitPersonalLogin()" />
-          <button type="button" class="mini-mic-btn" onclick="dictateField('loginBirth6Input', '생년월일 여섯 자리를 말씀해 주세요.')">🎤 말하기</button>
-        </div>
+        <input id="loginBirth6Input" type="text" inputmode="numeric" maxlength="6" placeholder="예: 660515" style="width:100%; padding:12px; font-size:16px; border:2px solid #cbd5e1; border-radius:12px;" onkeydown="if(event.key==='Enter') submitPersonalLogin()" />
       </div>
       <!-- 동명이인·동일 생년월일 중복 시에만 열리는 2차 본인 확인 영역 -->
       <div id="duplicateDisambiguateBox" style="display:none; background:linear-gradient(135deg, #fffbeb 0%, #eff6ff 100%); border:2.5px solid #f59e0b; border-radius:16px; padding:13px 12px; margin-bottom:12px;">
@@ -2742,11 +2343,8 @@
           ⚠️ 같은 성함·생년월일 회원이 2명 이상 있습니다
         </div>
         <div style="font-size:14px; font-weight:700; color:#334155; margin-bottom:9px; line-height:1.45; word-break:keep-all;">
-          <strong>거주 동네</strong> 또는 <strong>휴대폰 뒷 4자리</strong>를 말씀하시거나, 아래에서 본인을 눌러주세요.
+          <strong>거주 동네</strong> 또는 <strong>휴대폰 뒷 4자리</strong>를 입력하시거나, 아래에서 본인을 눌러주세요.
         </div>
-        <button type="button" id="duplicateVoiceVerifyBtn" onclick="startDuplicateDisambiguateVoice()" style="width:100%; padding:13px 10px; background:linear-gradient(135deg, #d97706 0%, #f59e0b 100%); color:#ffffff; border:none; border-radius:12px; font-size:16.5px; font-weight:800; cursor:pointer; margin-bottom:8px; box-shadow:0 4px 10px rgba(217,119,6,0.28);">
-          🎤 거주 동네 또는 휴대폰 뒷 4자리 말하기
-        </button>
         <div style="display:flex; gap:6px; margin-bottom:9px;">
           <input id="duplicateVerifyInput" type="text" placeholder="예: 상계동 또는 5678" style="flex:1; min-width:0; padding:10px 11px; font-size:15.5px; border:2px solid #f59e0b; border-radius:11px; background:#ffffff;" onkeydown="if(event.key==='Enter') submitDuplicateDisambiguateInput()" />
           <button type="button" onclick="submitDuplicateDisambiguateInput()" style="padding:0 14px; background:#b45309; color:#ffffff; border:none; border-radius:11px; font-size:15px; font-weight:800; cursor:pointer; white-space:nowrap;">확인</button>
@@ -2804,16 +2402,6 @@
         <input id="editHideBirthday" type="checkbox" />
         <span>친구들에게 생일 알리지 않기</span>
       </label>
-      <div style="background:linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border:2px solid #93c5fd; border-radius:16px; padding:13px 14px; margin-bottom:14px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px; flex-wrap:wrap;">
-          <span style="font-size:15.5px; font-weight:800; color:#1e3a8a;">💳 내 결제 카드 관리 (택시 · 선물 공용)</span>
-          <div style="display:flex; gap:5px;">
-            <button type="button" onclick="openCardRegisterModal()" style="padding:7px 11px; background:#0056d6; color:#ffffff; border:none; border-radius:10px; font-size:13px; font-weight:800; cursor:pointer;">카드 등록 · 변경</button>
-            <button type="button" id="editDeleteCardBtn" onclick="deleteMyRegisteredCard()" style="display:none; padding:7px 10px; background:#fef2f2; color:#dc2626; border:1.5px solid #fca5a5; border-radius:10px; font-size:13px; font-weight:800; cursor:pointer;">삭제</button>
-          </div>
-        </div>
-        <div id="editProfileCardSummary" style="font-size:14.5px; color:#334155; line-height:1.45;"></div>
-      </div>
       <div style="background:#fffbeb; border:2px solid #f59e0b; border-radius:16px; padding:13px 14px; margin-bottom:14px;">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px;">
           <span id="editMyBuddiesTitle" style="font-size:16px; font-weight:800; color:#92400e;">★ 내 벗 전체 목록</span>
@@ -2839,8 +2427,7 @@
       <div class="modal-btn-group" style="margin-bottom:10px; gap:8px;">
         <button id="detailCallBtn" class="modal-btn" style="background:#ecfdf5; color:#047857; border:2px solid #6ee7b7; font-size:16px;">📞 통화하기</button>
         <button id="detailChatBtn" class="modal-btn btn-primary" style="font-size:15px;">💬 대화·초대</button>
-        <button id="detailGiftBtn" class="modal-btn" style="background:#fee500; color:#191919; border:2px solid #eab308; font-size:16px;">🎁 선물하기</button>
-      </div>
+        </div>
       <button class="modal-btn btn-secondary" style="width:100%;" onclick="closeModal('friendDetailModal')">닫기</button>
     </div>
   </div>
@@ -2998,21 +2585,7 @@
       `;
     }
 
-    function getGiftProductSvg(giftId) {
-      const svgs = {
-        "G01": `<svg width="68" height="62" viewBox="0 0 72 64" fill="none"><rect x="10" y="14" width="38" height="42" rx="5" fill="#B91C1C"/><rect x="14" y="18" width="30" height="34" rx="3" stroke="#FACC15" stroke-width="2"/><circle cx="29" cy="31" r="7" fill="#FACC15"/><path d="M29 26V36M25 31H33" stroke="#B91C1C" stroke-width="2.2"/><rect x="50" y="10" width="11" height="46" rx="3" fill="#DC2626"/><rect x="50" y="18" width="11" height="6" fill="#FACC15"/></svg>`,
-        "G02": `<svg width="68" height="62" viewBox="0 0 72 64" fill="none"><rect x="18" y="10" width="28" height="7" rx="3" fill="#92400E"/><rect x="15" y="17" width="34" height="39" rx="10" fill="#F59E0B"/><path d="M15 28H49V44H15V28Z" fill="#FEF3C7"/><path d="M25 36L32 32L39 36L32 40L25 36Z" fill="#D97706"/><path d="M52 14L62 46" stroke="#B45309" stroke-width="3" stroke-linecap="round"/><ellipse cx="53" cy="17" rx="5" ry="3.5" fill="#D97706"/></svg>`,
-        "G03": `<svg width="68" height="62" viewBox="0 0 72 64" fill="none"><rect x="18" y="10" width="24" height="7" rx="2.5" fill="#1D4ED8"/><rect x="15" y="17" width="30" height="39" rx="6" fill="#3B82F6"/><rect x="15" y="27" width="30" height="16" fill="#EFF6FF"/><path d="M30 31V39M26 35H34" stroke="#2563EB" stroke-width="2.6" stroke-linecap="round"/><rect x="49" y="38" width="14" height="7" rx="3.5" transform="rotate(-30 49 38)" fill="#FACC15"/><rect x="49" y="48" width="14" height="7" rx="3.5" transform="rotate(20 49 48)" fill="#F97316"/></svg>`,
-        "G04": `<svg width="68" height="62" viewBox="0 0 72 64" fill="none"><path d="M12 22H34L31 54H15L12 22Z" fill="#FFFFFF" stroke="#047857" stroke-width="2"/><rect x="10" y="17" width="26" height="5" rx="2" fill="#065F46"/><circle cx="23" cy="37" r="5" fill="#047857"/><path d="M38 48L58 34L62 52H38V48Z" fill="#FDE68A"/><path d="M38 43L57 30L58 34L38 48V43Z" fill="#F87171"/><circle cx="52" cy="29" r="4" fill="#DC2626"/></svg>`,
-        "G05": `<svg width="68" height="62" viewBox="0 0 72 64" fill="none"><path d="M10 30C10 44 18 52 30 52C42 52 50 44 50 30H10Z" fill="#78350F"/><ellipse cx="30" cy="30" rx="20" ry="5" fill="#92400E"/><circle cx="26" cy="30" r="3" fill="#DC2626"/><circle cx="34" cy="30" r="2.5" fill="#FEF08A"/><circle cx="56" cy="44" r="9" fill="#D97706"/><circle cx="56" cy="44" r="4" fill="#FDE68A"/></svg>`,
-        "G06": `<svg width="68" height="62" viewBox="0 0 72 64" fill="none"><ellipse cx="36" cy="38" rx="25" ry="15" fill="#D97706"/><ellipse cx="36" cy="35" rx="22" ry="12" fill="#F59E0B"/><circle cx="28" cy="33" r="3.5" fill="#78350F"/><circle cx="36" cy="31" r="3.5" fill="#78350F"/><circle cx="44" cy="34" r="3.5" fill="#78350F"/><circle cx="35" cy="39" r="3.5" fill="#78350F"/><rect x="18" y="13" width="36" height="7" rx="3" fill="#2563EB"/></svg>`,
-        "G07": `<svg width="68" height="62" viewBox="0 0 72 64" fill="none"><rect x="10" y="20" width="52" height="36" rx="6" fill="#FDE68A" stroke="#D97706" stroke-width="2"/><circle cx="26" cy="38" r="10" fill="#EF4444"/><path d="M26 28C27 24 30 23 32 24" stroke="#16A34A" stroke-width="2.2" stroke-linecap="round"/><circle cx="46" cy="39" r="10" fill="#FACC15"/><path d="M46 29C46 25 48 23 50 24" stroke="#92400E" stroke-width="2.2" stroke-linecap="round"/></svg>`,
-        "G08": `<svg width="68" height="62" viewBox="0 0 72 64" fill="none"><rect x="12" y="18" width="48" height="36" rx="6" fill="#991B1B"/><rect x="17" y="23" width="17" height="26" rx="3" fill="#F87171"/><rect x="38" y="23" width="17" height="26" rx="3" fill="#F87171"/><path d="M20 29H31M20 36H31M41 29H52M41 36H52" stroke="#FECACA" stroke-width="2" stroke-linecap="round"/><path d="M12 36H60M36 18V54" stroke="#FACC15" stroke-width="4"/><circle cx="36" cy="36" r="5" fill="#FDE047"/></svg>`,
-        "G09": `<svg width="68" height="62" viewBox="0 0 72 64" fill="none"><circle cx="25" cy="24" r="8" fill="#F43F5E"/><circle cx="37" cy="20" r="9" fill="#FBBF24"/><circle cx="48" cy="25" r="8" fill="#EC4899"/><circle cx="36" cy="29" r="7" fill="#FB7185"/><path d="M16 33H56L50 54H22L16 33Z" fill="#D97706"/><path d="M16 33H56" stroke="#92400E" stroke-width="3"/></svg>`,
-        "G10": `<svg width="68" height="62" viewBox="0 0 72 64" fill="none"><path d="M36 36C36 25 32 16 39 10" stroke="#15803D" stroke-width="2.8" stroke-linecap="round"/><path d="M35 36C27 30 20 31 16 35" stroke="#16A34A" stroke-width="3" stroke-linecap="round"/><path d="M37 36C45 30 52 31 56 35" stroke="#16A34A" stroke-width="3" stroke-linecap="round"/><circle cx="39" cy="12" r="5" fill="#F472B6"/><circle cx="33" cy="19" r="4.5" fill="#F9A8D4"/><path d="M24 36H48L44 56H28L24 36Z" fill="#E2E8F0" stroke="#64748B" stroke-width="2"/><rect x="33" y="40" width="6" height="14" fill="#EF4444"/></svg>`
-      };
-      return svgs[giftId] || svgs["G01"];
-    }
+
 
     function setModalVisual(type) {
       const box = document.getElementById("modalVisualHeader");
@@ -3083,7 +2656,7 @@
     let activeRecognition = null;
 
     const DEFAULT_STATE = {
-      notice: "말씀만 하시면 동네벗 찾기, 모임방 개설, 택시 호출까지 모두 음성으로 진행됩니다.",
+      notice: "말씀만 하시면 동네벗 찾기와 모임방 개설·대화가 모두 음성으로 진행됩니다.",
       kakaoApiKey: "",
       geminiApiKey: "",
       pgConfig: {
@@ -3354,7 +2927,7 @@
 
     function syncTabVoiceVisual(voiceTabName) {
       activeVoiceTab = voiceTabName || null;
-      ["friends", "rooms", "taxi", "gift"].forEach((t) => {
+      ["friends", "rooms"].forEach((t) => {
         const btn = document.getElementById(`tabBtn-${t}`);
         const isOn = (t === activeVoiceTab);
         if (btn) {
@@ -3490,23 +3063,6 @@
         } else {
           chips.push({ label: '"아침 산책 모임방 만들어줘"', cmd: "아침 산책 모임방 만들어줘" });
         }
-      } else if (tab === "taxi") {
-        const favs = getMyFavoritePlaces();
-        const p1 = favs[0]?.label || "노원구청";
-        const p2 = favs[1]?.label || "상계백병원";
-        chips = [
-          { label: '"택시 불러줘"', cmd: "택시 불러줘" },
-          { label: `"${p1} 갈 건데 택시 불러줘"`, cmd: `${p1} 갈 건데 택시 불러줘` },
-          { label: `"${p2} 택시 불러줘"`, cmd: `${p2} 택시 불러줘` },
-          { label: '"택시 호출 취소해줘"', cmd: "택시 호출 취소해줘" }
-        ];
-      } else if (tab === "gift") {
-        chips = [
-          { label: '"건강·홍삼 선물 보여줘"', cmd: "건강·홍삼 선물 보여줘" },
-          { label: '"과일·정육 선물 보여줘"', cmd: "과일·정육 선물 보여줘" },
-          { label: '"꽃·화분 선물 보여줘"', cmd: "꽃·화분 선물 보여줘" },
-          { label: '"내 선물함 읽어줘"', cmd: "내 선물함 읽어줘" }
-        ];
       }
 
       container.innerHTML = chips.map((c) => {
@@ -4480,14 +4036,7 @@
       return null;
     }
 
-    function detectGiftCategoryFromText(text) {
-      const t = String(text || "");
-      if (t.includes("홍삼") || t.includes("건강") || t.includes("벌꿀") || t.includes("꿀") || t.includes("관절")) return "건강·홍삼";
-      if (t.includes("전통차") || t.includes("간식") || t.includes("쌍화") || t.includes("유자") || t.includes("떡") || t.includes("카스테라") || t.includes("호두")) return "전통차·간식";
-      if (t.includes("과일") || t.includes("사과") || t.includes("배") || t.includes("한우") || t.includes("정육") || t.includes("고기")) return "과일·정육";
-      if (t.includes("꽃") || t.includes("화분") || t.includes("동양란")) return "꽃·화분";
-      return "";
-    }
+
 
     // 로컬 규칙 기반 의도 분석기 (오프라인 또는 LLM 키 미설정 시 즉시 작동)
     function parseIntentLocally(text) {
@@ -4504,21 +4053,6 @@
       }
       if (text.includes("회원가입") || text.includes("가입")) {
         return { action: "OPEN_SIGNUP", reply_speech: "회원가입 화면을 열어드리겠습니다." };
-      }
-      if (text.includes("자주") && (text.includes("추가") || text.includes("등록") || text.includes("넣어"))) {
-        const placeName = text
-          .replace(/(자주\s*가는\s*곳에?|원터치\s*호출에?|추가해줘|추가해|등록해줘|넣어줘|좀)/g, "")
-          .trim();
-        return { action: "ADD_FAV_PLACE", place_name: placeName, reply_speech: null };
-      }
-      if (text.includes("자주") && (text.includes("삭제") || text.includes("지워") || text.includes("빼"))) {
-        const placeName = text
-          .replace(/(자주\s*가는\s*곳에서?|자주\s*가는\s*곳|원터치\s*호출에서?|삭제해줘|삭제해|지워줘|빼줘|좀)/g, "")
-          .trim();
-        return { action: "DEL_FAV_PLACE", place_name: placeName, reply_speech: null };
-      }
-      if (text.includes("취소")) {
-        return { action: "CANCEL_TAXI", reply_speech: "택시 호출 취소를 확인해 드리겠습니다." };
       }
       // 모임방 개설
       if (text.includes("방") && (text.includes("만들") || text.includes("개설"))) {
@@ -4549,14 +4083,6 @@
           return { action: "ENTER_ROOM", room_title: matchedRoom.title, reply_speech: null };
         }
       }
-      // 선물함 읽어주기 / 선물하기 카테고리 검색
-      if (text.includes("선물함")) {
-        return { action: "READ_GIFT_HISTORY", reply_speech: null };
-      }
-      const giftCat = detectGiftCategoryFromText(text);
-      if (text.includes("선물") || (currentActiveTab === "gift" && giftCat)) {
-        return { action: "OPEN_GIFTS", gift_category: giftCat || "전체", reply_speech: null };
-      }
       if (text.includes("모임")) {
         return { action: "OPEN_ROOMS", reply_speech: null };
       }
@@ -4571,38 +4097,18 @@
         const km = numMatch ? Math.min(50, Math.max(1, parseInt(numMatch[1], 10))) : 5;
         return { action: "SET_DISTANCE", distance_km: km, reply_speech: null };
       }
-      if (text.includes("택시") || /(?:^|\s)차(?:\s|$|좀|를|불|잡|호|타|부)/.test(text) || text.includes("구청") || text.includes("시청") || text.includes("병원") || text.includes("역") || text.includes("공원")) {
-        const dest = extractTaxiDestination(text);
-        return { action: "CALL_TAXI", destination: dest, reply_speech: null };
-      }
       // 내 모임방 이름과 일치하는지 마지막으로 확인
       const matchedAnyRoom = findMyRoomByQuery(text, myRooms);
       if (matchedAnyRoom) {
         return { action: "ENTER_ROOM", room_title: matchedAnyRoom.title, reply_speech: null };
       }
-      const fallbackDest = extractTaxiDestination(text);
-      return { action: "CALL_TAXI", destination: fallbackDest, reply_speech: null };
+      return { action: "SMALL_TALK", reply_speech: "네 어르신, 동네벗 찾기나 모임방 기능을 편하게 말씀해 주세요." };
     }
 
-    function extractTaxiDestination(rawText) {
-      let t = String(rawText || "").trim();
-      t = t.replace(/(아이고|저기|어르신|지금|빨리|어서|바로|잠깐|그냥|다리\s*아파서|다리가\s*아파서|힘들어서|서류\s*떼러|진료\s*받으러|볼일\s*보러)/g, " ");
-      t = t.replace(/(?:택시|(?:^|\s)차)\s*(좀|하나|한\s*대)?\s*(불러\s*주세요|불러\s*줘요|불러\s*줘|불러|호출해\s*주세요|호출해\s*줘|호출해|호출|부르자|부르고\s*싶어|부탁해요|부탁해|잡아\s*주세요|잡아\s*줘|잡아|타고\s*갈래|타고\s*가자|타고\s*싶어|타고)?/g, " ");
-      t = t.replace(/(갈\s*건데|갈\s*거야|갈\s*거예요|갈려고|가려고\s*하는데|가려고|가려는데|가야\s*하는데|가야\s*되는데|가야\s*돼서|가야\s*해서|가야\s*해|가고\s*싶은데|가고\s*싶어|데려다\s*줘|가자|가줘|갈게|가는데)/g, " ");
-      t = t.replace(/(좀|해주세요|해줘요|해줘|주세요|줘요|줘|부탁해요|부탁해)/g, " ");
-      t = t.replace(/\s+/g, " ").trim();
-      t = t.replace(/(으로|로|에서|까지|쪽에|쪽으로|쪽|에|을|를|은|는|이|가)\s*$/g, "").trim();
 
-      if (!t || t.length < 2) return null;
-      if (t === "구청") return "노원구청";
-      if (t === "시청") return "서울시청";
-      if (t === "병원") return "상계백병원";
-      if (t === "공원") return "중계근린공원";
-      return t;
-    }
 
     function executeStructuredIntent(intentObj, rawText) {
-      const action = intentObj.action || "CALL_TAXI";
+      const action = intentObj.action || "SMALL_TALK";
 
       if (action === "LARGE_FONT") {
         toggleExtraLargeFont(true);
@@ -4634,27 +4140,6 @@
         const km = Math.min(50, Math.max(1, parseInt(intentObj.distance_km || 5, 10)));
         switchTab("friends", false);
         updateDistanceFilter(km, true);
-        return;
-      }
-      if (action === "READ_GIFT_HISTORY") {
-        switchTab("gift", false);
-        readGiftHistoryAloud();
-        return;
-      }
-      if (action === "OPEN_GIFTS") {
-        if (activeRoomChatId) {
-          openRoomGiftShop();
-        } else {
-          const cat = intentObj.gift_category || detectGiftCategoryFromText(rawText) || "";
-          switchTab("gift", !cat || cat === "전체");
-          if (cat && cat !== "전체") {
-            const catBtn = Array.from(document.querySelectorAll("#giftCategoryBar .gift-cat-btn"))
-              .find((b) => b.textContent.includes(cat));
-            filterGiftCategory(cat, catBtn);
-            const matchedItems = GIFT_CATALOG.filter((g) => g.category === cat).map((g) => g.name).join(", ");
-            speakText(`${cat} 선물 목록을 보여드립니다. ${matchedItems} 상품이 준비되어 있습니다.`);
-          }
-        }
         return;
       }
       if (action === "OPEN_ROOMS" || action === "LIST_ROOMS") {
@@ -4692,173 +4177,20 @@
         openRoomCreateConfirm(title);
         return;
       }
-      if (action === "ADD_FAV_PLACE") {
-        switchTab("taxi", false);
-        const pName = (intentObj.place_name || "").trim();
-        if (pName) {
-          addFavoritePlaceDirect(pName);
-        } else {
-          openAddFavoritePlaceModal();
-        }
-        return;
-      }
-      if (action === "DEL_FAV_PLACE") {
-        switchTab("taxi", false);
-        const pName = (intentObj.place_name || "").trim();
-        if (pName) {
-          deleteFavoritePlaceByName(pName);
-        } else {
-          toggleFavoriteEditMode(true);
-        }
-        return;
-      }
-      if (action === "CANCEL_TAXI") {
-        switchTab("taxi", false);
-        openTaxiCancelConfirm();
-        return;
-      }
       if (action === "SMALL_TALK") {
         speakText(intentObj.reply_speech || "네 어르신, 무엇이든 편하게 말씀해 주세요.");
         return;
       }
 
-      // CALL_TAXI: 목적지가 없으면 절대 임의로 지정하지 않고 "목적지가 어디예요?" 먼저 질문
-      const cleanDest = intentObj.destination ? extractTaxiDestination(intentObj.destination) || String(intentObj.destination).trim() : null;
-      switchTab("taxi", false);
-      if (!cleanDest) {
-        openAskTaxiDestModal();
-        return;
-      }
-      document.getElementById("taxiDestInput").value = cleanDest;
-      openTaxiCallConfirm(cleanDest);
+      switchTab("friends", false);
+      speakText("네 어르신, 동네벗 찾기나 모임방 기능을 편하게 말씀해 주세요.");
     }
 
-    function openAskTaxiDestModal() {
-      const modal = document.getElementById("askTaxiDestModal");
-      const manualInput = document.getElementById("askDestManualInput");
-      const statusBox = document.getElementById("askDestVoiceStatus");
-      const quickGrid = document.getElementById("askDestQuickGrid");
-      if (manualInput) manualInput.value = "";
-      if (quickGrid) {
-        const favs = getMyFavoritePlaces().slice(0, 4);
-        quickGrid.innerHTML = favs.map((p) => `
-          <button type="button" onclick="submitAskedTaxiDest('${p.keyword.replace(/'/g, '')}')" style="padding:12px 8px; background:#eff6ff; border:1.5px solid #93c5fd; border-radius:12px; font-size:16px; font-weight:800; color:#003ea8; cursor:pointer;">
-            📍 ${p.label}
-          </button>
-        `).join("");
-      }
-      if (statusBox) {
-        statusBox.className = "voice-reply-status ready";
-        statusBox.innerHTML = '🎤 안내 말씀 후 자동으로 마이크가 켜집니다. 가실 곳을 말씀해 주세요';
-      }
-      modal.style.display = "flex";
-      speakText("목적지가 어디예요? 택시 타고 가실 곳을 말씀해 주세요.", () => {
-        listenForTaxiDestination();
-      });
-    }
 
-    async function listenForTaxiDestination(fromUserClick = false) {
-      const statusBox = document.getElementById("askDestVoiceStatus");
-      const btnEl = document.getElementById("askDestMicBtn");
-      if (fromUserClick && canUseGeminiAudio()) {
-        const res = await captureTextWithGeminiAudio({
-          tag: "taxi-dest",
-          promptHint: "택시 타고 가실 목적지 이름 (예: 노원구청, 상계백병원, 서울시청)",
-          buttonEl: btnEl,
-          listeningLabel: "🔴 목적지 듣는 중... (끝나면 다시 누르기)",
-          idleLabel: "🎤 목적지 말하기"
-        });
-        if (res.stoppedExisting || res.cancelled) return;
-        const dest = extractTaxiDestination(res.text) || String(res.text || "").trim();
-        if (dest) {
-          submitAskedTaxiDest(dest);
-        } else if (statusBox) {
-          statusBox.className = "voice-reply-status ready";
-          statusBox.textContent = "목적지가 잘 들리지 않았습니다. 위 [목적지 말하기]를 다시 눌러 말씀해 주세요.";
-        }
-        return;
-      }
 
-      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SpeechRecognition) {
-        if (statusBox) {
-          statusBox.className = "voice-reply-status ready";
-          statusBox.textContent = "마이크 미지원 브라우저입니다. 아래 목적지 버튼을 눌러주세요.";
-        }
-        return;
-      }
-      forceReleaseWebSpeech();
-      const myToken = ++speechRecToken;
-      const rec = new SpeechRecognition();
-      activeRecognition = rec;
-      activeRecognitionTag = "taxi-dest";
-      rec.lang = "ko-KR";
 
-      if (statusBox) {
-        statusBox.className = "voice-reply-status";
-        statusBox.style.display = "block";
-        statusBox.innerHTML = '🔴 지금 목적지를 말씀해 주세요 (예: <strong>"노원구청"</strong>)';
-      }
 
-      rec.onresult = (event) => {
-        if (myToken !== speechRecToken) return;
-        const spoken = event.results[0][0].transcript.trim();
-        if (spoken) setVoiceTranscriptBox(spoken, "✨ 목적지 음성 인식됨");
-        const dest = extractTaxiDestination(spoken);
-        if (dest) {
-          submitAskedTaxiDest(dest);
-        } else {
-          if (statusBox) {
-            statusBox.className = "voice-reply-status ready";
-            statusBox.textContent = `들린 말씀: "${spoken}" — 목적지 이름을 다시 말씀해 주세요.`;
-          }
-          speakText("목적지를 잘 못 들었습니다. 노원구청이나 상계백병원처럼 가실 곳을 다시 말씀해 주세요.", () => {
-            listenForTaxiDestination();
-          });
-        }
-      };
 
-      rec.onerror = () => {
-        if (myToken !== speechRecToken) return;
-        if (activeRecognition === rec) {
-          activeRecognition = null;
-          activeRecognitionTag = "";
-        }
-      };
-
-      rec.onend = () => {
-        if (myToken !== speechRecToken) return;
-        if (activeRecognition === rec) {
-          activeRecognition = null;
-          activeRecognitionTag = "";
-        }
-        if (statusBox && document.getElementById("askTaxiDestModal").style.display === "flex") {
-          statusBox.className = "voice-reply-status ready";
-          statusBox.innerHTML = '🎤 위 <strong>목적지 말하기</strong> 버튼을 누르시거나 아래 장소를 선택하세요';
-        }
-      };
-
-      try {
-        rec.start();
-      } catch (e) {
-        if (activeRecognition === rec) {
-          activeRecognition = null;
-          activeRecognitionTag = "";
-        }
-      }
-    }
-
-    function submitAskedTaxiDest(destRaw) {
-      const cleaned = extractTaxiDestination(destRaw) || String(destRaw || "").trim();
-      if (!cleaned) {
-        speakText("목적지가 어디예요? 가실 곳을 말씀하거나 입력해 주세요.");
-        return;
-      }
-      stopAllSpeechAndMic();
-      document.getElementById("askTaxiDestModal").style.display = "none";
-      document.getElementById("taxiDestInput").value = cleaned;
-      openTaxiCallConfirm(cleaned);
-    }
 
     async function processVoiceCommand(rawText) {
       const text = (rawText || "").trim();
@@ -5086,17 +4418,12 @@
 
       renderFriendsList();
       renderRoomsAndInvites();
-      renderActiveTaxiBanner();
-      renderFavoritePlaces();
-      renderGiftTab();
       renderVoiceExampleChips(currentActiveTab);
     }
 
     const TAB_DISPLAY_NAMES = {
       friends: "동네벗 찾기",
-      rooms: "모임방",
-      taxi: "택시 호출",
-      gift: "선물하기"
+      rooms: "모임방"
     };
 
     function onNavTabClick(tabName) {
@@ -5124,17 +4451,14 @@
       awaitingRoomSelection = false;
       clearRoomReadingHighlight();
 
-      ["friends", "rooms", "taxi", "gift"].forEach((t) => {
+      ["friends", "rooms"].forEach((t) => {
         const panel = document.getElementById(`panel-${t}`);
         if (panel) panel.classList.toggle("active", t === tabName);
       });
 
       syncTabVoiceVisual(tabName);
 
-      if (tabName === "gift") {
-        renderGiftTab();
-      }
-      renderVoiceExampleChips(tabName);
+            renderVoiceExampleChips(tabName);
 
       if (!announce) return;
       if (!ttsEnabled) {
@@ -5144,28 +4468,10 @@
         readFriendsSummaryAloud();
       } else if (tabName === "rooms") {
         readMyRoomsSequentiallyAndListen();
-      } else if (tabName === "taxi") {
-        speakText("택시 호출 화면입니다. 가실 곳을 말씀하시거나 자주 가는 곳 버튼을 눌러주세요.");
-      } else if (tabName === "gift") {
-        speakText("선물하기 화면입니다. 건강 홍삼, 전통차와 간식, 과일과 한우, 꽃바구니 중에서 원하시는 선물을 말씀하시거나 눌러보세요.");
       }
     }
 
-    function readGiftHistoryAloud() {
-      const me = getMe();
-      if (!me) return;
-      const orders = Array.isArray(appState.giftOrders) ? appState.giftOrders : [];
-      const myOrders = orders.filter((o) => o.sender === me.name || o.recipient === me.name);
-      if (myOrders.length === 0) {
-        speakText("아직 주고받은 선물 내역이 없습니다. 동네벗에게 따뜻한 선물을 보내보세요.");
-        return;
-      }
-      const recentText = myOrders.slice(0, 3).map((o, idx) => {
-        const dir = o.recipient === me.name ? `${o.sender} 어르신께 받은` : `${o.recipient} 어르신께 보낸`;
-        return `${idx + 1}번째, ${dir} ${o.itemName}`;
-      }).join(". ");
-      speakText(`내 선물함에 총 ${myOrders.length}건이 있습니다. 최근 내역입니다. ${recentText}.`);
-    }
+
 
     function toggleReadMyRooms() {
       if (isReadingRoomsQueue) {
@@ -5399,8 +4705,7 @@
             </div>
             <div style="display:flex; flex-direction:column; gap:5px;">
               <button class="birthday-wish-btn" onclick="sendBirthdayWishVoice('${f.name}', '${calLabel}')">🎤 축하 인사</button>
-              <button class="birthday-wish-btn" style="background:#fee500; color:#191919; border:1px solid #eab308;" onclick="openGiftTabForFriend('${f.name}')">🎁 선물하기</button>
-            </div>
+              </div>
           </div>
         `;
       });
@@ -5927,7 +5232,7 @@
         me.myBuddies = list;
         saveState(appState);
         renderAll();
-        if (announce) speakText(`${target.name} 어르신을 내 벗으로 추가했습니다. 이제 모임방 초대와 선물하기에서 선택하실 수 있습니다.`);
+        if (announce) speakText(`${target.name} 어르신을 내 벗으로 추가했습니다. 이제 모임방 초대에서도 바로 선택하실 수 있습니다.`);
       }
     }
 
@@ -5978,8 +5283,7 @@
             <div style="display:flex; gap:6px;">
               <button type="button" onclick="closeModal('allMyBuddiesModal'); startSimulatedCall('${b.name}');" style="flex:1; padding:8px 6px; border-radius:9px; border:1px solid #6ee7b7; background:#ecfdf5; color:#047857; font-size:13.5px; font-weight:800; cursor:pointer;">📞 통화하기</button>
               <button type="button" onclick="closeModal('allMyBuddiesModal'); openChatModal('${b.name}');" style="flex:1; padding:8px 6px; border-radius:9px; border:1px solid #93c5fd; background:#eff6ff; color:#0056d6; font-size:13.5px; font-weight:800; cursor:pointer;">🎤 대화·초대</button>
-              <button type="button" onclick="closeModal('allMyBuddiesModal'); openGiftTabForFriend('${b.name}');" style="flex:1; padding:8px 6px; border-radius:9px; border:1px solid #eab308; background:#fee500; color:#191919; font-size:13.5px; font-weight:800; cursor:pointer;">🎁 선물</button>
-            </div>
+              </div>
           </div>
         `;
       }).join("");
@@ -6793,9 +6097,6 @@
       activateRoomTextMode(false);
       document.getElementById("roomChatInput").value = phrase;
       sendRoomChatMessage(true);
-      if (phrase.includes("택시")) {
-        setTimeout(() => openRoomTaxiPicker(), 500);
-      }
     }
 
     function sendChatMessage() {
@@ -7150,16 +6451,6 @@
       const handleRoomMsg = (msg) => {
         document.getElementById("roomChatInput").value = msg;
         sendRoomChatMessage();
-        if (msg.includes("택시") || msg.includes("차 타고") || msg.includes("차 부르")) {
-          speakText(`모임방에 ${msg} 라고 보냈습니다. 바로 모임방 택시 호출 창을 열어드릴게요.`);
-          setTimeout(() => openRoomTaxiPicker(), 900);
-          return;
-        }
-        if (msg.includes("선물")) {
-          speakText(`모임방에 ${msg} 라고 보냈습니다. 바로 모임방 선물하기 창을 열어드릴게요.`);
-          setTimeout(() => openRoomGiftShop(), 900);
-          return;
-        }
         speakText(`모임방에 ${msg} 라고 보냈습니다.`);
       };
 
@@ -7301,397 +6592,22 @@
     // =================================================================
     // 6. 택시 호출 + 예상 요금·거리·시간 안내 + 음성 "예/아니요" 응답
     // =================================================================
-    const KNOWN_PLACES = {
-      "노원구청": { name: "노원구청", lat: 37.6544, lng: 127.0563 },
-      "상계백병원": { name: "인제대학교 상계백병원", lat: 37.6486, lng: 127.0631 },
-      "인제대학교 상계백병원": { name: "인제대학교 상계백병원", lat: 37.6486, lng: 127.0631 },
-      "노원역": { name: "노원역 (4·7호선)", lat: 37.6552, lng: 127.0613 },
-      "수락산역": { name: "수락산역 (7호선)", lat: 37.6778, lng: 127.0553 },
-      "중계근린공원": { name: "중계근린공원", lat: 37.6401, lng: 127.0695 },
-      "서울시청": { name: "서울특별시청", lat: 37.5663, lng: 126.9779 },
-      "중구청": { name: "서울 중구청", lat: 37.5641, lng: 126.9979 },
-      "서울역": { name: "서울역", lat: 37.5547, lng: 126.9707 },
-      "양주시청": { name: "양주시청", lat: 37.7853, lng: 127.0458 },
-      "덕계역": { name: "덕계역 (1호선)", lat: 37.8185, lng: 127.0564 },
-      "의정부역": { name: "의정부역 (1호선)", lat: 37.7384, lng: 127.0459 }
-    };
 
-    const FARE_CONFIG = {
-      baseFare: 4800,
-      baseDistance: 1600,
-      distUnit: 131,
-      unitFare: 100
-    };
 
-    function getCurrentOrigin() {
-      const u = getMe() || { neighborhood: "노원구 상계동", lat: 37.6585, lng: 127.0685 };
-      const fallback = {
-        name: `${u.neighborhood} (현재 위치)`,
-        lat: u.lat || 37.6585,
-        lng: u.lng || 127.0685
-      };
 
-      return new Promise((resolve) => {
-        if (!navigator.geolocation) {
-          resolve(fallback);
-          return;
-        }
-        navigator.geolocation.getCurrentPosition(
-          (pos) => {
-            resolve({
-              name: `${u.neighborhood} (현재 위치)`,
-              lat: pos.coords.latitude,
-              lng: pos.coords.longitude
-            });
-          },
-          () => resolve(fallback),
-          { timeout: 2200 }
-        );
-      });
-    }
 
-    async function resolveDestination(keyword, origin) {
-      const kakaoKey = appState.kakaoApiKey;
-      if (kakaoKey) {
-        try {
-          const url = `https://dapi.kakao.com/v2/local/search/keyword.json?query=${encodeURIComponent(keyword)}&x=${origin.lng}&y=${origin.lat}&sort=accuracy`;
-          const res = await fetch(url, { headers: { Authorization: `KakaoAK ${kakaoKey}` } });
-          const data = await res.json();
-          if (data.documents && data.documents.length > 0) {
-            return {
-              name: data.documents[0].place_name,
-              lat: parseFloat(data.documents[0].y),
-              lng: parseFloat(data.documents[0].x)
-            };
-          }
-        } catch (e) {}
-      }
 
-      for (const key of Object.keys(KNOWN_PLACES)) {
-        if (keyword.includes(key) || key.includes(keyword)) {
-          return KNOWN_PLACES[key];
-        }
-      }
 
-      try {
-        const fbUrl = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(keyword)}&countrycodes=kr&limit=1`;
-        const fbRes = await fetch(fbUrl);
-        const fbData = await fbRes.json();
-        if (fbData && fbData.length > 0) {
-          return {
-            name: keyword,
-            lat: parseFloat(fbData[0].lat),
-            lng: parseFloat(fbData[0].lon)
-          };
-        }
-      } catch (e) {}
 
-      return { name: keyword, lat: 37.6544, lng: 127.0563 };
-    }
 
-    async function fetchTaxiEstimate(origin, dest) {
-      const kakaoKey = appState.kakaoApiKey;
-      if (kakaoKey) {
-        try {
-          const url = `https://apis-navi.kakaomobility.com/v1/directions?origin=${origin.lng},${origin.lat}&destination=${dest.lng},${dest.lat}&priority=RECOMMEND`;
-          const res = await fetch(url, { headers: { Authorization: `KakaoAK ${kakaoKey}` } });
-          const data = await res.json();
-          if (data.routes && data.routes[0] && data.routes[0].summary) {
-            const s = data.routes[0].summary;
-            return {
-              fare: s.fare.taxi,
-              distanceMeters: s.distance,
-              durationSeconds: s.duration,
-              source: "카카오모빌리티 실시간 기준"
-            };
-          }
-        } catch (e) {}
-      }
 
-      try {
-        const osrmUrl = `https://router.project-osrm.org/route/v1/driving/${origin.lng},${origin.lat};${dest.lng},${dest.lat}?overview=false`;
-        const osrmRes = await fetch(osrmUrl);
-        const osrmData = await osrmRes.json();
-        if (osrmData.routes && osrmData.routes.length > 0) {
-          const r = osrmData.routes[0];
-          let fare = FARE_CONFIG.baseFare;
-          if (r.distance > FARE_CONFIG.baseDistance) {
-            fare += Math.ceil((r.distance - FARE_CONFIG.baseDistance) / FARE_CONFIG.distUnit) * FARE_CONFIG.unitFare;
-          }
-          fare = Math.round((fare * 1.15) / 100) * 100;
-          return {
-            fare,
-            distanceMeters: r.distance,
-            durationSeconds: r.duration,
-            source: "실제 도로경로 기반 예상 요금"
-          };
-        }
-      } catch (e) {}
 
-      const straightKm = calcDistanceKm(origin.lat, origin.lng, dest.lat, dest.lng);
-      const roadMeters = Math.max(800, straightKm * 1000 * 1.35);
-      let fallbackFare = FARE_CONFIG.baseFare;
-      if (roadMeters > FARE_CONFIG.baseDistance) {
-        fallbackFare += Math.ceil((roadMeters - FARE_CONFIG.baseDistance) / FARE_CONFIG.distUnit) * FARE_CONFIG.unitFare;
-      }
-      fallbackFare = Math.round(fallbackFare / 100) * 100;
-      return {
-        fare: fallbackFare,
-        distanceMeters: roadMeters,
-        durationSeconds: Math.round(roadMeters / 4.5),
-        source: "거리 기준 예상 요금"
-      };
-    }
 
-    function callTaxiFromInput() {
-      const dest = document.getElementById("taxiDestInput").value.trim();
-      if (!dest) {
-        openAskTaxiDestModal();
-        return;
-      }
-      openTaxiCallConfirm(dest);
-    }
 
-    async function openTaxiCallConfirm(destinationKeyword, roomContext = null) {
-      const modal = document.getElementById("confirmModal");
-      setModalVisual("taxi");
-      const titleEl = document.getElementById("modalTitle");
-      const bodyEl = document.getElementById("modalBody");
-      const leftBtn = document.getElementById("modalLeftBtn");
-      const rightBtn = document.getElementById("modalRightBtn");
 
-      titleEl.textContent = "택시 호출 최종 확인";
-      leftBtn.textContent = "다시 말하기";
-      rightBtn.textContent = "예, 호출할게요";
-      rightBtn.disabled = true;
 
-      bodyEl.innerHTML = `
-        <div><strong>목적지:</strong> ${destinationKeyword}</div>
-        <div class="fare-highlight">경로와 예상 요금을 계산하고 있습니다...</div>
-      `;
-      modal.style.display = "flex";
 
-      const origin = await getCurrentOrigin();
-      const dest = await resolveDestination(destinationKeyword, origin);
-      const estimate = await fetchTaxiEstimate(origin, dest);
 
-      const kmText = (estimate.distanceMeters / 1000).toFixed(1);
-      const minText = Math.max(1, Math.round(estimate.durationSeconds / 60));
-      const fareText = estimate.fare.toLocaleString("ko-KR");
-
-      const regCard = getMyRegisteredCard();
-      const cardStatusSub = regCard
-        ? `${regCard.company} (****-${regCard.cardNumberLast4})`
-        : "카드 미등록 (호출 시 등록창 이동)";
-
-      bodyEl.innerHTML = `
-        <div><strong>출발지:</strong> ${origin.name}</div>
-        <div><strong>목적지:</strong> ${dest.name}</div>
-        <div class="fare-highlight">
-          예상 요금: 약 ${fareText}원
-          <span class="fare-sub">이동 거리 약 ${kmText}km · 약 ${minText}분 소요 (${estimate.source})</span>
-        </div>
-        <div style="margin-top:10px; background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:14px; padding:11px 12px;">
-          <div style="font-size:15px; font-weight:800; color:#1e3a8a; margin-bottom:8px;">결제 방식 선택 (말씀 또는 터치)</div>
-          <label id="taxiPayCardOpt" style="display:flex; align-items:flex-start; gap:9px; font-size:16px; font-weight:800; color:#0f172a; margin-bottom:8px; cursor:pointer; line-height:1.4; padding:10px 11px; border-radius:12px; border:2px solid ${regCard ? '#2563eb' : '#cbd5e1'}; background:${regCard ? '#eff6ff' : '#ffffff'};">
-            <input type="radio" name="taxiPayMethod" value="card" ${regCard ? "checked" : ""} style="width:20px; height:20px; margin-top:2px; accent-color:#0056d6; flex-shrink:0;" />
-            <span>💳 등록 카드로 자동결제<br/><span style="font-size:13.5px; color:${regCard ? '#0056d6' : '#dc2626'}; font-weight:700;">${cardStatusSub}</span></span>
-          </label>
-          <label id="taxiPayDirectOpt" style="display:flex; align-items:flex-start; gap:9px; font-size:16px; font-weight:800; color:#1e293b; cursor:pointer; line-height:1.4; padding:10px 11px; border-radius:12px; border:2px solid ${regCard ? '#cbd5e1' : '#059669'}; background:${regCard ? '#ffffff' : '#ecfdf5'};">
-            <input type="radio" name="taxiPayMethod" value="direct" ${regCard ? "" : "checked"} style="width:20px; height:20px; margin-top:2px; accent-color:#059669; flex-shrink:0;" />
-            <span>🚕 내릴 때 직접 결제<br/><span style="font-size:13.5px; color:#047857; font-weight:700;">현금 · 바우처/복지카드 · 기타카드</span></span>
-          </label>
-        </div>
-        <div style="margin-top: 10px; font-weight: 800;">이대로 택시를 호출할까요?</div>
-      `;
-
-      const syncTaxiPayCardStyle = () => {
-        const curPay = document.querySelector('input[name="taxiPayMethod"]:checked')?.value || "direct";
-        const cardOpt = document.getElementById("taxiPayCardOpt");
-        const directOpt = document.getElementById("taxiPayDirectOpt");
-        if (cardOpt && directOpt) {
-          cardOpt.style.borderColor = curPay === "card" ? "#2563eb" : "#cbd5e1";
-          cardOpt.style.background = curPay === "card" ? "#eff6ff" : "#ffffff";
-          directOpt.style.borderColor = curPay === "direct" ? "#059669" : "#cbd5e1";
-          directOpt.style.background = curPay === "direct" ? "#ecfdf5" : "#ffffff";
-        }
-      };
-      document.querySelectorAll('input[name="taxiPayMethod"]').forEach((el) => {
-        el.addEventListener("change", syncTaxiPayCardStyle);
-      });
-      syncTaxiPayCardStyle();
-
-      const confirmCall = (forcedPayMethod = null) => {
-        stopAllSpeechAndMic();
-        if (forcedPayMethod) {
-          const r = document.querySelector(`input[name="taxiPayMethod"][value="${forcedPayMethod}"]`);
-          if (r) r.checked = true;
-          syncTaxiPayCardStyle();
-        }
-        const selectedPay = forcedPayMethod || document.querySelector('input[name="taxiPayMethod"]:checked')?.value || "direct";
-        const latestCard = getMyRegisteredCard();
-
-        if (selectedPay === "card" && !latestCard) {
-          speakText("등록 카드로 자동결제하시려면 먼저 공용 결제 카드를 등록해 주세요.");
-          openCardRegisterModal({ type: "taxi", destinationKeyword, roomContext });
-          return;
-        }
-
-        modal.style.display = "none";
-        const me = getMe();
-        const timeNow = new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" });
-        const paymentMethodLabel = selectedPay === "card"
-          ? "등록 카드로 자동결제"
-          : "내릴 때 직접 결제 (현금 · 바우처/복지카드 · 기타카드)";
-        const paymentCardLabel = selectedPay === "card" && latestCard
-          ? `${latestCard.company} (****-${latestCard.cardNumberLast4})`
-          : "";
-
-        const newCall = {
-          id: "TX" + Date.now(),
-          memberName: me.name,
-          roomTitle: roomContext ? roomContext.title : "",
-          origin: origin.name,
-          destination: dest.name,
-          fare: estimate.fare,
-          distanceKm: kmText,
-          durationMin: minText,
-          paymentMethod: paymentMethodLabel,
-          paymentCard: paymentCardLabel,
-          status: "배차 요청 중",
-          createdAt: timeNow
-        };
-        // 기존 미완료 호출이 남아 중첩되지 않도록 정리
-        appState.taxiCalls.forEach((c) => {
-          if (c.memberName === me.name && (c.status === "배차 요청 중" || c.status === "배차 완료")) {
-            c.status = "호출 취소됨";
-          }
-        });
-        appState.taxiCalls.unshift(newCall);
-
-        if (roomContext) {
-          const targetRoom = appState.rooms.find((r) => r.id === roomContext.id);
-          if (targetRoom) {
-            if (!Array.isArray(targetRoom.messages)) targetRoom.messages = [];
-            const payBadgeText = paymentCardLabel
-              ? `💳 ${paymentCardLabel} 자동결제`
-              : "🚕 내릴 때 직접 결제 (현금 · 바우처/복지카드 · 기타카드)";
-            targetRoom.messages.push({
-              sender: "안내",
-              text: `🚕 [모임방 택시 호출] ${me.name} 어르신이 모임 이동을 위해 '${dest.name}'행 택시를 호출했습니다. (예상 요금 약 ${fareText}원 · 약 ${kmText}km · ${payBadgeText})`,
-              time: timeNow
-            });
-          }
-        }
-
-        saveState(appState);
-        renderActiveTaxiBanner();
-        if (roomContext && activeRoomChatId === roomContext.id) {
-          const targetRoom = appState.rooms.find((r) => r.id === roomContext.id);
-          if (targetRoom) renderRoomChatContent(targetRoom);
-          renderRoomsAndInvites();
-        }
-        const payConfirmSpeech = paymentCardLabel
-          ? `등록하신 ${latestCard.company} 자동 결제로 `
-          : "내리실 때 현금이나 바우처·복지카드·기타카드 직접 결제로 ";
-        speakText(`${payConfirmSpeech}${dest.name}행 택시를 호출했습니다. 배차가 완료되면 음성으로 알려드리겠습니다.`);
-      };
-
-      const retryVoice = () => {
-        stopAllSpeechAndMic();
-        modal.style.display = "none";
-        startVoiceRecognition();
-      };
-
-      const handleTaxiPayVoiceReply = (reply) => {
-        const directWords = ["현금", "직접", "바우처", "복지", "행복", "안심동행", "교통카드", "지자체", "기사", "기타", "다른", "나중", "내릴", "내려", "현장"];
-        const cardWords = ["등록", "자동", "내 카드", "내카드"];
-        if (regCard && regCard.company) {
-          const shortBrand = regCard.company.replace("카드", "").trim();
-          if (shortBrand) cardWords.push(shortBrand);
-        }
-        if (directWords.some((w) => reply.includes(w))) {
-          confirmCall("direct");
-          return true;
-        }
-        if (cardWords.some((w) => reply.includes(w))) {
-          confirmCall("card");
-          return true;
-        }
-        return false;
-      };
-
-      rightBtn.disabled = false;
-      rightBtn.onclick = () => confirmCall();
-      leftBtn.onclick = retryVoice;
-
-      const payPromptSpeech = regCard
-        ? `등록하신 ${regCard.company}로 자동결제할까요, 아니면 내리실 때 현금이나 바우처·복지카드·기타카드로 직접 결제하실까요?`
-        : "내리실 때 현금이나 바우처·복지카드·기타카드로 직접 결제하실까요, 아니면 등록 카드로 자동결제하실까요?";
-      speakText(`${dest.name}까지 이동 거리는 약 ${kmText}킬로미터, 예상 요금은 약 ${fareText}원입니다. ${payPromptSpeech}`, () => {
-        listenForConfirmation(
-          () => confirmCall(),
-          retryVoice,
-          handleTaxiPayVoiceReply,
-          '🔴 지금 말씀하세요: <strong>"등록카드로 할게"</strong> 또는 <strong>"현금·바우처로 직접 낼게"</strong>',
-          '🎤 <strong>"등록카드"</strong> · <strong>"내릴 때 직접결제(현금·바우처)"</strong> · <strong>"예 / 아니요"</strong>로 대답하시거나 버튼을 누르세요'
-        );
-      });
-    }
-
-    function getActiveTaxiCall() {
-      const me = getMe();
-      if (!me) return null;
-      return appState.taxiCalls.find(
-        (c) => c.memberName === me.name && (c.status === "배차 요청 중" || c.status === "배차 완료")
-      );
-    }
-
-    let announcedDispatchIds = new Set();
-
-    function renderActiveTaxiBanner() {
-      const active = getActiveTaxiCall();
-      const card = document.getElementById("dispatchCard");
-      if (!active) {
-        card.style.display = "none";
-        return;
-      }
-      card.style.display = "block";
-      const badgeEl = card.querySelector(".dispatch-badge");
-      if (active.status === "배차 완료") {
-        badgeEl.textContent = "차량 배차 완료 · 곧 도착";
-        badgeEl.style.background = "#047857";
-      } else {
-        badgeEl.textContent = "택시 배차 요청 중";
-        badgeEl.style.background = "#0056d6";
-      }
-
-      const carLine = active.carNumber
-        ? `<div style="margin-top:6px; padding:8px 10px; background:#ecfdf5; border-left:4px solid #047857; border-radius:8px; color:#065f46;">
-             배정 차량: <strong>${active.carNumber}</strong> (${active.etaText || "약 3분 후 도착"})
-           </div>`
-        : "";
-
-      const payLine = active.paymentCard
-        ? `결제 방식: <strong style="color:#0056d6;">💳 ${active.paymentCard} 자동결제</strong><br/>`
-        : (active.paymentMethod ? `결제 방식: <strong style="color:#047857;">🚕 ${active.paymentMethod}</strong><br/>` : "");
-
-      document.getElementById("dispatchDetails").innerHTML = `
-        출발지: ${active.origin}<br/>
-        목적지: <strong>${active.destination}</strong><br/>
-        예상 요금: <strong>약 ${active.fare.toLocaleString("ko-KR")}원</strong> (${active.distanceKm}km · 약 ${active.durationMin}분)<br/>
-        ${payLine}현재 상태: <span style="color:${active.status === '배차 완료' ? '#047857' : '#0056d6'};">${active.status}</span>
-        ${carLine}
-      `;
-
-      // 관리자 화면(admin.html)에서 배차 완료 처리되면 어르신 화면에 즉시 음성 안내 발화
-      if (active.status === "배차 완료" && !announcedDispatchIds.has(active.id)) {
-        announcedDispatchIds.add(active.id);
-        const carMsg = active.carNumber ? `차량번호 ${active.carNumber} 택시가 ` : "배정된 택시가 ";
-        const etaMsg = active.etaText || "약 3분 후";
-        speakText(`반가운 소식입니다! ${active.destination}행 택시 배차가 완료되었습니다. ${carMsg}${etaMsg} 출발지로 도착합니다.`);
-      }
-    }
 
     // 다른 탭(admin.html) 및 로컬 서버(/api/state) 변경 실시간 감지
     window.addEventListener("storage", (e) => {
@@ -7749,854 +6665,83 @@
     // =================================================================
     // [자주 가는 곳 원터치 호출] 회원별 맞춤 추가 / 삭제 관리
     // =================================================================
-    let isFavoriteEditMode = false;
-    let selectedNewFavCategory = "civic";
 
-    const DEFAULT_FAVORITE_PLACES = [
-      { id: "FP1", label: "노원구청", keyword: "노원구청", desc: "민원·복지 행정", category: "civic" },
-      { id: "FP2", label: "상계백병원", keyword: "인제대학교 상계백병원", desc: "진료·건강검진", category: "hospital" },
-      { id: "FP3", label: "노원역", keyword: "노원역", desc: "4·7호선 환승", category: "station" },
-      { id: "FP4", label: "중계근린공원", keyword: "중계근린공원", desc: "산책·파크골프", category: "park" }
-    ];
 
-    function detectPlaceCategory(name, explicitCat = "") {
-      if (explicitCat) return explicitCat;
-      const t = String(name || "");
-      if (t.includes("병원") || t.includes("의원") || t.includes("약국") || t.includes("보건")) return "hospital";
-      if (t.includes("역") || t.includes("터미널") || t.includes("정류장")) return "station";
-      if (t.includes("공원") || t.includes("골프") || t.includes("복지") || t.includes("경로") || t.includes("산")) return "park";
-      if (t.includes("시장") || t.includes("마트") || t.includes("백화점")) return "market";
-      return "civic";
-    }
 
-    function getPlaceIconInfo(category) {
-      const map = {
-        civic: {
-          bg: "#eff6ff",
-          defaultDesc: "행정·민원 업무",
-          svg: `<svg width="28" height="28" viewBox="0 0 32 32" fill="none"><path d="M16 4L4 11H28L16 4Z" fill="#2563EB"/><rect x="7" y="11" width="3" height="13" fill="#60A5FA"/><rect x="14.5" y="11" width="3" height="13" fill="#60A5FA"/><rect x="22" y="11" width="3" height="13" fill="#60A5FA"/><rect x="4" y="24" width="24" height="4" rx="1" fill="#1D4ED8"/></svg>`
-        },
-        hospital: {
-          bg: "#fef2f2",
-          defaultDesc: "진료·건강검진",
-          svg: `<svg width="28" height="28" viewBox="0 0 32 32" fill="none"><rect x="6" y="5" width="20" height="22" rx="3" fill="#FFFFFF" stroke="#EF4444" stroke-width="2"/><rect x="14" y="9" width="4" height="10" rx="1" fill="#EF4444"/><rect x="11" y="12" width="10" height="4" rx="1" fill="#EF4444"/><rect x="13" y="21" width="6" height="6" fill="#FCA5A5"/></svg>`
-        },
-        station: {
-          bg: "#f0fdf4",
-          defaultDesc: "전철·버스 환승",
-          svg: `<svg width="28" height="28" viewBox="0 0 32 32" fill="none"><rect x="8" y="4" width="16" height="19" rx="4" fill="#10B981"/><rect x="11" y="8" width="10" height="7" rx="1.5" fill="#ECFDF5"/><circle cx="12" cy="19" r="1.5" fill="#FEF08A"/><circle cx="20" cy="19" r="1.5" fill="#FEF08A"/><path d="M10 24L7 28M22 24L25 28" stroke="#047857" stroke-width="2.2" stroke-linecap="round"/></svg>`
-        },
-        park: {
-          bg: "#fefce8",
-          defaultDesc: "산책·여가 모임",
-          svg: `<svg width="28" height="28" viewBox="0 0 32 32" fill="none"><circle cx="13" cy="13" r="7" fill="#22C55E"/><circle cx="21" cy="15" r="5.5" fill="#16A34A"/><rect x="12" y="19" width="2.5" height="8" fill="#92400E"/><rect x="20" y="20" width="2" height="7" fill="#92400E"/><rect x="5" y="26" width="22" height="2.5" rx="1" fill="#86EFAC"/></svg>`
-        },
-        market: {
-          bg: "#fff7ed",
-          defaultDesc: "장보기·생활쇼핑",
-          svg: `<svg width="28" height="28" viewBox="0 0 32 32" fill="none"><path d="M6 12H26L24 26H8L6 12Z" fill="#F97316"/><path d="M11 12V9C11 6.8 12.8 5 15 5H17C19.2 5 21 6.8 21 9V12" stroke="#9A3412" stroke-width="2.2"/><circle cx="12" cy="17" r="1.5" fill="#FFFFFF"/><circle cx="20" cy="17" r="1.5" fill="#FFFFFF"/></svg>`
-        }
-      };
-      return map[category] || map.civic;
-    }
 
-    function getMyFavoritePlaces() {
-      const me = getMe();
-      if (!me) return DEFAULT_FAVORITE_PLACES;
-      if (!Array.isArray(me.favoritePlaces)) {
-        me.favoritePlaces = JSON.parse(JSON.stringify(DEFAULT_FAVORITE_PLACES));
-        saveState(appState);
-      }
-      return me.favoritePlaces;
-    }
 
-    function renderFavoritePlaces() {
-      const grid = document.getElementById("onetouchPlacesGrid");
-      if (!grid) return;
-      const places = getMyFavoritePlaces();
 
-      const editBtn = document.getElementById("toggleFavEditBtn");
-      const noticeBar = document.getElementById("favEditNoticeBar");
-      if (editBtn) {
-        if (isFavoriteEditMode) {
-          editBtn.textContent = "✓ 완료";
-          editBtn.style.background = "#dc2626";
-          editBtn.style.color = "#ffffff";
-          editBtn.style.borderColor = "#dc2626";
-        } else {
-          editBtn.textContent = "🗑️ 삭제";
-          editBtn.style.background = "#ffffff";
-          editBtn.style.color = "#dc2626";
-          editBtn.style.borderColor = "#fca5a5";
-        }
-      }
-      if (noticeBar) {
-        noticeBar.style.display = isFavoriteEditMode ? "block" : "none";
-      }
 
-      if (places.length === 0) {
-        grid.innerHTML = `
-          <div style="grid-column: 1 / -1; text-align:center; padding:18px; background:#f8fafc; border:1.5px dashed #cbd5e1; border-radius:16px; color:#475569; font-size:15px;">
-            등록된 자주 가는 곳이 없습니다.<br/>오른쪽 위 <strong>[+ 장소 추가]</strong> 버튼을 눌러 자주 가시는 곳을 등록해 보세요.
-          </div>
-        `;
-        return;
-      }
 
-      grid.innerHTML = places.map((p) => {
-        const cat = detectPlaceCategory(p.label, p.category);
-        const iconInfo = getPlaceIconInfo(cat);
-        const safeKeyword = String(p.keyword || p.label).replace(/'/g, "");
-        const delBtn = isFavoriteEditMode
-          ? `<button type="button" class="onetouch-del-btn" title="삭제" onclick="event.stopPropagation(); deleteFavoritePlace('${p.id}')">✕</button>`
-          : "";
-        const cardClick = isFavoriteEditMode
-          ? `deleteFavoritePlace('${p.id}')`
-          : `openTaxiCallConfirm('${safeKeyword}')`;
 
-        return `
-          <div class="onetouch-card-wrap">
-            <button type="button" class="onetouch-card ${isFavoriteEditMode ? 'edit-mode' : ''}" onclick="${cardClick}">
-              <div class="onetouch-icon" style="background:${iconInfo.bg};">${iconInfo.svg}</div>
-              <div style="min-width:0; flex:1;">
-                <strong style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${p.label}</strong>
-                <span style="display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${p.desc || iconInfo.defaultDesc}</span>
-              </div>
-            </button>
-            ${delBtn}
-          </div>
-        `;
-      }).join("");
-      if (currentActiveTab === "taxi") {
-        renderVoiceExampleChips("taxi");
-      }
-    }
 
-    function toggleFavoriteEditMode(forceState = null) {
-      isFavoriteEditMode = forceState !== null ? forceState : !isFavoriteEditMode;
-      renderFavoritePlaces();
-      if (isFavoriteEditMode) {
-        speakText("삭제할 장소의 빨간색 엑스 버튼을 누르세요.");
-      } else {
-        speakText("자주 가는 곳 편집을 마쳤습니다.");
-      }
-    }
 
-    function openAddFavoritePlaceModal() {
-      isFavoriteEditMode = false;
-      renderFavoritePlaces();
-      document.getElementById("newFavPlaceName").value = "";
-      document.getElementById("newFavPlaceDesc").value = "";
-      selectedNewFavCategory = "civic";
-      document.querySelectorAll("#favCategoryChips .place-cat-chip").forEach((c) => {
-        c.classList.toggle("active", c.dataset.cat === "civic");
-      });
-      document.getElementById("addFavoritePlaceModal").style.display = "flex";
-      speakText("자주 가는 곳 추가 화면입니다. 추가하실 장소 이름을 말씀하시거나 입력해 주세요.");
-    }
 
-    function selectFavCategory(cat, btnEl) {
-      selectedNewFavCategory = cat;
-      document.querySelectorAll("#favCategoryChips .place-cat-chip").forEach((c) => c.classList.remove("active"));
-      if (btnEl) btnEl.classList.add("active");
-    }
 
-    function addFavoritePlaceDirect(placeName, descText = "", explicitCat = "") {
-      const me = getMe();
-      if (!me) return;
-      const cleanName = String(placeName || "").trim();
-      if (!cleanName) return;
 
-      const places = getMyFavoritePlaces();
-      if (places.some((p) => p.label === cleanName)) {
-        speakText(`${cleanName}은 이미 자주 가는 곳에 등록되어 있습니다.`);
-        return;
-      }
 
-      const cat = detectPlaceCategory(cleanName, explicitCat);
-      const iconInfo = getPlaceIconInfo(cat);
-      places.push({
-        id: "FP" + Date.now(),
-        label: cleanName,
-        keyword: cleanName,
-        desc: descText.trim() || iconInfo.defaultDesc,
-        category: cat
-      });
-      saveState(appState);
-      renderFavoritePlaces();
-      speakText(`자주 가는 곳에 ${cleanName}을 추가했습니다.`);
-    }
 
-    function submitAddFavoritePlace() {
-      const nameVal = document.getElementById("newFavPlaceName").value.trim();
-      const descVal = document.getElementById("newFavPlaceDesc").value.trim();
-      if (!nameVal) {
-        speakText("장소 이름을 먼저 말씀하시거나 입력해 주세요.");
-        return;
-      }
-      closeModal("addFavoritePlaceModal");
-      addFavoritePlaceDirect(nameVal, descVal, selectedNewFavCategory);
-    }
 
-    function deleteFavoritePlace(placeId) {
-      const me = getMe();
-      if (!me) return;
-      const places = getMyFavoritePlaces();
-      const target = places.find((p) => p.id === placeId);
-      if (!target) return;
-      me.favoritePlaces = places.filter((p) => p.id !== placeId);
-      if (me.favoritePlaces.length === 0) {
-        isFavoriteEditMode = false;
-      }
-      saveState(appState);
-      renderFavoritePlaces();
-      speakText(`${target.label}을 자주 가는 곳에서 삭제했습니다.`);
-    }
 
-    function deleteFavoritePlaceByName(nameQuery) {
-      const places = getMyFavoritePlaces();
-      const target = places.find((p) => p.label.includes(nameQuery) || nameQuery.includes(p.label));
-      if (!target) {
-        speakText(`${nameQuery} 장소를 자주 가는 곳에서 찾지 못했습니다.`);
-        return;
-      }
-      deleteFavoritePlace(target.id);
-    }
 
-    function openTaxiCancelConfirm() {
-      const active = getActiveTaxiCall();
-      if (!active) {
-        renderActiveTaxiBanner();
-        speakText("현재 취소할 택시 호출 내역이 없습니다.");
-        return;
-      }
 
-      const targetId = active.id;
-      const targetDest = active.destination;
-      const modal = document.getElementById("confirmModal");
-      setModalVisual("taxi");
-      document.getElementById("modalTitle").textContent = "택시 호출 취소";
-      document.getElementById("modalBody").innerHTML = `
-        <div style="font-weight: 800;">${targetDest}행 택시 호출을 취소할까요?</div>
-      `;
 
-      const leftBtn = document.getElementById("modalLeftBtn");
-      const rightBtn = document.getElementById("modalRightBtn");
-      leftBtn.textContent = "아니요";
-      rightBtn.textContent = "예, 취소할게요";
-      rightBtn.disabled = false;
 
-      const doCancel = () => {
-        stopAllSpeechAndMic();
-        modal.style.display = "none";
-        const meNow = getMe();
-        if (Array.isArray(appState.taxiCalls)) {
-          appState.taxiCalls.forEach((c) => {
-            const isMine = meNow && c.memberName === meNow.name;
-            if ((c.id === targetId || isMine) && (c.status === "배차 요청 중" || c.status === "배차 완료")) {
-              c.status = "호출 취소됨";
-            }
-          });
-        }
-        saveState(appState);
-        const cardEl = document.getElementById("dispatchCard");
-        if (cardEl) cardEl.style.display = "none";
-        renderActiveTaxiBanner();
-        speakText("택시 호출이 취소되었습니다.");
-      };
 
-      const keepCall = () => {
-        stopAllSpeechAndMic();
-        modal.style.display = "none";
-        speakText("택시 호출을 그대로 유지합니다.");
-      };
 
-      leftBtn.onclick = keepCall;
-      rightBtn.onclick = doCancel;
-      modal.style.display = "flex";
 
-      speakText(`${targetDest}행 택시 호출을 취소할까요? 취소하시려면 예, 라고 말씀해 주세요.`, () => {
-        listenForConfirmation(doCancel, keepCall);
-      });
-    }
 
     // =================================================================
     // 6-2. 카카오톡 스타일 선물하기 (전체 선물관 & 모임방 내 선물·택시 연동)
     // =================================================================
-    const GIFT_CATALOG = [
-      { id: "G01", category: "건강·홍삼", emoji: "🧧", brand: "정관장 제휴 배송", deliveryType: "실물택배", name: "6년근 홍삼정 스틱 선물세트 (30포)", price: 48000 },
-      { id: "G02", category: "건강·홍삼", emoji: "🍯", brand: "지리산 양봉 제휴", deliveryType: "실물택배", name: "국산 천연 아카시아 벌꿀 선물세트", price: 34000 },
-      { id: "G03", category: "건강·홍삼", emoji: "💊", brand: "종근당건강 제휴", deliveryType: "실물택배", name: "어르신 관절·연골 MSM 3개월분", price: 39000 },
-      { id: "G04", category: "전통차·간식", emoji: "🍵", brand: "하동 전통찻집 제휴", deliveryType: "실물택배", name: "한방 쌍화차·유자차·약과 선물박스", price: 24000 },
-      { id: "G05", category: "전통차·간식", emoji: "🥧", brand: "우리쌀 제과 제휴", deliveryType: "실물택배", name: "부드러운 우리쌀 카스테라·호두과자", price: 21000 },
-      { id: "G06", category: "전통차·간식", emoji: "🌾", brand: "전통 떡공방 제휴", deliveryType: "실물택배", name: "말랑한 쑥인절미·영양찰떡 세트", price: 22000 },
-      { id: "G07", category: "과일·정육", emoji: "🍎", brand: "청송 과수농협 제휴", deliveryType: "산지직송", name: "아삭한 당도선별 사과·배 혼합과일", price: 42000 },
-      { id: "G08", category: "과일·정육", emoji: "🥩", brand: "횡성 축협 제휴", deliveryType: "냉장직송", name: "부드러운 한우 불고기·국거리 세트", price: 62000 },
-      { id: "G09", category: "꽃·화분", emoji: "💐", brand: "동네 꽃집 제휴", deliveryType: "당일배송", name: "생신·안부 축하 계절 꽃바구니", price: 38000 },
-      { id: "G10", category: "꽃·화분", emoji: "🪴", brand: "그린 화훼농원 제휴", deliveryType: "당일배송", name: "공기정화 동양란·스투키 축하 화분", price: 45000 }
-    ];
 
-    let currentGiftCategory = "전체";
-    let currentRoomGiftCategory = "전체";
-    let selectedMainGiftNames = new Set();
-    let mainGiftSelectionInitialized = false;
 
-    function openGiftTabForFriend(friendName) {
-      const target = appState.members.find((m) => m.name === friendName && m.status === "정상");
-      if (target && !isMyBuddy(target)) {
-        toggleMyBuddy(target.id, false);
-      }
-      selectedMainGiftNames = new Set([friendName]);
-      mainGiftSelectionInitialized = true;
-      switchTab("gift", false);
-      speakText(`${friendName} 어르신께 보낼 선물을 골라보세요. 다른 동네벗을 추가로 체크하시면 동시에 보내실 수 있습니다.`);
-    }
 
-    function filterGiftCategory(cat, btnEl) {
-      currentGiftCategory = cat;
-      document.querySelectorAll("#giftCategoryBar .gift-cat-btn").forEach((b) => b.classList.remove("active"));
-      if (btnEl) btnEl.classList.add("active");
-      renderGiftCatalog("giftCatalogGrid", currentGiftCategory, false);
-    }
 
-    function filterRoomGiftCategory(cat, btnEl) {
-      currentRoomGiftCategory = cat;
-      document.querySelectorAll("#roomGiftCategoryBar .gift-cat-btn").forEach((b) => b.classList.remove("active"));
-      if (btnEl) btnEl.classList.add("active");
-      renderGiftCatalog("roomGiftCatalogGrid", currentRoomGiftCategory, true);
-    }
 
-    function updateGiftCatalogButtonLabels(isRoomMode) {
-      const gridId = isRoomMode ? "roomGiftCatalogGrid" : "giftCatalogGrid";
-      const grid = document.getElementById(gridId);
-      if (!grid) return;
-      const count = isRoomMode
-        ? getSelectedRoomGiftRecipients().length
-        : getSelectedMainGiftRecipients().length;
-      const label = count > 1 ? `🎁 ${count}명 동시 선물하기` : "🎁 선물하기";
-      grid.querySelectorAll(".gift-send-btn").forEach((btn) => {
-        btn.textContent = label;
-      });
-    }
 
-    function renderGiftCatalog(gridId, category, isRoomMode) {
-      const grid = document.getElementById(gridId);
-      if (!grid) return;
-      const items = category === "전체"
-        ? GIFT_CATALOG
-        : GIFT_CATALOG.filter((g) => g.category === category);
-      const count = isRoomMode
-        ? getSelectedRoomGiftRecipients().length
-        : getSelectedMainGiftRecipients().length;
-      const btnLabel = count > 1 ? `🎁 ${count}명 동시 선물하기` : "🎁 선물하기";
 
-      grid.innerHTML = items.map((g) => `
-        <div class="gift-card">
-          <div>
-            <div class="gift-emoji-box">${getGiftProductSvg(g.id)}</div>
-            <div class="gift-brand">${g.brand} · ${g.category}</div>
-            <div class="gift-name">${g.name}</div>
-          </div>
-          <div>
-            <div class="gift-price">${g.price.toLocaleString("ko-KR")}원</div>
-            <button type="button" class="gift-send-btn" onclick="confirmSendGift('${g.id}', ${isRoomMode})">${btnLabel}</button>
-          </div>
-        </div>
-      `).join("");
-    }
 
-    function getMyRegisteredCard() {
-      const me = getMe();
-      if (!me) return null;
-      const c = me.paymentCard;
-      if (c && c.cardNumberLast4) return c;
-      return null;
-    }
 
-    function renderRegisteredCardBanner() {
-      const card = getMyRegisteredCard();
-      const emptyHtml = `<span style="color:#dc2626;">미등록 상태 — [내 정보 수정] 또는 [카드 등록 · 변경]에서 카드를 등록해 주세요.</span>`;
-      const activeHtml = card ? `
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
-          <span>${card.company} · <strong>****-****-****-${card.cardNumberLast4}</strong></span>
-          <span style="background:#dcfce7; color:#15803d; font-size:12.5px; padding:2px 8px; border-radius:999px;">택시 · 선물 공용</span>
-        </div>
-        <div style="font-size:13px; color:#475569; font-weight:600; margin-top:2px;">유효기간 ${card.expiry} · 택시 호출 및 선물하기 자동 결제</div>
-      ` : "";
 
-      ["registeredCardSummary", "registeredCardSummaryTaxi", "editProfileCardSummary"].forEach((elId) => {
-        const el = document.getElementById(elId);
-        if (el) el.innerHTML = card ? activeHtml : emptyHtml;
-      });
 
-      const delBtn = document.getElementById("editDeleteCardBtn");
-      if (delBtn) {
-        delBtn.style.display = card ? "inline-block" : "none";
-      }
-    }
 
-    function deleteMyRegisteredCard() {
-      const me = getMe();
-      if (!me || !me.paymentCard) return;
-      if (!confirm("등록된 결제 카드를 삭제하시겠습니까?")) return;
-      delete me.paymentCard;
-      saveState(appState);
-      renderRegisteredCardBanner();
-      speakText("등록된 결제 카드가 삭제되었습니다.");
-    }
 
-    function formatCardNumberInput(el) {
-      const digits = String(el.value || "").replace(/[^0-9]/g, "").slice(0, 16);
-      const parts = [];
-      for (let i = 0; i < digits.length; i += 4) {
-        parts.push(digits.slice(i, i + 4));
-      }
-      el.value = parts.join("-");
-    }
 
-    function formatCardExpiryInput(el) {
-      const digits = String(el.value || "").replace(/[^0-9]/g, "").slice(0, 4);
-      if (digits.length >= 3) {
-        el.value = `${digits.slice(0, 2)}/${digits.slice(2)}`;
-      } else {
-        el.value = digits;
-      }
-    }
 
-    let pendingActionAfterCardReg = null;
 
-    function openCardRegisterModal(pendingArgs = null) {
-      pendingActionAfterCardReg = pendingArgs || null;
-      const me = getMe();
-      if (!me) return;
-      const existing = me.paymentCard;
-      document.getElementById("regCardCompany").value = existing?.company || "국민카드";
-      document.getElementById("regCardNumber").value = existing?.maskedFull || "";
-      document.getElementById("regCardExpiry").value = existing?.expiry || "";
-      document.getElementById("regCardPwd2").value = existing?.pwd2 || "";
-      document.getElementById("cardRegisterModal").style.display = "flex";
-      speakText("택시 호출과 선물하기에 공용으로 사용할 결제 카드를 등록해 주세요. 카드사와 카드 번호를 입력하거나 말씀해 주세요.");
-    }
 
-    function submitRegisterCard() {
-      const me = getMe();
-      if (!me) return;
-      const company = document.getElementById("regCardCompany").value;
-      const rawNum = document.getElementById("regCardNumber").value.replace(/[^0-9]/g, "");
-      const expiry = document.getElementById("regCardExpiry").value.trim();
-      const pwd2 = document.getElementById("regCardPwd2").value.replace(/[^0-9]/g, "");
 
-      if (rawNum.length < 12) {
-        const msg = "카드 번호 12자리 이상을 정확히 입력해 주세요.";
-        speakText(msg);
-        alert(msg);
-        return;
-      }
-      if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(expiry)) {
-        const msg = "유효기간을 월/년 두 자리씩(예: 12/29) 입력해 주세요.";
-        speakText(msg);
-        alert(msg);
-        return;
-      }
-      if (pwd2.length !== 2) {
-        const msg = "카드 비밀번호 앞 두 자리를 입력해 주세요.";
-        speakText(msg);
-        alert(msg);
-        return;
-      }
 
-      const last4 = rawNum.slice(-4);
-      me.paymentCard = {
-        company,
-        cardNumberLast4: last4,
-        maskedFull: `****-****-****-${last4}`,
-        expiry,
-        pwd2
-      };
-      saveState(appState);
-      closeModal("cardRegisterModal");
-      renderRegisteredCardBanner();
-      speakText(`${company} 끝자리 ${last4}번 카드가 내 정보에 등록되었습니다. 이제 택시 호출과 선물하기 모두 이 카드로 자동 결제됩니다.`);
 
-      if (pendingActionAfterCardReg) {
-        const nextArgs = pendingActionAfterCardReg;
-        pendingActionAfterCardReg = null;
-        if (nextArgs.type === "taxi") {
-          setTimeout(() => openTaxiCallConfirm(nextArgs.destinationKeyword, nextArgs.roomContext), 220);
-        } else if (nextArgs.giftId) {
-          setTimeout(() => confirmSendGift(nextArgs.giftId, nextArgs.isRoomMode), 220);
-        }
-      }
-    }
 
-    function getSelectedMainGiftRecipients() {
-      const box = document.getElementById("giftRecipientChecklist");
-      if (!box) return Array.from(selectedMainGiftNames);
-      return Array.from(box.querySelectorAll('input[type="checkbox"]:checked')).map((el) => el.value);
-    }
 
-    function syncMainGiftChecklistUI() {
-      const box = document.getElementById("giftRecipientChecklist");
-      if (box) {
-        selectedMainGiftNames = new Set();
-        box.querySelectorAll('label.main-gift-recipient-row').forEach((lbl) => {
-          const cb = lbl.querySelector('input[type="checkbox"]');
-          const isChecked = !!(cb && cb.checked);
-          if (isChecked) selectedMainGiftNames.add(cb.value);
-          lbl.style.borderColor = isChecked ? "#d97706" : "#e2e8f0";
-          lbl.style.background = isChecked ? "#fffbeb" : "#ffffff";
-        });
-      }
-      const count = selectedMainGiftNames.size;
-      const badge = document.getElementById("mainGiftSelectedBadge");
-      if (badge) {
-        badge.textContent = `${count}명 선택`;
-        badge.style.background = count > 0 ? "#eab308" : "#e2e8f0";
-        badge.style.color = count > 0 ? "#191919" : "#64748b";
-      }
-      updateGiftCatalogButtonLabels(false);
-    }
 
-    function toggleSelectAllMainGiftRecipients(checked) {
-      const box = document.getElementById("giftRecipientChecklist");
-      if (!box) return;
-      box.querySelectorAll('input[type="checkbox"]').forEach((el) => {
-        el.checked = checked;
-      });
-      mainGiftSelectionInitialized = true;
-      syncMainGiftChecklistUI();
-      const count = getSelectedMainGiftRecipients().length;
-      speakText(checked ? `동네벗 ${count}명을 모두 선택했습니다.` : "선택을 모두 해제했습니다.");
-    }
 
-    function renderGiftTab() {
-      const me = getMe();
-      if (!me) return;
-      renderRegisteredCardBanner();
-      const box = document.getElementById("giftRecipientChecklist");
-      if (box) {
-        const checkedBuddies = getCheckedMyBuddies();
-        if (checkedBuddies.length === 0) {
-          selectedMainGiftNames.clear();
-          box.innerHTML = `<div style="font-size:14.5px; color:#64748b; background:#ffffff; border:1.5px dashed #eab308; border-radius:11px; padding:12px; text-align:center;">내 벗으로 추가한 동네벗이 없습니다.<br/>[동네벗 찾기]에서 [+ 나의 벗 추가]를 눌러 먼저 추가해 주세요.</div>`;
-        } else {
-          // 기존 선택 유지(유효한 내 벗만), 최초 진입 시 첫 번째 내 벗 기본 체크
-          const validNames = new Set(checkedBuddies.map((m) => m.name));
-          selectedMainGiftNames = new Set(Array.from(selectedMainGiftNames).filter((n) => validNames.has(n)));
-          if (!mainGiftSelectionInitialized && selectedMainGiftNames.size === 0) {
-            selectedMainGiftNames.add(checkedBuddies[0].name);
-            mainGiftSelectionInitialized = true;
-          }
-          box.innerHTML = checkedBuddies.map((m) => {
-            const isChecked = selectedMainGiftNames.has(m.name);
-            const safeVal = String(m.name).replace(/"/g, "&quot;");
-            return `
-              <label class="main-gift-recipient-row" style="display:flex; align-items:center; gap:9px; background:${isChecked ? '#fffbeb' : '#ffffff'}; border:2px solid ${isChecked ? '#d97706' : '#e2e8f0'}; border-radius:12px; padding:9px 11px; font-size:15.5px; font-weight:800; color:#1e293b; cursor:pointer; transition:all 0.12s;">
-                <input type="checkbox" value="${safeVal}" ${isChecked ? "checked" : ""} onchange="mainGiftSelectionInitialized=true; syncMainGiftChecklistUI();" style="width:20px; height:20px; accent-color:#d97706; flex-shrink:0;" />
-                <span style="line-height:1.35;">${m.name} 어르신 <span style="font-size:13px; color:#64748b; font-weight:600;">(${m.neighborhood} · 약 ${m.distance.toFixed(1)}km)</span></span>
-              </label>
-            `;
-          }).join("");
-        }
-        syncMainGiftChecklistUI();
-      }
 
-      renderGiftCatalog("giftCatalogGrid", currentGiftCategory, false);
 
-      const orders = Array.isArray(appState.giftOrders) ? appState.giftOrders : [];
-      const myOrders = orders.filter((o) => o.sender === me.name || o.recipient === me.name);
-      const countEl = document.getElementById("giftHistoryCount");
-      if (countEl) countEl.textContent = `총 ${myOrders.length}건`;
 
-      const histEl = document.getElementById("giftHistoryContainer");
-      if (!histEl) return;
-      if (myOrders.length === 0) {
-        histEl.innerHTML = `<div class="friend-card" style="text-align:center; color:#64748b;">아직 주고받은 선물 내역이 없습니다.</div>`;
-        return;
-      }
 
-      histEl.innerHTML = myOrders.map((o) => {
-        const isReceived = o.recipient === me.name;
-        const badge = isReceived
-          ? `<span style="background:#fef3c7; color:#b45309; padding:3px 9px; border-radius:999px; font-size:12px; font-weight:800;">받은 선물</span>`
-          : `<span style="background:#eff6ff; color:#0056d6; padding:3px 9px; border-radius:999px; font-size:12px; font-weight:800;">보낸 선물</span>`;
-        const roomTag = o.roomTitle ? ` · [${o.roomTitle}]` : "";
-        return `
-          <div class="friend-card" style="padding:13px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-              <div>${badge} <strong style="font-size:16px; margin-left:4px;">${o.emoji} ${o.itemName}</strong></div>
-              <span style="font-size:13px; color:#64748b;">${o.createdAt}</span>
-            </div>
-            <div style="font-size:14px; color:#334155;">
-              ${isReceived ? `보낸 분: <strong>${o.sender} 어르신</strong>` : `받는 분: <strong>${o.recipient} 어르신</strong>`}${roomTag} · ${Number(o.price).toLocaleString()}원${o.paymentCard ? ` · 💳 ${o.paymentCard}` : ""}
-              ${o.deliveryAddr ? `<div style="font-size:13px; color:#047857; font-weight:700; margin-top:2px;">🚚 배송지: ${o.deliveryAddr} (${o.deliveryType || '실물배송'})</div>` : ""}
-              ${(o.dispatchStatus || o.trackingNo) ? `<div style="font-size:12.5px; color:#1e40af; font-weight:700; margin-top:2px;">📦 ${o.dispatchStatus || '발주 확인'}${o.trackingNo ? ` · ${o.courier || '택배'} ${o.trackingNo}` : ''}</div>` : ""}
-            </div>
-            <div style="margin-top:6px; background:#f8fafc; padding:8px 10px; border-radius:8px; font-size:14px; color:#475569;">
-              "${o.message}"
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
 
-    function getSelectedRoomGiftRecipients() {
-      const box = document.getElementById("roomGiftRecipientChecklist");
-      if (!box) return [];
-      return Array.from(box.querySelectorAll('input[type="checkbox"]:checked')).map((el) => el.value);
-    }
 
-    function toggleSelectAllRoomGiftRecipients(checked) {
-      const box = document.getElementById("roomGiftRecipientChecklist");
-      if (!box) return;
-      box.querySelectorAll('input[type="checkbox"]').forEach((el) => {
-        el.checked = checked;
-      });
-      updateGiftCatalogButtonLabels(true);
-    }
 
-    function confirmSendGift(giftId, isRoomMode) {
-      const me = getMe();
-      const item = GIFT_CATALOG.find((g) => g.id === giftId);
-      if (!me || !item) return;
 
-      const recipients = isRoomMode
-        ? getSelectedRoomGiftRecipients()
-        : getSelectedMainGiftRecipients();
 
-      if (recipients.length === 0) {
-        const msg = "선물을 받으실 동네벗을 한 분 이상 체크해 주세요.";
-        speakText(msg);
-        alert(msg);
-        return;
-      }
 
-      const activeRoom = isRoomMode && activeRoomChatId
-        ? appState.rooms.find((r) => r.id === activeRoomChatId)
-        : null;
 
-      const regCard = getMyRegisteredCard();
-      if (!regCard) {
-        speakText("선물 결제를 위해 먼저 카드를 등록해 주세요.");
-        openCardRegisterModal({ giftId, isRoomMode });
-        return;
-      }
 
-      const recipientSummaryText = recipients.length === 1
-        ? `${recipients[0]} 어르신`
-        : `${recipients[0]} 어르신 외 ${recipients.length - 1}명 (총 ${recipients.length}명)`;
-      const totalPrice = item.price * recipients.length;
-      const deliveryTag = item.deliveryType || "실물택배";
-      const cardLabel = `${regCard.company} (****-${regCard.cardNumberLast4})`;
 
-      const deliveryLines = recipients.map((rName) => {
-        const rObj = appState.members.find((m) => m.name === rName);
-        const rAddr = rObj?.neighborhood || "받는 분 등록 거주지";
-        return `<div>• <strong>${rName} 어르신</strong>: ${rAddr}</div>`;
-      }).join("");
 
-      const modal = document.getElementById("confirmModal");
-      setModalVisual("gift");
-      document.getElementById("modalTitle").textContent = "실물 배송 · 자동 결제 확인";
-      document.getElementById("modalBody").innerHTML = `
-        <div><strong>받는 분 (${recipients.length}명):</strong> ${recipientSummaryText} ${activeRoom ? `(${activeRoom.title})` : ''}</div>
-        <div style="margin-top:6px;"><strong>실물 배송지</strong> <span style="display:inline-block; background:#ecfdf5; color:#047857; font-size:13px; padding:2px 8px; border-radius:999px; font-weight:800;">${deliveryTag}</span></div>
-        <div style="font-size:16px; color:#334155; margin-top:4px;">${deliveryLines}</div>
-        <div style="margin-top:8px;"><strong>자동 결제 카드:</strong> <span style="color:#0056d6; font-weight:800;">${cardLabel}</span></div>
-        <div class="fare-highlight" style="background:#fefce8; border-left-color:#eab308; color:#854d0e;">
-          ${item.emoji} ${item.name} × ${recipients.length}명
-          <span class="fare-sub">${item.brand} · ${cardLabel} 총 자동 결제 ${totalPrice.toLocaleString("ko-KR")}원</span>
-        </div>
-        <div style="margin-top:10px; font-weight:800;">등록 카드로 총 ${totalPrice.toLocaleString("ko-KR")}원을 결제하고 실물 배송을 접수할까요?</div>
-      `;
 
-      const leftBtn = document.getElementById("modalLeftBtn");
-      const rightBtn = document.getElementById("modalRightBtn");
-      leftBtn.textContent = "취소";
-      rightBtn.textContent = "예, 자동 결제할게요";
-      rightBtn.disabled = false;
 
-      const doSendGift = () => {
-        stopAllSpeechAndMic();
-        modal.style.display = "none";
-        if (isRoomMode) {
-          document.getElementById("roomGiftModal").style.display = "none";
-        }
-
-        const timeNow = new Date().toISOString().slice(0, 16).replace("T", " ");
-        const shortTime = new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" });
-
-        if (!Array.isArray(appState.giftOrders)) appState.giftOrders = [];
-
-        const pgCfg = appState.pgConfig || { provider: "portone", mode: "sandbox" };
-        const gpCfg = appState.giftPartnerConfig || { mode: "manual", defaultWebhookUrl: "" };
-        const pgProvLabel = pgCfg.provider === "tosspayments" ? "토스페이먼츠" : "포트원";
-        const createdOrders = [];
-
-        recipients.forEach((recipientName, i) => {
-          const rObj = appState.members.find((m) => m.name === recipientName);
-          const deliveryAddr = rObj?.neighborhood || "받는 분 등록 거주지";
-          const cardMsg = `${recipientName} 어르신, 마음 담아 ${item.name} 선물을 보냅니다. 늘 건강하세요!`;
-
-          const orderObj = {
-            id: "GF" + Date.now() + "_" + i,
-            sender: me.name,
-            recipient: recipientName,
-            deliveryAddr,
-            deliveryType: deliveryTag,
-            category: item.category || "",
-            vendorName: item.brand,
-            roomTitle: activeRoom ? activeRoom.title : "",
-            itemName: item.name,
-            emoji: item.emoji,
-            price: item.price,
-            paymentCard: cardLabel,
-            pgProvider: pgCfg.provider || "portone",
-            pgStatus: pgCfg.mode === "live" ? `${pgProvLabel} 승인 요청 중` : `${pgProvLabel} 테스트 승인`,
-            pgPaymentId: "",
-            dispatchStatus: gpCfg.mode === "manual" ? "발주 대기 (수동)" : "파트너 발주 요청 중",
-            message: cardMsg,
-            createdAt: timeNow
-          };
-          appState.giftOrders.unshift(orderObj);
-          createdOrders.push(orderObj);
-        });
-
-        // 로컬 서버(sms_scheduler.py) 실행 시 PG 결제 승인 및 파트너사 Webhook 자동 발주 비동기 연동
-        (async () => {
-          try {
-            const pgRes = await fetch("/api/pg/charge", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                pgConfig: pgCfg,
-                orderId: createdOrders[0]?.id || ("GF" + Date.now()),
-                orderName: recipients.length > 1 ? `${item.name} 외 ${recipients.length - 1}건` : item.name,
-                amount: totalPrice,
-                customerName: me.name,
-                billingKey: me.paymentCard?.billingKey || ""
-              })
-            });
-            if (pgRes.ok) {
-              const pgData = await pgRes.json();
-              createdOrders.forEach((ord) => {
-                ord.pgStatus = pgData.status || ord.pgStatus;
-                if (pgData.paymentId) ord.pgPaymentId = pgData.paymentId;
-              });
-            }
-            for (const ord of createdOrders) {
-              const dispRes = await fetch("/api/gift/dispatch", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ giftPartnerConfig: gpCfg, order: ord })
-              });
-              if (dispRes.ok) {
-                const dispData = await dispRes.json();
-                ord.dispatchStatus = dispData.dispatchStatus || ord.dispatchStatus;
-                if (dispData.partnerOrderId) ord.partnerOrderId = dispData.partnerOrderId;
-                if (dispData.trackingNo) ord.trackingNo = dispData.trackingNo;
-              }
-            }
-            saveState(appState);
-            renderGiftTab();
-          } catch (e) {}
-        })();
-
-        if (activeRoom) {
-          if (!Array.isArray(activeRoom.messages)) activeRoom.messages = [];
-          activeRoom.messages.push({
-            sender: "안내",
-            text: `🎁 [선물 도착] ${me.name} 어르신이 ${recipientSummaryText}께 '${item.emoji} ${item.name}' 선물을 보냈습니다!`,
-            time: shortTime
-          });
-          renderRoomChatContent(activeRoom);
-          renderRoomsAndInvites();
-        }
-
-        saveState(appState);
-        renderGiftTab();
-        speakText(`${recipientSummaryText}께 ${item.name} 선물을 보냈습니다.`);
-      };
-
-      const cancelGift = () => {
-        stopAllSpeechAndMic();
-        modal.style.display = "none";
-        speakText("선물 보내기를 취소했습니다.");
-      };
-
-      rightBtn.onclick = doSendGift;
-      leftBtn.onclick = cancelGift;
-      modal.style.display = "flex";
-
-      speakText(`${recipientSummaryText}께 ${item.name} 선물을 총 ${totalPrice.toLocaleString()}원 결제해 보낼까요? 보내시려면 예, 라고 말씀해 주세요.`, () => {
-        listenForConfirmation(doSendGift, cancelGift);
-      });
-    }
 
     // 모임방 내 택시 바로 호출 모달 열기
-    function openRoomTaxiPicker() {
-      const room = appState.rooms.find((r) => r.id === activeRoomChatId);
-      if (!room) return;
-      const defaultDest = room.place || "노원구청";
-      document.getElementById("roomTaxiSub").innerHTML =
-        `<strong>${room.title}</strong> 회원들과 함께 이동하실 목적지를 선택하시거나 말씀해 주세요.`;
-      document.getElementById("roomTaxiDestInput").value = defaultDest;
 
-      const spots = [defaultDest, "노원구청", "인제대학교 상계백병원", "노원역"];
-      const uniqueSpots = [...new Set(spots)];
-      document.getElementById("roomTaxiQuickChips").innerHTML = uniqueSpots.map((s) => `
-        <button type="button" onclick="document.getElementById('roomTaxiDestInput').value='${s}'; submitRoomTaxiDest();" style="padding:11px 8px; background:#eff6ff; border:1.5px solid #93c5fd; border-radius:10px; font-size:15px; font-weight:800; color:#003ea8; cursor:pointer;">
-          📍 ${s}
-        </button>
-      `).join("");
 
-      document.getElementById("roomTaxiModal").style.display = "flex";
-      speakText(`${room.title}에서 택시를 호출합니다. 기본 목적지 ${defaultDest}로 부르시겠어요? 다른 곳이면 말씀해 주세요.`);
-    }
 
-    function submitRoomTaxiDest() {
-      const room = appState.rooms.find((r) => r.id === activeRoomChatId);
-      const dest = document.getElementById("roomTaxiDestInput").value.trim();
-      if (!dest) {
-        speakText("목적지를 입력하거나 말씀해 주세요.");
-        return;
-      }
-      document.getElementById("roomTaxiModal").style.display = "none";
-      openTaxiCallConfirm(dest, room ? { id: room.id, title: room.title } : null);
-    }
 
     // 모임방 내 선물하기 모달 열기
-    function openRoomGiftShop() {
-      const me = getMe();
-      const room = appState.rooms.find((r) => r.id === activeRoomChatId);
-      if (!me || !room) return;
 
-      const box = document.getElementById("roomGiftRecipientChecklist");
-      const roomMembers = (room.members || [])
-        .filter((name) => name && name !== me.name && name !== "안내")
-        .map((name) => {
-          const mObj = appState.members.find((m) => m.name === name);
-          return {
-            name,
-            neighborhood: mObj?.neighborhood || room.place || "모임 회원 거주지"
-          };
-        });
-
-      if (roomMembers.length === 0) {
-        box.innerHTML = `<div style="font-size:14px; color:#64748b; padding:6px;">선물할 수 있는 다른 모임 회원이 없습니다.</div>`;
-      } else {
-        box.innerHTML = roomMembers.map((m, idx) => `
-          <label style="display:flex; align-items:center; gap:8px; background:#ffffff; border:1.5px solid #fde68a; border-radius:10px; padding:8px 10px; font-size:15px; font-weight:800; color:#1e293b; cursor:pointer;">
-            <input type="checkbox" value="${m.name}" ${idx === 0 ? "checked" : ""} onchange="updateGiftCatalogButtonLabels(true)" style="width:18px; height:18px; accent-color:#d97706; flex-shrink:0;" />
-            <span>${m.name} 어르신 <span style="font-size:13px; color:#64748b; font-weight:600;">(${m.neighborhood})</span></span>
-          </label>
-        `).join("");
-      }
-
-      renderGiftCatalog("roomGiftCatalogGrid", currentRoomGiftCategory, true);
-      document.getElementById("roomGiftModal").style.display = "flex";
-      speakText(`${room.title} 선물하기 화면입니다. 선물 받으실 회원을 여러 명 체크하신 뒤 선물을 선택해 주세요.`);
-    }
 
     // =================================================================
     // 7. 만 60세 이상 음성 회원가입 & 정밀 주소검색·좌표 검증 로직
@@ -8670,7 +6815,7 @@
 
     async function dictateField(inputId, promptSpeech) {
       const targetEl = document.getElementById(inputId);
-      if (targetEl && targetEl.closest && targetEl.closest('#signupModal')) return;
+      if (targetEl && targetEl.closest && (targetEl.closest('#signupModal') || targetEl.closest('#personalLoginOverlay'))) return;
       const inputEl = document.getElementById(inputId);
       const btnEl = inputEl?.parentElement?.querySelector(".mini-mic-btn") || null;
 
@@ -9613,8 +7758,6 @@
       const me = getMe();
       if (!me) return;
       if (!confirm(`${me.name} 어르신 계정에서 로그아웃하시겠습니까?`)) return;
-      selectedMainGiftNames.clear();
-      mainGiftSelectionInitialized = false;
       hideDuplicateDisambiguateBox();
       localStorage.removeItem(SESSION_USER_KEY);
       renderAll();
@@ -9635,7 +7778,6 @@
       if (editPhoneEl) editPhoneEl.value = me.phone || me.phoneLast4 || "";
       document.getElementById("editHobby").value = me.hobby || "";
       document.getElementById("editHideBirthday").checked = !!me.hideBirthday;
-      renderRegisteredCardBanner();
       renderEditMyBuddiesList();
       document.getElementById("editPostcodeWrap").style.display = "none";
       document.getElementById("editProfileModal").style.display = "flex";
@@ -9741,10 +7883,6 @@
       document.getElementById("detailChatBtn").onclick = () => {
         closeModal("friendDetailModal");
         openChatModal(f.name);
-      };
-      document.getElementById("detailGiftBtn").onclick = () => {
-        closeModal("friendDetailModal");
-        openGiftTabForFriend(f.name);
       };
 
       document.getElementById("friendDetailModal").style.display = "flex";
@@ -9889,7 +8027,7 @@
       const me = getMe();
       if (!me) {
         speakText(
-          "안녕하세요, 만 60세 이상 어르신 전용 동네벗입니다. 만 60세 이상만 가입과 이용이 가능합니다. 본인 성함과 생년월일 여섯 자리를 입력하시거나 말씀해 주세요.",
+          "안녕하세요, 만 60세 이상 어르신 전용 동네벗입니다. 만 60세 이상만 가입과 이용이 가능합니다. 본인 성함과 생년월일 여섯 자리를 입력해 주세요.",
           null,
           { isAutoLoad: true }
         );
