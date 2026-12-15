@@ -2759,7 +2759,7 @@
         <div style="font-size:14.5px; font-weight:800; color:#b45309; margin-bottom:7px; word-break:keep-all;">
           ※ 신규 회원가입은 <strong>만 60세 이상</strong> 어르신만 가능합니다
         </div>
-        <button type="button" class="modal-btn btn-secondary" style="width:100%; border:2.5px solid #0056d6; background:#eff6ff; color:#0047b3; font-size:clamp(14.5px, 4vw, 17px); letter-spacing:-0.4px;" onclick="openSignupModal()">🎤 신규 회원가입 (만 60세 이상 전용)</button>
+        <button type="button" class="modal-btn btn-secondary" style="width:100%; border:2.5px solid #0056d6; background:#eff6ff; color:#0047b3; font-size:clamp(14.5px, 4vw, 17px); letter-spacing:-0.4px;" onclick="openSignupModal()">신규 회원가입 (만 60세 이상 전용)</button>
       </div>
     </div>
   </div>
@@ -2845,27 +2845,23 @@
     </div>
   </div>
 
-  <!-- 만 60세 이상 회원가입 모달 -->
+  <!-- 만 60세 이상 회원가입 모달 (직접 입력 전용 · 말하기 기능 제거) -->
   <div id="signupModal" class="modal-overlay">
     <div class="modal-card" style="max-height:92vh; overflow-y:auto;">
-      <h3 class="modal-title" style="font-size:22px;">만 60세 이상 음성 회원가입</h3>
-      <div id="signupVoiceStatusBanner" style="display:none; background:#fef2f2; border:2px solid #fca5a5; color:#b91c1c; border-radius:12px; padding:9px 11px; margin-bottom:10px; font-size:14.5px; font-weight:800; text-align:center; line-height:1.45; word-break:keep-all;"></div>
+      <h3 class="modal-title" style="font-size:22px;">만 60세 이상 회원가입</h3>
       <div class="form-field">
         <label>성함</label>
-        <div class="field-voice-row">
-          <input id="regName" type="text" placeholder="예: 김서곤" />
-          <button type="button" class="mini-mic-btn" onclick="dictateField('regName', '성함을 말씀해 주세요.')">🎤 말하기</button>
-        </div>
+        <input id="regName" type="text" placeholder="예: 김서곤" style="width:100%; padding:12px; font-size:16px; border:2px solid #cbd5e1; border-radius:12px;" />
       </div>
       <div class="form-field">
         <label>성별 선택 (남자 · 여자)</label>
         <div class="cal-radio-group">
           <label class="cal-radio-label">
-            <input type="radio" name="regGender" value="male" onchange="speakText('남자로 선택하셨습니다.')" />
+            <input type="radio" name="regGender" value="male" />
             <span>👨 남자</span>
           </label>
           <label class="cal-radio-label">
-            <input type="radio" name="regGender" value="female" onchange="speakText('여자로 선택하셨습니다.')" />
+            <input type="radio" name="regGender" value="female" />
             <span>👩 여자</span>
           </label>
         </div>
@@ -2874,23 +2870,20 @@
         <label>생년월일 6자리 (음력 · 양력 선택)</label>
         <div class="cal-radio-group">
           <label class="cal-radio-label">
-            <input type="radio" name="regCalType" value="lunar" checked onchange="speakText('음력 생일로 선택하셨습니다.')" />
+            <input type="radio" name="regCalType" value="lunar" checked />
             <span>음력</span>
           </label>
           <label class="cal-radio-label">
-            <input type="radio" name="regCalType" value="solar" onchange="speakText('양력 생일로 선택하셨습니다.')" />
+            <input type="radio" name="regCalType" value="solar" />
             <span>양력</span>
           </label>
         </div>
-        <div class="field-voice-row">
-          <input id="regBirth6" type="text" inputmode="numeric" maxlength="6" placeholder="실제 음력 또는 양력 생일을 입력하세요" />
-          <button type="button" class="mini-mic-btn" onclick="dictateField('regBirth6', '실제 음력 또는 양력 생년월일 여섯 자리를 말씀해 주세요. 예: 오팔년 시월 이십육일이면 오팔일공이육')">🎤 말하기</button>
-        </div>
+        <input id="regBirth6" type="text" inputmode="numeric" maxlength="6" placeholder="실제 음력 또는 양력 생일을 입력하세요 (예: 581026)" style="width:100%; padding:12px; font-size:16px; border:2px solid #cbd5e1; border-radius:12px;" />
         <div id="signupEligibleYearHint" style="font-size:13px; color:#475569; margin-top:4px; font-weight:600;">
           * 6자리 숫자로 입력 (예: 581026) · 만 60세 이상(<span class="dynamic-max-birth-year">1966</span>년 이전 출생) 가입 가능
         </div>
         <label class="privacy-check-box">
-          <input id="regHideBirthday" type="checkbox" onchange="if(this.checked) speakText('친구들에게 생일을 알리지 않도록 설정했습니다.')" />
+          <input id="regHideBirthday" type="checkbox" />
           <span>친구들에게 생일 알리지 않기</span>
         </label>
       </div>
@@ -2916,20 +2909,14 @@
       </div>
       <div class="form-field">
         <label>휴대폰 번호 (동명이인 구분용 · 전체 또는 뒷 4자리)</label>
-        <div class="field-voice-row">
-          <input id="regPhone" type="tel" inputmode="tel" maxlength="13" placeholder="예: 010-1234-5678 또는 뒷 4자리" oninput="formatPhoneInput(this)" />
-          <button type="button" class="mini-mic-btn" onclick="dictateField('regPhone', '휴대폰 번호 또는 뒷 네 자리를 말씀해 주세요.')">🎤 말하기</button>
-        </div>
+        <input id="regPhone" type="tel" inputmode="tel" maxlength="13" placeholder="예: 010-1234-5678 또는 뒷 4자리" oninput="formatPhoneInput(this)" style="width:100%; padding:12px; font-size:16px; border:2px solid #cbd5e1; border-radius:12px;" />
         <div style="font-size:12.5px; color:#475569; margin-top:4px; font-weight:600;">
           * 같은 성함·생년월일 회원이 있을 때 <strong>거주 동네</strong> 또는 <strong>휴대폰 뒷 4자리</strong>로 안전하게 구분합니다.
         </div>
       </div>
       <div class="form-field">
         <label>관심 활동</label>
-        <div class="field-voice-row">
-          <input id="regHobby" type="text" placeholder="예: 파크골프, 산책, 바둑" />
-          <button type="button" class="mini-mic-btn" onclick="dictateField('regHobby', '좋아하시는 취미나 활동을 말씀해 주세요.')">🎤 말하기</button>
-        </div>
+        <input id="regHobby" type="text" placeholder="예: 파크골프, 산책, 바둑" style="width:100%; padding:12px; font-size:16px; border:2px solid #cbd5e1; border-radius:12px;" />
       </div>
       <div class="modal-btn-group">
         <button class="modal-btn btn-secondary" onclick="closeModal('signupModal')">닫기</button>
@@ -8682,6 +8669,8 @@
     }
 
     async function dictateField(inputId, promptSpeech) {
+      const targetEl = document.getElementById(inputId);
+      if (targetEl && targetEl.closest && targetEl.closest('#signupModal')) return;
       const inputEl = document.getElementById(inputId);
       const btnEl = inputEl?.parentElement?.querySelector(".mini-mic-btn") || null;
 
@@ -9763,13 +9752,13 @@
     }
 
     function openSignupModal() {
+      stopAllSpeechAndMic();
       hideDuplicateDisambiguateBox();
       document.getElementById("daumPostcodeWrap").style.display = "none";
       document.querySelectorAll('input[name="regGender"]').forEach((r) => { r.checked = false; });
       const regPhoneEl = document.getElementById("regPhone");
       if (regPhoneEl) regPhoneEl.value = "";
       document.getElementById("signupModal").style.display = "flex";
-      speakText("회원가입 화면입니다. 각 항목 옆 말하기 버튼을 누르시면 음성으로 입력하실 수 있습니다.");
     }
 
     function closeModal(id) {
